@@ -11,21 +11,21 @@ Hizmet bölgesi: Türkiye geneli ve yurt dışı
 
 ## Hizmetler
 
-- [Muhasebe ve Defter Tutma](https://orion-malimusavirlik.vercel.app/hizmetler/muhasebe-hizmetleri/): Bilanço, işletme ve serbest meslek defterleriniz eksiksiz, zamanında ve mevzuata tam uyumlu tutulur.
-- [Şirket Kuruluşu](https://orion-malimusavirlik.vercel.app/hizmetler/sirket-kurulusu/): Şahıs, limited ve anonim şirket kuruluşunu tek günde, tüm resmi işlemleriyle birlikte tamamlıyoruz.
-- [Vergi Danışmanlığı](https://orion-malimusavirlik.vercel.app/hizmetler/vergi-danismanligi/): Vergi yükünüzü yasal sınırlar içinde optimize ediyor, beyannamelerinizi hatasız ve zamanında veriyoruz.
-- [Bordro ve SGK İşlemleri](https://orion-malimusavirlik.vercel.app/hizmetler/bordro-sgk-hizmetleri/): Personel giriş-çıkışından aylık bordroya, SGK teşviklerinden kıdem hesabına kadar tüm İK süreçleri.
-- [E-Dönüşüm (e-Fatura, e-Defter)](https://orion-malimusavirlik.vercel.app/hizmetler/e-donusum-e-fatura-e-defter/): e-Fatura, e-Arşiv, e-Defter ve e-İrsaliye geçişinizi sorunsuz yönetiyor, sistemlerinizi entegre ediyoruz.
-- [E-Ticaret ve Freelancer Muhasebesi](https://orion-malimusavirlik.vercel.app/hizmetler/e-ticaret-ve-freelancer-muhasebesi/): Trendyol, Amazon, Etsy satıcıları, yazılımcılar ve içerik üreticileri için özel muhasebe çözümleri.
-- [Şirket Nevi Değişikliği ve Tasfiye (Kapanış)](https://orion-malimusavirlik.vercel.app/hizmetler/sirket-degisiklik-ve-tasfiye-islemleri/): Şahıs şirketinden limited veya anonim şirkete geçiş, nev'i değişikliği, hisse devri ve tasfiye (kapanış) işlemleri.
-- [Finansal Raporlama ve Yönetim Danışmanlığı](https://orion-malimusavirlik.vercel.app/hizmetler/finansal-raporlama-ve-yonetim-danismanligi/): Bütçe, nakit akışı ve kârlılık raporlarıyla doğru kararları veriye dayanarak alın.
-- [Bireysel Beyanname ve Kira Geliri](https://orion-malimusavirlik.vercel.app/hizmetler/bireysel-beyanname-kira-geliri/): Kira geliri, menkul sermaye iradı ve yıllık gelir vergisi beyannamelerinizi sizin için hazırlıyoruz.
-- [İstisna ve Özel Bölge Hizmetleri](https://orion-malimusavirlik.vercel.app/hizmetler/istisna-ve-ozel-bolge-hizmetleri/): Teknopark, serbest bölge, irtibat bürosu ve yurt dışı hizmet ihracatı alanlarında uzman mali müşavirlik.
+- [Muhasebe ve Defter Tutma](https://suhedakara68.github.io/orionweb/hizmetler/muhasebe-hizmetleri/): Bilanço, işletme ve serbest meslek defterleriniz eksiksiz, zamanında ve mevzuata tam uyumlu tutulur.
+- [Şirket Kuruluşu](https://suhedakara68.github.io/orionweb/hizmetler/sirket-kurulusu/): Şahıs, limited ve anonim şirket kuruluşunu tek günde, tüm resmi işlemleriyle birlikte tamamlıyoruz.
+- [Vergi Danışmanlığı](https://suhedakara68.github.io/orionweb/hizmetler/vergi-danismanligi/): Vergi yükünüzü yasal sınırlar içinde optimize ediyor, beyannamelerinizi hatasız ve zamanında veriyoruz.
+- [Bordro ve SGK İşlemleri](https://suhedakara68.github.io/orionweb/hizmetler/bordro-sgk-hizmetleri/): Personel giriş-çıkışından aylık bordroya, SGK teşviklerinden kıdem hesabına kadar tüm İK süreçleri.
+- [E-Dönüşüm (e-Fatura, e-Defter)](https://suhedakara68.github.io/orionweb/hizmetler/e-donusum-e-fatura-e-defter/): e-Fatura, e-Arşiv, e-Defter ve e-İrsaliye geçişinizi sorunsuz yönetiyor, sistemlerinizi entegre ediyoruz.
+- [E-Ticaret ve Freelancer Muhasebesi](https://suhedakara68.github.io/orionweb/hizmetler/e-ticaret-ve-freelancer-muhasebesi/): Trendyol, Amazon, Etsy satıcıları, yazılımcılar ve içerik üreticileri için özel muhasebe çözümleri.
+- [Şirket Nevi Değişikliği ve Tasfiye (Kapanış)](https://suhedakara68.github.io/orionweb/hizmetler/sirket-degisiklik-ve-tasfiye-islemleri/): Şahıs şirketinden limited veya anonim şirkete geçiş, nev'i değişikliği, hisse devri ve tasfiye (kapanış) işlemleri.
+- [Finansal Raporlama ve Yönetim Danışmanlığı](https://suhedakara68.github.io/orionweb/hizmetler/finansal-raporlama-ve-yonetim-danismanligi/): Bütçe, nakit akışı ve kârlılık raporlarıyla doğru kararları veriye dayanarak alın.
+- [Bireysel Beyanname ve Kira Geliri](https://suhedakara68.github.io/orionweb/hizmetler/bireysel-beyanname-kira-geliri/): Kira geliri, menkul sermaye iradı ve yıllık gelir vergisi beyannamelerinizi sizin için hazırlıyoruz.
+- [İstisna ve Özel Bölge Hizmetleri](https://suhedakara68.github.io/orionweb/hizmetler/istisna-ve-ozel-bolge-hizmetleri/): Teknopark, serbest bölge, irtibat bürosu ve yurt dışı hizmet ihracatı alanlarında uzman mali müşavirlik.
 
 ## Önemli Sayfalar
 
-- [Hakkımızda](https://orion-malimusavirlik.vercel.app/hakkimizda/)
-- [Mali Gündem](https://orion-malimusavirlik.vercel.app/mali-gundem/)
-- [SSS](https://orion-malimusavirlik.vercel.app/sikca-sorulan-sorular/)
-- [Vergi Hesaplama Araçları](https://orion-malimusavirlik.vercel.app/hesaplama-araclari/)
-- [İletişim](https://orion-malimusavirlik.vercel.app/iletisim/)
+- [Hakkımızda](https://suhedakara68.github.io/orionweb/hakkimizda/)
+- [Mali Gündem](https://suhedakara68.github.io/orionweb/mali-gundem/)
+- [SSS](https://suhedakara68.github.io/orionweb/sikca-sorulan-sorular/)
+- [Vergi Hesaplama Araçları](https://suhedakara68.github.io/orionweb/hesaplama-araclari/)
+- [İletişim](https://suhedakara68.github.io/orionweb/iletisim/)

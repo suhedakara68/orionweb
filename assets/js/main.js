@@ -782,7 +782,29 @@
 		"E-Ticaret & İhracat": "E-Commerce & Export",
 		"Diğer": "Other",
 		"WhatsApp'ta Görüşmeyi Başlat →": "Start Chat on WhatsApp →",
-		"Tarayıcıdan (WhatsApp Web) Aç ↗": "Open in WhatsApp Web ↗"
+		"Tarayıcıdan (WhatsApp Web) Aç ↗": "Open in WhatsApp Web ↗",
+		"✦ Orion Denetim · Uzman Kadromuz": "✦ Orion Advisory · Senior Team",
+		"Uzman Kadromuz & Ataşehir Merkez Ofis": "Senior Team & Ataşehir Headquarters",
+		"Biz Kimiz? →": "Meet Our Team →",
+		"Danışmanlık & Yönetim": "Advisory & Leadership",
+		"Dijital Muhasebe & Uyum": "Digital Accounting & Compliance",
+		"✦ ORION DENETİM MALİ MÜŞAVİRLİK": "✦ ORION AUDIT & CPA ADVISORY",
+		"Ataşehir Merkez Ofis & Uzman Kadromuz": "Ataşehir Headquarters & Senior Team",
+		"2006'dan Bugüne": "Since 2006",
+		"⤢ Tam Ekran": "⤢ Full Screen",
+		"Yönetim & Uzman Kadromuz": "Leadership & Senior Team",
+		"Güveninizin Arkasındaki": "The Dedicated Team",
+		"Güçlü Kadromuz.": "Behind Your Trust.",
+		"Yirmi yılı aşkın mesleki birikim, samimi iletişim ve sıfır hata disipliniyle yanınızda olan ekibimiz.": "Over two decades of financial expertise, transparent communication, and zero-error discipline standing behind your business.",
+		"✦ Yönetim": "✦ Leadership",
+		"✦ Ekibimiz": "✦ Our Team",
+		"✦ Ofisimiz": "✦ Our Office",
+		"Kurucu & Yönetim Kadrosu": "Founding & Executive Leadership",
+		"Uzman Mali Kadromuz": "Senior CPA & Accounting Team",
+		"Ataşehir Merkez Ofis": "Ataşehir Headquarters",
+		"Stratejik Mali Danışmanlık & Yönetim": "Strategic Financial Advisory & Management",
+		"Dijital Muhasebe & Mevzuat Uyumu": "Digital Accounting & Regulatory Compliance",
+		"↔ Kaydırarak inceleyin · Büyütmek için fotoğrafa tıklayın": "↔ Swipe or drag to explore · Click any photo to enlarge"
 	};
 
 	var MONTHS_TR_EN = {
@@ -1146,6 +1168,210 @@
 			w.open( waHrefGuncelle(), '_blank', 'noopener,noreferrer' );
 		} );
 		waHrefGuncelle();
+	}
+
+	// =========================================================================
+	// v7 · Biz Kimiz Kaydırmalı Ekip Vitrini & Tam Ekran Lightbox
+	// =========================================================================
+	var ekipRay = $( '#orion-ekip-ray' );
+	var ekipLb = $( '#orion-ekip-lb' );
+
+	if ( ekipRay ) {
+		var slaytlar = $$( '.orion-slayt', ekipRay );
+		var noktalar = $$( '.orion-slider__nokta' );
+		var geriBtn = $( '#orion-ekip-geri' );
+		var ileriBtn = $( '#orion-ekip-ileri' );
+		var sayacEl = $( '#orion-ekip-sayac b' );
+		var cubukEl = $( '#orion-ekip-ilerleme' );
+		var aktifIdx = 0;
+		var surukleAktif = false, surukleHareket = false, basX = 0, basScroll = 0;
+		var otoDurdur = false;
+
+		function pad2( n ) { return ( n < 10 ? '0' : '' ) + n; }
+
+		function rayBilgiGuncelle() {
+			if ( ! slaytlar.length ) return;
+			var maxScroll = Math.max( 1, ekipRay.scrollWidth - ekipRay.clientWidth );
+			var oran = Math.min( 1, Math.max( 0, ekipRay.scrollLeft / maxScroll ) );
+			if ( cubukEl ) {
+				cubukEl.style.width = Math.max( 10, Math.round( 10 + oran * 90 ) ) + '%';
+			}
+
+			var padSol = parseFloat( w.getComputedStyle( ekipRay ).paddingLeft ) || 0;
+			var hedefSol = ekipRay.scrollLeft + padSol + 60;
+			var enYakin = 0, enFark = Infinity;
+			for ( var i = 0; i < slaytlar.length; i++ ) {
+				var fark = Math.abs( slaytlar[ i ].offsetLeft - ( ekipRay.scrollLeft + padSol ) );
+				if ( fark < enFark ) {
+					enFark = fark;
+					enYakin = i;
+				}
+			}
+			if ( ekipRay.scrollLeft >= maxScroll - 8 ) enYakin = slaytlar.length - 1;
+			aktifIdx = enYakin;
+
+			if ( sayacEl ) sayacEl.textContent = pad2( aktifIdx + 1 );
+			noktalar.forEach( function ( n, idx ) {
+				n.classList.toggle( 'is-aktif', idx === aktifIdx );
+			} );
+			if ( geriBtn ) geriBtn.disabled = ekipRay.scrollLeft <= 6;
+			if ( ileriBtn ) ileriBtn.disabled = ekipRay.scrollLeft >= maxScroll - 6;
+		}
+
+		function slaytaGit( idx ) {
+			if ( ! slaytlar.length ) return;
+			var i = Math.max( 0, Math.min( slaytlar.length - 1, idx ) );
+			var padSol = parseFloat( w.getComputedStyle( ekipRay ).paddingLeft ) || 0;
+			var hedef = Math.max( 0, slaytlar[ i ].offsetLeft - padSol );
+			ekipRay.scrollTo( { left: hedef, behavior: azHareket ? 'auto' : 'smooth' } );
+		}
+
+		ekipRay.addEventListener( 'scroll', function () {
+			requestAnimationFrame( rayBilgiGuncelle );
+		}, { passive: true } );
+		w.addEventListener( 'resize', rayBilgiGuncelle );
+
+		var kullaniciSecimi = false;
+
+		if ( geriBtn ) geriBtn.addEventListener( 'click', function () { kullaniciSecimi = true; slaytaGit( aktifIdx - 1 ); } );
+		if ( ileriBtn ) ileriBtn.addEventListener( 'click', function () { kullaniciSecimi = true; slaytaGit( aktifIdx + 1 ); } );
+
+		noktalar.forEach( function ( n ) {
+			n.addEventListener( 'click', function () {
+				kullaniciSecimi = true;
+				slaytaGit( parseInt( n.dataset.slaytHedef || '0', 10 ) );
+			} );
+		} );
+
+		// Mouse ile sürükleyerek kaydırma (Drag-to-scroll)
+		ekipRay.addEventListener( 'mousedown', function ( e ) {
+			if ( e.button !== 0 ) return;
+			kullaniciSecimi = true;
+			surukleAktif = true;
+			surukleHareket = false;
+			basX = e.pageX;
+			basScroll = ekipRay.scrollLeft;
+			ekipRay.classList.add( 'is-surukleniyor' );
+		} );
+		ekipRay.addEventListener( 'wheel', function ( e ) {
+			if ( Math.abs( e.deltaX ) > 4 ) kullaniciSecimi = true;
+		}, { passive: true } );
+		w.addEventListener( 'mousemove', function ( e ) {
+			if ( ! surukleAktif ) return;
+			var dx = e.pageX - basX;
+			if ( Math.abs( dx ) > 7 ) surukleHareket = true;
+			if ( surukleHareket ) {
+				e.preventDefault();
+				ekipRay.scrollLeft = basScroll - dx * 1.15;
+			}
+		} );
+		w.addEventListener( 'mouseup', function () {
+			if ( ! surukleAktif ) return;
+			surukleAktif = false;
+			ekipRay.classList.remove( 'is-surukleniyor' );
+			setTimeout( function () { surukleHareket = false; }, 60 );
+		} );
+
+		// Hafif ve zarif otomatik akış (üzerine gelince veya kullanıcı seçince durur)
+		var vitrinEl = $( '.orion-ekip-vitrin' );
+		if ( vitrinEl ) {
+			vitrinEl.addEventListener( 'mouseenter', function () { otoDurdur = true; } );
+			vitrinEl.addEventListener( 'mouseleave', function () { otoDurdur = false; } );
+			vitrinEl.addEventListener( 'touchstart', function () { otoDurdur = true; kullaniciSecimi = true; }, { passive: true } );
+			vitrinEl.addEventListener( 'focusin', function () { otoDurdur = true; } );
+			vitrinEl.addEventListener( 'focusout', function () { otoDurdur = false; } );
+		}
+		if ( ! azHareket ) {
+			setInterval( function () {
+				if ( kullaniciSecimi || otoDurdur || d.hidden || ( ekipLb && ! ekipLb.hidden ) ) return;
+				var maxS = Math.max( 1, ekipRay.scrollWidth - ekipRay.clientWidth );
+				if ( ekipRay.scrollLeft >= maxS - 12 ) {
+					slaytaGit( 0 );
+				} else {
+					slaytaGit( aktifIdx + 1 );
+				}
+			}, 5200 );
+		}
+
+		rayBilgiGuncelle();
+
+		// Lightbox (Tam Ekran Orijinal Netlikte İnceleme)
+		if ( ekipLb ) {
+			var lbTetikler = $$( '[data-lb-idx]' );
+			var lbImg = $( '#orion-lb-img', ekipLb );
+			var lbUst = $( '#orion-lb-ust', ekipLb );
+			var lbBaslik = $( '#orion-lb-baslik', ekipLb );
+			var lbSayac = $( '#orion-lb-sayac', ekipLb );
+			var lbGeri = $( '#orion-lb-geri', ekipLb );
+			var lbIleri = $( '#orion-lb-ileri', ekipLb );
+			var lbListe = [];
+			var lbAktif = 0;
+
+			lbTetikler.forEach( function ( el ) {
+				var idx = parseInt( el.dataset.lbIdx || '0', 10 );
+				var im = $( 'img', el );
+				if ( ! im ) return;
+				var ustMetin = $( 'small, .orion-ekip-sahne__etiket', el );
+				var altBaslik = $( 'b, strong', el );
+				lbListe[ idx ] = {
+					src: im.getAttribute( 'src' ),
+					alt: im.getAttribute( 'alt' ) || '',
+					w: parseInt( im.getAttribute( 'width' ) || '1024', 10 ),
+					ustEl: ustMetin,
+					basEl: altBaslik
+				};
+				el.addEventListener( 'click', function ( e ) {
+					if ( surukleHareket ) {
+						e.preventDefault();
+						return;
+					}
+					lbAc( idx );
+				} );
+				el.addEventListener( 'keydown', function ( e ) {
+					if ( e.key === 'Enter' || e.key === ' ' ) {
+						e.preventDefault();
+						lbAc( idx );
+					}
+				} );
+			} );
+
+			function lbGoster( i ) {
+				if ( ! lbListe.length ) return;
+				lbAktif = ( i + lbListe.length ) % lbListe.length;
+				var oge = lbListe[ lbAktif ];
+				if ( ! oge ) return;
+				lbImg.style.setProperty( '--lb-w', oge.w + 'px' );
+				lbImg.src = oge.src;
+				lbImg.alt = oge.alt;
+				if ( lbUst ) lbUst.textContent = oge.ustEl ? oge.ustEl.textContent : '';
+				if ( lbBaslik ) lbBaslik.textContent = oge.basEl ? oge.basEl.textContent : '';
+				if ( lbSayac ) lbSayac.textContent = pad2( lbAktif + 1 ) + ' / ' + pad2( lbListe.length );
+			}
+
+			function lbAc( i ) {
+				lbGoster( i );
+				ekipLb.hidden = false;
+				d.body.style.overflow = 'hidden';
+			}
+
+			function lbKapat() {
+				ekipLb.hidden = true;
+				d.body.style.overflow = '';
+			}
+
+			$$( '[data-lb-kapat]', ekipLb ).forEach( function ( b ) {
+				b.addEventListener( 'click', lbKapat );
+			} );
+			if ( lbGeri ) lbGeri.addEventListener( 'click', function () { lbGoster( lbAktif - 1 ); } );
+			if ( lbIleri ) lbIleri.addEventListener( 'click', function () { lbGoster( lbAktif + 1 ); } );
+
+			d.addEventListener( 'keydown', function ( e ) {
+				if ( ekipLb.hidden ) return;
+				if ( e.key === 'Escape' ) lbKapat();
+				if ( e.key === 'ArrowLeft' ) lbGoster( lbAktif - 1 );
+				if ( e.key === 'ArrowRight' ) lbGoster( lbAktif + 1 );
+			} );
+		}
 	}
 
 } )();

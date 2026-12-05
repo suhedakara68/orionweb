@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
-Disallow: /api/
+Disallow: /orionweb/api/
 
 User-agent: Googlebot
 Allow: /
@@ -26,5 +26,5 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://orion-malimusavirlik.vercel.app/sitemap.xml
-Host: https://orion-malimusavirlik.vercel.app
+Sitemap: https://suhedakara68.github.io/orionweb/sitemap.xml
+Host: https://suhedakara68.github.io/orionweb
