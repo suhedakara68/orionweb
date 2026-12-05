@@ -1882,3 +1882,766 @@ html[data-tema="acik"] .orion-wa__form input {
 	color: #0A0A0A !important;
 	border-color: rgba(10,10,10,0.14) !important;
 }
+
+/* ==========================================================================
+   v7 · KURUMSAL EKİP PANORAMASI, BİZ KİMİZ KAYDIRMALI VİTRİN & LIGHTBOX
+   ========================================================================== */
+
+/* 1. Ana Sayfa Hero — Toplu Ekip Panoraması */
+.orion-portre--ekip {
+	position: relative;
+	max-width: 620px;
+	width: 100%;
+	margin: 1.5rem 0 1.5rem auto;
+}
+.orion-portre--ekip::before {
+	inset: 16px -14px -16px 16px;
+	border-radius: 26px;
+	border: 1px solid rgba(201, 165, 90, 0.34);
+}
+.orion-portre__cerceve {
+	margin: 0;
+	padding: 10px 10px 0;
+	border-radius: 24px;
+	background: linear-gradient(160deg, rgba(24, 24, 24, 0.96), rgba(12, 12, 12, 0.98));
+	border: 1px solid rgba(201, 165, 90, 0.4);
+	box-shadow: 0 34px 80px -22px rgba(0, 0, 0, 0.82), 0 0 50px -20px rgba(201, 165, 90, 0.16);
+}
+.orion-portre__kare--ekip {
+	margin: 0;
+	aspect-ratio: 1024 / 565;
+	border-radius: 16px !important;
+	background: #141414;
+	overflow: hidden;
+}
+.orion-portre__kare--ekip img {
+	filter: none !important;
+	object-fit: cover;
+	object-position: center center;
+	transition: transform 1.2s var(--o-egri);
+}
+.orion-portre--ekip:hover .orion-portre__kare--ekip img {
+	filter: none !important;
+	transform: scale(1.025);
+}
+.orion-portre__kare--ekip::after {
+	display: none !important;
+}
+.orion-portre--ekip .orion-portre__altyazi {
+	position: static !important;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.85rem;
+	padding: 0.78rem 0.45rem 0.88rem;
+}
+.orion-portre__altyazi-sol {
+	display: flex;
+	flex-direction: column;
+	gap: 0.12rem;
+	min-width: 0;
+}
+.orion-portre__altyazi-sol small {
+	font-size: 0.62rem;
+	font-weight: 700;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--o-altin);
+}
+.orion-portre__altyazi-sol strong {
+	font-size: 0.86rem;
+	font-weight: 600;
+	color: #F4EFE4;
+	letter-spacing: -0.01em;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.orion-portre__link {
+	flex: none;
+	padding: 0.42rem 0.95rem;
+	border-radius: 999px;
+	background: var(--o-altin-gecis);
+	color: #0A0A0A !important;
+	-webkit-text-fill-color: #0A0A0A !important;
+	text-decoration: none !important;
+	font-size: 0.74rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	box-shadow: 0 8px 20px -6px rgba(201, 165, 90, 0.55);
+	transition: transform 0.3s var(--o-egri), box-shadow 0.3s;
+}
+.orion-portre__link:hover {
+	transform: translateY(-1px) translateX(2px);
+	box-shadow: 0 12px 26px -6px rgba(201, 165, 90, 0.75);
+}
+.orion-portre--ekip .orion-portre__rozet {
+	left: -16px;
+	top: -24px;
+	padding: 0.7rem 1rem;
+}
+.orion-portre--ekip .orion-portre__rozet b {
+	font-size: 1.85rem;
+}
+
+/* 2. Ana Sayfa Kurumsal Bakış — Gerçek Ofis Fotoğrafları (2x2 Dengeli Izgara) */
+.orion-galeri--gercek {
+	grid-template-columns: repeat(2, 1fr);
+	grid-template-rows: 350px 270px;
+	gap: 18px;
+}
+.orion-galeri--gercek figure:first-child,
+.orion-galeri--gercek figure:nth-child(4) {
+	grid-row: auto;
+	grid-column: auto;
+}
+.orion-galeri__gercek img {
+	filter: none !important;
+	object-position: center 18%;
+}
+.orion-galeri__gercek:hover img {
+	filter: none !important;
+	transform: scale(1.035);
+}
+.orion-galeri__gercek::after {
+	background: linear-gradient(180deg, transparent 58%, rgba(8, 8, 8, 0.84) 100%) !important;
+}
+
+/* 3. Biz Kimiz (/hakkimizda/) — Açılış Toplu Ekip Sahnesi */
+.orion-ekip-sahne {
+	max-width: 1064px;
+	margin: 2.2rem auto 4.6rem;
+	padding-inline: clamp(1rem, 3.5vw, 1.5rem);
+}
+.orion-ekip-sahne__cerceve {
+	margin: 0;
+	padding: 14px 14px 0;
+	border-radius: 26px;
+	background: linear-gradient(160deg, rgba(26, 26, 26, 0.96), rgba(12, 12, 12, 0.98));
+	border: 1px solid rgba(201, 165, 90, 0.36);
+	box-shadow: 0 38px 90px -26px rgba(0, 0, 0, 0.82), 0 0 60px -24px rgba(201, 165, 90, 0.16);
+	cursor: pointer;
+	transition: border-color 0.4s, box-shadow 0.4s;
+}
+.orion-ekip-sahne__cerceve:hover {
+	border-color: rgba(232, 207, 142, 0.62);
+	box-shadow: 0 42px 95px -24px rgba(0, 0, 0, 0.88), 0 0 70px -20px rgba(201, 165, 90, 0.24);
+}
+.orion-ekip-sahne__gorsel {
+	position: relative;
+	overflow: hidden;
+	border-radius: 18px;
+	aspect-ratio: 1024 / 565;
+	max-width: 1024px;
+	margin-inline: auto;
+	background: #161616;
+}
+.orion-ekip-sahne__gorsel img {
+	width: 100%;
+	height: 100%;
+	display: block;
+	object-fit: cover;
+	filter: none !important;
+	transition: transform 1.1s var(--o-egri);
+}
+.orion-ekip-sahne__cerceve:hover .orion-ekip-sahne__gorsel img {
+	transform: scale(1.02);
+}
+.orion-ekip-sahne__buyut {
+	position: absolute;
+	right: 1rem;
+	top: 1rem;
+	padding: 0.4rem 0.85rem;
+	border-radius: 999px;
+	background: rgba(10, 10, 10, 0.72);
+	border: 1px solid rgba(232, 207, 142, 0.45);
+	color: var(--o-altin-acik);
+	font-size: 0.74rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	backdrop-filter: blur(10px);
+	opacity: 0;
+	transform: translateY(-4px);
+	transition: opacity 0.3s, transform 0.3s;
+}
+.orion-ekip-sahne__cerceve:hover .orion-ekip-sahne__buyut,
+.orion-ekip-sahne__cerceve:focus-visible .orion-ekip-sahne__buyut {
+	opacity: 1;
+	transform: none;
+}
+.orion-ekip-sahne__altyazi {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 1.05rem 0.6rem 1.15rem;
+}
+.orion-ekip-sahne__sol {
+	display: flex;
+	flex-direction: column;
+	gap: 0.18rem;
+}
+.orion-ekip-sahne__etiket {
+	font-size: 0.68rem;
+	font-weight: 700;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--o-altin);
+}
+.orion-ekip-sahne__sol strong {
+	font-size: 1.02rem;
+	font-weight: 600;
+	color: #fff;
+	letter-spacing: -0.01em;
+}
+.orion-ekip-sahne__etiketler {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+.orion-ekip-sahne__etiketler span {
+	padding: 0.32rem 0.8rem;
+	border-radius: 999px;
+	font-size: 0.74rem;
+	font-weight: 600;
+	color: var(--o-altin-acik);
+	background: rgba(201, 165, 90, 0.1);
+	border: 1px solid rgba(201, 165, 90, 0.28);
+}
+
+/* 4. Biz Kimiz — Kaydırmalı Yönetim & Uzman Kadromuz Vitrini */
+.orion-ekip-vitrin {
+	position: relative;
+	padding-block: 1rem 4.2rem;
+	margin-bottom: 1.5rem;
+}
+.orion-ekip-vitrin__ust {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1.5rem;
+	padding-inline: clamp(1.1rem, 4vw, 2.5rem);
+	margin-bottom: 2rem;
+}
+.orion-ekip-vitrin__ust h2 {
+	margin: 0.2rem 0 0.55rem !important;
+}
+.orion-ekip-vitrin__aciklama {
+	margin: 0;
+	max-width: 560px;
+	color: var(--o-gri);
+	font-size: 0.98rem;
+}
+.orion-slider__kontroller {
+	display: flex;
+	align-items: center;
+	gap: 1.1rem;
+}
+.orion-slider__sayac {
+	font-size: 0.86rem;
+	font-variant-numeric: tabular-nums;
+	color: var(--o-gri);
+	letter-spacing: 0.08em;
+}
+.orion-slider__sayac b {
+	color: var(--o-altin-acik);
+	font-size: 1.15rem;
+	font-weight: 700;
+}
+.orion-slider__oklar {
+	display: inline-flex;
+	gap: 0.55rem;
+}
+.orion-slider__ok {
+	width: 46px;
+	height: 46px;
+	border-radius: 50%;
+	border: 1px solid rgba(201, 165, 90, 0.38);
+	background: rgba(22, 22, 22, 0.88);
+	color: var(--o-altin-acik);
+	display: grid;
+	place-items: center;
+	cursor: pointer;
+	transition: transform 0.3s var(--o-egri), background 0.3s, border-color 0.3s, color 0.3s;
+}
+.orion-slider__ok:hover:not(:disabled) {
+	background: var(--o-altin-gecis);
+	color: #0A0A0A;
+	border-color: transparent;
+	transform: scale(1.06);
+}
+.orion-slider__ok:disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+
+.orion-slider__ray {
+	display: flex;
+	align-items: stretch;
+	gap: 1.25rem;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scroll-behavior: smooth;
+	padding-block: 0.6rem 1.4rem;
+	padding-left: max(clamp(1.1rem, 4vw, 2.5rem), calc((100vw - 1260px) / 2 + 2.5rem));
+	padding-right: max(clamp(1.5rem, 5vw, 3.5rem), calc((100vw - 1260px) / 2 + 2.5rem));
+	scroll-padding-left: max(clamp(1.1rem, 4vw, 2.5rem), calc((100vw - 1260px) / 2 + 2.5rem));
+	scrollbar-width: none;
+	cursor: grab;
+	user-select: none;
+}
+.orion-slider__ray::-webkit-scrollbar {
+	display: none;
+}
+.orion-slider__ray.is-surukleniyor {
+	scroll-snap-type: none;
+	scroll-behavior: auto;
+	cursor: grabbing;
+}
+
+.orion-slayt {
+	flex: 0 0 308px;
+	margin: 0;
+	scroll-snap-align: start;
+	border-radius: 22px;
+	overflow: hidden;
+	background: linear-gradient(165deg, rgba(25, 25, 25, 0.95), rgba(14, 14, 14, 0.98));
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	box-shadow: 0 24px 55px -22px rgba(0, 0, 0, 0.75);
+	display: flex;
+	flex-direction: column;
+	cursor: pointer;
+	transition: transform 0.45s var(--o-egri), border-color 0.35s, box-shadow 0.45s;
+}
+.orion-slayt--genis {
+	flex: 0 0 580px;
+}
+.orion-slayt--yonetim {
+	border-color: rgba(201, 165, 90, 0.52);
+	box-shadow: 0 28px 65px -22px rgba(0, 0, 0, 0.82), 0 0 38px -18px rgba(201, 165, 90, 0.25);
+}
+.orion-slayt:hover {
+	transform: translateY(-6px);
+	border-color: rgba(232, 207, 142, 0.65);
+	box-shadow: 0 32px 70px -20px rgba(0, 0, 0, 0.85), 0 0 42px -18px rgba(201, 165, 90, 0.28);
+}
+
+.orion-slayt__medya {
+	position: relative;
+	width: 100%;
+	height: 431px;
+	overflow: hidden;
+	background: #181818;
+}
+.orion-slayt__medya img {
+	width: 100%;
+	height: 100%;
+	display: block;
+	object-fit: cover;
+	object-position: center top;
+	filter: none !important;
+	pointer-events: none;
+	transition: transform 0.9s var(--o-egri);
+}
+.orion-slayt:hover .orion-slayt__medya img {
+	transform: scale(1.03);
+}
+
+.orion-slayt__rozet {
+	position: absolute;
+	left: 0.85rem;
+	top: 0.85rem;
+	z-index: 2;
+	padding: 0.28rem 0.72rem;
+	border-radius: 999px;
+	font-size: 0.68rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	background: rgba(10, 10, 10, 0.72);
+	color: var(--o-altin-acik);
+	border: 1px solid rgba(201, 165, 90, 0.38);
+	backdrop-filter: blur(8px);
+}
+.orion-slayt--yonetim .orion-slayt__rozet {
+	background: var(--o-altin-gecis);
+	color: #0A0A0A;
+	border-color: transparent;
+	box-shadow: 0 8px 20px -6px rgba(201, 165, 90, 0.6);
+}
+
+.orion-slayt__no {
+	position: absolute;
+	right: 0.85rem;
+	top: 0.85rem;
+	z-index: 2;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	display: grid;
+	place-items: center;
+	font-size: 0.7rem;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	background: rgba(10, 10, 10, 0.58);
+	color: rgba(244, 239, 228, 0.88);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	backdrop-filter: blur(6px);
+}
+.orion-slayt__buyut {
+	position: absolute;
+	right: 0.85rem;
+	bottom: 0.85rem;
+	z-index: 2;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	display: grid;
+	place-items: center;
+	background: rgba(10, 10, 10, 0.74);
+	color: var(--o-altin-acik);
+	border: 1px solid rgba(232, 207, 142, 0.45);
+	font-size: 0.9rem;
+	opacity: 0;
+	transform: scale(0.88);
+	transition: opacity 0.28s, transform 0.28s;
+}
+.orion-slayt:hover .orion-slayt__buyut,
+.orion-slayt:focus-visible .orion-slayt__buyut {
+	opacity: 1;
+	transform: scale(1);
+}
+
+.orion-slayt__bilgi {
+	padding: 0.95rem 1.15rem 1.05rem;
+	border-top: 1px solid rgba(201, 165, 90, 0.18);
+	display: flex;
+	flex-direction: column;
+	gap: 0.18rem;
+	background: linear-gradient(180deg, rgba(20, 20, 20, 0.96), rgba(12, 12, 12, 0.99));
+}
+.orion-slayt__bilgi small {
+	font-size: 0.68rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--o-altin);
+}
+.orion-slayt__bilgi b {
+	font-size: 0.95rem;
+	font-weight: 600;
+	color: #F4EFE4;
+	letter-spacing: -0.01em;
+}
+
+.orion-slider__alt {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-inline: clamp(1.1rem, 4vw, 2.5rem);
+	margin-top: 0.6rem;
+}
+.orion-slider__cubuk {
+	flex: 1 1 200px;
+	max-width: 320px;
+	height: 3px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.1);
+	overflow: hidden;
+}
+.orion-slider__cubuk span {
+	display: block;
+	height: 100%;
+	width: 15%;
+	border-radius: inherit;
+	background: var(--o-altin-gecis);
+	transition: width 0.25s ease-out;
+}
+.orion-slider__noktalar {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.42rem;
+}
+.orion-slider__nokta {
+	width: 8px;
+	height: 8px;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.22);
+	cursor: pointer;
+	transition: width 0.3s var(--o-egri), background 0.3s;
+}
+.orion-slider__nokta.is-aktif {
+	width: 24px;
+	background: var(--o-altin-gecis);
+}
+.orion-slider__ipucu {
+	font-size: 0.78rem;
+	color: var(--o-gri);
+}
+
+/* 5. Tam Ekran Lüks Fotoğraf Lightbox */
+.orion-lb {
+	position: fixed;
+	inset: 0;
+	z-index: 10000;
+	display: grid;
+	place-items: center;
+	padding: clamp(1rem, 3vw, 2.5rem);
+}
+.orion-lb[hidden] {
+	display: none !important;
+}
+.orion-lb__perde {
+	position: absolute;
+	inset: 0;
+	background: rgba(6, 6, 6, 0.92);
+	backdrop-filter: blur(20px);
+	-webkit-backdrop-filter: blur(20px);
+}
+.orion-lb__icerik {
+	position: relative;
+	z-index: 2;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	max-width: min(92vw, 1024px);
+	animation: o-panel 0.35s var(--o-egri);
+}
+.orion-lb__icerik img {
+	display: block;
+	width: auto;
+	height: auto;
+	max-width: min(90vw, var(--lb-w, 1024px));
+	max-height: 78vh;
+	border-radius: 18px;
+	border: 1px solid rgba(201, 165, 90, 0.42);
+	box-shadow: 0 36px 90px -20px rgba(0, 0, 0, 0.95);
+	background: #111;
+}
+.orion-lb__altyazi {
+	width: 100%;
+	margin-top: 0.9rem;
+	padding: 0.75rem 1.15rem;
+	border-radius: 14px;
+	background: rgba(20, 20, 20, 0.88);
+	border: 1px solid rgba(201, 165, 90, 0.26);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+}
+.orion-lb__altyazi small {
+	display: block;
+	font-size: 0.68rem;
+	font-weight: 700;
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+	color: var(--o-altin);
+}
+.orion-lb__altyazi strong {
+	font-size: 0.96rem;
+	color: #fff;
+}
+.orion-lb__altyazi > span {
+	font-size: 0.82rem;
+	font-weight: 600;
+	color: var(--o-altin-acik);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.orion-lb__kapat {
+	position: absolute;
+	top: 1.2rem;
+	right: 1.2rem;
+	z-index: 3;
+	width: 46px;
+	height: 46px;
+	border-radius: 50%;
+	border: 1px solid rgba(201, 165, 90, 0.4);
+	background: rgba(20, 20, 20, 0.85);
+	color: #fff;
+	font-size: 1.6rem;
+	line-height: 1;
+	cursor: pointer;
+	transition: background 0.25s, transform 0.25s;
+}
+.orion-lb__kapat:hover {
+	background: var(--o-altin-gecis);
+	color: #0A0A0A;
+	transform: rotate(90deg);
+}
+.orion-lb__ok {
+	position: absolute;
+	top: 50%;
+	translate: 0 -50%;
+	z-index: 3;
+	width: 50px;
+	height: 50px;
+	border-radius: 50%;
+	border: 1px solid rgba(201, 165, 90, 0.4);
+	background: rgba(20, 20, 20, 0.85);
+	color: var(--o-altin-acik);
+	display: grid;
+	place-items: center;
+	cursor: pointer;
+	transition: background 0.25s, transform 0.25s, color 0.25s;
+}
+.orion-lb__ok:hover {
+	background: var(--o-altin-gecis);
+	color: #0A0A0A;
+	transform: scale(1.08);
+}
+.orion-lb__ok--sol { left: clamp(0.75rem, 2.5vw, 2rem); }
+.orion-lb__ok--sag { right: clamp(0.75rem, 2.5vw, 2rem); }
+
+/* 6. Gündüz (Light) Modu Uyumları */
+html[data-tema="acik"] .orion-portre__cerceve,
+html[data-tema="acik"] .orion-ekip-sahne__cerceve {
+	background: #FFFFFF !important;
+	border-color: rgba(140, 106, 43, 0.3) !important;
+	box-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.14) !important;
+}
+html[data-tema="acik"] .orion-portre__altyazi-sol strong,
+html[data-tema="acik"] .orion-ekip-sahne__sol strong {
+	color: #0A0A0A !important;
+}
+html[data-tema="acik"] .orion-ekip-sahne__etiketler span {
+	background: #F6F2E8 !important;
+	color: #7A5B21 !important;
+	border-color: rgba(140, 106, 43, 0.28) !important;
+}
+html[data-tema="acik"] .orion-slayt {
+	background: #FFFFFF !important;
+	border-color: rgba(10, 10, 10, 0.1) !important;
+	box-shadow: 0 22px 50px -22px rgba(0, 0, 0, 0.14) !important;
+}
+html[data-tema="acik"] .orion-slayt--yonetim {
+	border-color: rgba(140, 106, 43, 0.55) !important;
+}
+html[data-tema="acik"] .orion-slayt__bilgi {
+	background: #FFFFFF !important;
+	border-top-color: rgba(140, 106, 43, 0.18) !important;
+}
+html[data-tema="acik"] .orion-slayt__bilgi small {
+	color: #8C6A2B !important;
+}
+html[data-tema="acik"] .orion-slayt__bilgi b {
+	color: #0A0A0A !important;
+}
+html[data-tema="acik"] .orion-slider__ok {
+	background: #FFFFFF !important;
+	color: #8C6A2B !important;
+	border-color: rgba(140, 106, 43, 0.35) !important;
+}
+html[data-tema="acik"] .orion-slider__ok:hover:not(:disabled) {
+	background: var(--o-altin-gecis) !important;
+	color: #FFFFFF !important;
+}
+html[data-tema="acik"] .orion-slider__sayac b {
+	color: #8C6A2B !important;
+}
+html[data-tema="acik"] .orion-slider__cubuk {
+	background: rgba(10, 10, 10, 0.1) !important;
+}
+html[data-tema="acik"] .orion-slider__nokta {
+	background: rgba(10, 10, 10, 0.2) !important;
+}
+html[data-tema="acik"] .orion-slider__nokta.is-aktif {
+	background: var(--o-altin-gecis) !important;
+}
+
+/* 7. Mobil ve Tablet Duyarlılık */
+@media (max-width: 960px) {
+	.orion-portre--ekip {
+		margin: 2.6rem auto 1.6rem;
+		max-width: 580px;
+	}
+	.orion-portre--ekip .orion-portre__rozet {
+		left: 10px;
+		top: -20px;
+	}
+	.orion-galeri--gercek {
+		grid-template-columns: 1fr 1fr;
+		grid-template-rows: 260px 220px;
+	}
+	.orion-slayt {
+		flex-basis: 272px;
+	}
+	.orion-slayt--genis {
+		flex-basis: 548px;
+	}
+	.orion-slayt__medya {
+		height: 381px;
+	}
+}
+@media (max-width: 640px) {
+	.orion-portre__altyazi {
+		left: 0.8rem !important;
+		right: 0.8rem !important;
+		bottom: 0.65rem !important;
+		font-size: 0.62rem !important;
+	}
+	.orion-portre--ekip .orion-portre__rozet {
+		padding: 0.55rem 0.8rem;
+		top: -18px;
+	}
+	.orion-portre--ekip .orion-portre__rozet b {
+		font-size: 1.45rem;
+	}
+	.orion-portre--ekip .orion-portre__rozet--2 {
+		display: none;
+	}
+	.orion-galeri--gercek {
+		grid-template-columns: 1fr;
+		grid-template-rows: none;
+		grid-auto-rows: 240px;
+	}
+	.orion-ekip-sahne__cerceve {
+		padding: 10px 10px 0;
+		border-radius: 20px;
+	}
+	.orion-ekip-sahne__gorsel {
+		border-radius: 13px;
+	}
+	.orion-slayt {
+		flex-basis: 255px;
+	}
+	.orion-slayt--genis {
+		flex-basis: min(84vw, 460px);
+	}
+	.orion-slayt__medya {
+		height: 357px;
+	}
+	.orion-slider__ipucu {
+		width: 100%;
+	}
+	.orion-slider__kontroller {
+		margin-left: auto;
+	}
+	.orion-ust__ic {
+		gap: 0.45rem !important;
+	}
+	.orion-logo {
+		gap: 0.55rem !important;
+	}
+	.orion-logo__ad {
+		font-size: 1.02rem !important;
+	}
+	.orion-ust__aksiyonlar {
+		gap: 0.45rem !important;
+		margin-left: auto;
+	}
+	.orion-lb__ok {
+		top: auto;
+		bottom: 1.2rem;
+		translate: none;
+	}
+}
