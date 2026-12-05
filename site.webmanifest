@@ -1,0 +1,17 @@
+{
+  "name": "Orion Denetim Mali Müşavirlik",
+  "short_name": "Orion Mali",
+  "description": "2006'dan bu yana Türkiye geneli ve yurt dışına profesyonel mali müşavirlik ve vergi danışmanlığı.",
+  "start_url": "/orionweb/",
+  "display": "standalone",
+  "background_color": "#0A0A0A",
+  "theme_color": "#C9A55A",
+  "icons": [
+    {
+      "src": "/orionweb/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
