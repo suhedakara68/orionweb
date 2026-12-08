@@ -723,7 +723,17 @@
 		"Ataşehir Merkez Ofis": "Ataşehir Headquarters",
 		"Stratejik Mali Danışmanlık & Yönetim": "Strategic Financial Advisory & Management",
 		"Dijital Muhasebe & Mevzuat Uyumu": "Digital Accounting & Regulatory Compliance",
-		"↔ Kaydırarak inceleyin · Büyütmek için fotoğrafa tıklayın": "↔ Swipe or drag to explore · Click any photo to enlarge"
+		"↔ Kaydırarak inceleyin · Büyütmek için fotoğrafa tıklayın": "↔ Swipe or drag to explore · Click any photo to enlarge",
+		"Biz Kimiz? · Hakkımızda": "Who Are We? · About Us",
+		"Ekibimizi Yakından Tanıyın →": "Meet Our Full Team →",
+		", işletmelerin yalnızca muhasebe kayıtlarını tutan bir büro değil; her adımda yanlarında olan, samimi, ulaşılabilir ve sarsılmaz bir yol arkadaşı olduk. Açık ve şeffaf iletişim anlayışımızla Türkiye'nin dört bir yanındaki ve yurt dışındaki mükelleflerimize aynı titizlik ve yakınlıkla hizmet veriyoruz.": ", we have been more than a bookkeeping firm—standing by our clients at every step with transparent, accessible, and steadfast financial advisory across Turkey and internationally.",
+		"Mevzuatın karmaşasında kaybolmanıza izin vermeyiz; her durumu anlaşılır, açık ve dürüstçe aktarırız.": "We guide you clearly through complex regulations with straightforward, transparent communication.",
+		"Yirmi yılı aşkın deneyimle vergi risklerinizi minimize eder, mevzuata tam uyum güvencesi sunarız.": "Over two decades of experience minimizing tax risks while ensuring full statutory compliance.",
+		"RESMÎ VERGİ & SGK TAKVİMİ": "OFFICIAL TAX & SSI CALENDAR",
+		"Yaklaşan Yasal Beyan ve Ödeme Günleri": "Upcoming Statutory Filing & Payment Deadlines",
+		"Tüm Takvimi İncele": "View Full Calendar",
+		"Süresi Doldu": "Expired",
+		"Bugün Son Gün": "Due Today"
 	};
 
 	var MONTHS_TR_EN = {
@@ -737,12 +747,19 @@
 	function cevirDinamikMetin( str ) {
 		if ( TR_TO_EN[ str ] ) return TR_TO_EN[ str ];
 
+		var mExp = str.match( /^✦\s*ORION DENETİM\s*·\s*(\d+\+)\s*YILLIK TECRÜBE$/ );
+		if ( mExp ) return '✦ ORION ADVISORY · ' + mExp[1] + ' YEARS EXPERIENCE';
+
 		// "X gün kaldı" / "X gün"
 		var m1 = str.match( /^(⏳\s*)?(\d+)\s+gün\s+kaldı$/ );
 		if ( m1 ) return ( m1[1] || '' ) + m1[2] + ' days left';
 
 		var m2 = str.match( /^(\d+)\s+gün$/ );
 		if ( m2 ) return m2[1] + ' days';
+
+		// "28 Aralık · Resmi Son Gün"
+		var m3b = str.match( /^(\d+)\s+(Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık)\s*·\s*Resmi Son Gün$/ );
+		if ( m3b ) return m3b[1] + ' ' + MONTHS_TR_EN[ m3b[2] ] + ' · Statutory Deadline';
 
 		// "28 Aralık" etc.
 		var m3 = str.match( /^(\d+)\s+(Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık)$/ );

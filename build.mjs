@@ -189,13 +189,33 @@ function renderCalendar(adet = 6) {
 }
 
 
-const galeriSection = `<div class="orion-bolum">
-  <div class="alignwide orion-bolum-ust">
-    <div>
-      <p class="orion-ust-baslik orion-reveal">Kurumsal Bakış &amp; Çalışma Disiplinimiz</p>
-      <h2 class="orion-reveal">Rakamların arkasındaki <em class="orion-altin-metin">titizlik ve tecrübe.</em></h2>
+const galeriSection = `<section id="hakkimizda" class="orion-bolum orion-anasayfa-hakkimizda">
+  <div class="alignwide orion-bolum-ust orion-hakkimizda-ust">
+    <div class="orion-hakkimizda-ust__sol">
+      <p class="orion-ust-baslik orion-reveal">Biz Kimiz? · Hakkımızda</p>
+      <h2 class="orion-reveal">Rakamların Ötesinde, <em class="orion-altin-metin">Güvene Dayalı Bir Ortaklık.</em></h2>
+      <p class="orion-hakkimizda-ust__ozet orion-reveal"><strong>2006 yılından bu yana</strong>, işletmelerin yalnızca muhasebe kayıtlarını tutan bir büro değil; her adımda yanlarında olan, samimi, ulaşılabilir ve sarsılmaz bir yol arkadaşı olduk. Açık ve şeffaf iletişim anlayışımızla Türkiye'nin dört bir yanındaki ve yurt dışındaki mükelleflerimize aynı titizlik ve yakınlıkla hizmet veriyoruz.</p>
     </div>
-    <p class="orion-bolum-ust__metin orion-reveal">Her işletmeye butik ilgi, her evraka sıfır hata prensibiyle yaklaşıyoruz. Ofisimizden ve dijital kanallarımızdan kesintisiz mali müşavirlik sunuyoruz.</p>
+    <div class="orion-hakkimizda-ust__sag orion-reveal">
+      <a href="/hakkimizda/" class="wp-block-button__link">Ekibimizi Yakından Tanıyın →</a>
+    </div>
+  </div>
+  <div class="alignwide orion-degerler-izgara orion-degerler-izgara--anasayfa orion-reveal">
+    <div class="orion-deger-kart">
+      <span class="orion-deger-kart__ikon">⚖️</span>
+      <h3>Şeffaf &amp; Dürüst İletişim</h3>
+      <p>Mevzuatın karmaşasında kaybolmanıza izin vermeyiz; her durumu anlaşılır, açık ve dürüstçe aktarırız.</p>
+    </div>
+    <div class="orion-deger-kart">
+      <span class="orion-deger-kart__ikon">🛡️</span>
+      <h3>2006'dan Beri Sarsılmaz Güven</h3>
+      <p>Yirmi yılı aşkın deneyimle vergi risklerinizi minimize eder, mevzuata tam uyum güvencesi sunarız.</p>
+    </div>
+    <div class="orion-deger-kart">
+      <span class="orion-deger-kart__ikon">🌐</span>
+      <h3>Türkiye Geneli &amp; Yurt Dışı</h3>
+      <p>Teknopark, serbest bölge ve yurt dışı hizmet ihracatı dahil ulusal ve uluslararası vizyon.</p>
+    </div>
   </div>
   <div class="alignwide orion-galeri orion-galeri--gercek orion-reveal">
     <figure class="orion-galeri__gercek">
@@ -215,36 +235,45 @@ const galeriSection = `<div class="orion-bolum">
       <figcaption><small>Kurumsal Standart</small><b>Modern Dijital Altyapı &amp; Hızlı Dönüş</b></figcaption>
     </figure>
   </div>
-</div>`;
+</section>`;
 
 const ctaSection = `<div class="orion-bolum orion-bolum--dar"><div class="alignwide orion-cta orion-reveal"><div class="orion-cta__foto" aria-hidden="true"><img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1600&q=80" alt="Finans ve Ticaret Merkezi" loading="lazy"></div><p class="has-text-align-center orion-ust-baslik">İlk Görüşme Ücretsiz</p><h2 class="has-text-align-center">İşletmenizin mali süreçlerini <em class="orion-altin-metin">güvenle yönetin.</em></h2><p class="has-text-align-center">15 dakikalık bir ön görüşmede mevcut durumunuzu değerlendirelim, yasal vergi avantajlarınızı ve kurumsal çözüm önerilerimizi paylaşalım.</p><div class="wp-block-buttons is-center"><div class="wp-block-button orion-miknatis"><a class="wp-block-button__link" href="${FIRMA.ofisTelHref}">📞 Ofis: ${esc(FIRMA.ofisTel)}</a></div><div class="wp-block-button orion-miknatis"><a class="wp-block-button__link" href="${FIRMA.cepTelHref}">📱 Cep: ${esc(FIRMA.cepTel)}</a></div><div class="wp-block-button is-style-orion-cerceve orion-miknatis"><a class="wp-block-button__link" href="/iletisim/">Online Teklif Alın</a></div></div></div></div>`;
 
 function renderBantTakvim() {
-  const items = takvim10.slice(0, 4).map((d, i) => {
+  const aktifler = takvim10.filter((d) => !d.doldu && d.kalan >= 0);
+  const liste = (aktifler.length >= 4 ? aktifler : takvim10).slice(0, 4);
+  const items = liste.map((d, i) => {
     const isExpired = d.doldu || d.kalan < 0;
     const isUrgent = !isExpired && d.kalan <= 5;
-    const durumCls = isExpired ? 'orion-bant-kart--doldu' : (isUrgent ? 'orion-bant-kart--acil' : '');
-    const durumEtiket = isExpired ? '⚠️ Süresi Doldu' : (d.kalan === 0 ? '🔔 Bugün Son Gün' : `⏳ ${d.kalan} gün kaldı`);
-    return `<div class="orion-bant-kart ${durumCls} orion-reveal" style="--i:${i}">
-      <div class="orion-bant-kart__tarih"><b>${d.gun}</b><span>${esc(d.ayKisa)}</span></div>
-      <div class="orion-bant-kart__bilgi">
-        <h4 class="${isExpired ? 'orion-cizili' : ''}">${esc(d.ad)}</h4>
-        <span class="orion-bant-kart__durum">${durumEtiket}</span>
+    const durumCls = isExpired ? 'orion-takvim-kart--doldu' : (isUrgent ? 'orion-takvim-kart--acil' : '');
+    const durumEtiket = isExpired ? 'Süresi Doldu' : (d.kalan === 0 ? 'Bugün Son Gün' : `${d.kalan} gün kaldı`);
+    return `<article class="orion-takvim-kart ${durumCls} orion-reveal" style="--i:${i}">
+      <div class="orion-takvim-kart__ust">
+        <div class="orion-takvim-kart__tarih">
+          <b>${d.gun}</b>
+          <span>${esc(d.ayKisa)}</span>
+        </div>
+        <span class="orion-takvim-kart__rozet"><i></i>${esc(durumEtiket)}</span>
       </div>
-    </div>`;
+      <div class="orion-takvim-kart__govde">
+        <h4 class="${isExpired ? 'orion-cizili' : ''}">${esc(d.ad)}</h4>
+        <p>${esc(d.tarih)} · Resmi Son Gün</p>
+      </div>
+    </article>`;
   }).join('');
 
-  return `<div class="orion-takvim-bandi-bolum alignwide">
-    <div class="orion-takvim-bandi">
-      <div class="orion-takvim-bandi__baslik">
-        <span class="orion-ust-baslik">Resmî Takvim</span>
-        <h3>Güncel Vergi &amp; SGK Takvimi</h3>
-        <p>Mali yükümlülüklerinizi kaçırmayın; süresi dolan bildirimler otomatik işaretlenir.</p>
-        <a href="/mali-gundem/" class="orion-takvim-bandi__link">Tüm Takvimi İncele →</a>
+  return `<section class="orion-takvim-modern-bolum alignwide" aria-label="Güncel Vergi ve SGK Takvimi">
+    <div class="orion-takvim-modern">
+      <div class="orion-takvim-modern__ust">
+        <div class="orion-takvim-modern__baslik">
+          <span class="orion-takvim-modern__etiket"><i class="orion-nabiz"></i> RESMÎ VERGİ &amp; SGK TAKVİMİ</span>
+          <h3>Yaklaşan Yasal Beyan ve Ödeme Günleri</h3>
+        </div>
+        <a href="/mali-gundem/" class="orion-takvim-modern__link">Tüm Takvimi İncele <span aria-hidden="true">→</span></a>
       </div>
-      <div class="orion-takvim-bandi__kartlar">${items}</div>
+      <div class="orion-takvim-modern__izgara">${items}</div>
     </div>
-  </div>`;
+  </section>`;
 }
 
 const rakamlarSection = renderBantTakvim();
@@ -322,7 +351,7 @@ const homeMain = `
   <div class="orion-hero__cizgi" aria-hidden="true"></div>
   <canvas class="orion-gokyuzu" aria-hidden="true"></canvas><div class="orion-hero__isik" aria-hidden="true"></div><div class="orion-hero__izgara" aria-hidden="true"></div>
   <div class="wp-block-columns alignwide are-vertically-aligned-center orion-hero__kolonlar">
-    <div class="wp-block-column" style="flex-basis:50%">
+    <div class="wp-block-column" style="flex-basis:52%">
       <p class="orion-ust-baslik orion-reveal">Mali Müşavirlik &amp; Stratejik Danışmanlık</p>
       <h1 class="orion-hero__baslik orion-reveal">Mali Müşavirlikte <em class="orion-altin-metin">Kurumsal Standart</em><span class="orion-donen" data-kelimeler="güven.|hız.|şeffaflık.|tecrübe."> güven.</span></h1>
       <p class="orion-hero__metin orion-reveal has-orta-font-size">Muhasebe, şirket kuruluşu, vergi danışmanlığı, bordro-SGK ve e-dönüşüm süreçlerinizi tek çatı altında, tamamen dijital ve zamanında yönetiyoruz. Siz işinizi büyütün; rakamlarınız <strong>Orion</strong> güvencesinde.</p>
@@ -336,7 +365,7 @@ const homeMain = `
         <li><span>✓</span> Aynı gün geri dönüş</li>
       </ul>
     </div>
-    <div class="wp-block-column" style="flex-basis:50%">
+    <div class="wp-block-column" style="flex-basis:48%">
       <div class="orion-portre orion-portre--ekip orion-reveal">
         <figure class="orion-portre__cerceve">
           <div class="orion-portre__kare orion-portre__kare--ekip">
@@ -344,16 +373,12 @@ const homeMain = `
           </div>
           <figcaption class="orion-portre__altyazi">
             <div class="orion-portre__altyazi-sol">
-              <small>✦ ORION DENETİM MALİ MÜŞAVİRLİK</small>
+              <small>✦ ORION DENETİM · ${TECRUBE}+ YILLIK TECRÜBE</small>
               <strong>Uzman Kadromuz &amp; Ataşehir Merkez Ofis</strong>
             </div>
             <a href="/hakkimizda/" class="orion-portre__link">Biz Kimiz? →</a>
           </figcaption>
         </figure>
-        <div class="orion-portre__rozet">
-          <b>${TECRUBE}+</b>
-          <span>Yıllık Kıdem &amp;<br>Mevzuat Güvencesi</span>
-        </div>
       </div>
     </div>
   </div>
@@ -513,7 +538,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap">
-<link rel="stylesheet" href="/assets/css/main.css?v=2.0.9">
+<link rel="stylesheet" href="/assets/css/main.css?v=2.2.0">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
 <body>
@@ -634,7 +659,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 </div>
 <div class="orion-ilerleme" aria-hidden="true"></div>
 <script>window.ORION=${JSON.stringify({ rest: '/api/', canli: 1, tel: FIRMA.telefon, firma: FIRMA.ad })};</script>
-<script defer src="/assets/js/main.js?v=2.0.9"></script>
+<script defer src="/assets/js/main.js?v=2.2.0"></script>
 </body>
 </html>`;
 }
