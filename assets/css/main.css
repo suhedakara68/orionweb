@@ -2645,3 +2645,364 @@ html[data-tema="acik"] .orion-slider__nokta.is-aktif {
 		translate: none;
 	}
 }
+
+/* ==========================================================================
+   v8 · MODERN VERGİ TAKVİMİ (ÇAKIŞMASIZ ŞERİT & KARTLAR), HERO 1. FOTOĞRAF & ANASAYFA HAKKIMIZDA
+   ========================================================================== */
+
+/* 1. En Üstteki Vergi Takvimi & Kur Şeridi — %100 Çakışmasız Modern Kapsül Tasarım */
+.orion-serit {
+	height: 42px !important;
+	background: #070707 !important;
+	border-bottom: 1px solid rgba(201, 165, 90, 0.24) !important;
+	display: flex;
+	align-items: center;
+}
+.orion-serit__etiket {
+	flex: none;
+	height: 100%;
+	padding: 0 1.15rem !important;
+	background: #070707 !important;
+	border-right: 1px solid rgba(201, 165, 90, 0.28);
+	display: inline-flex;
+	align-items: center;
+	gap: 0.55rem;
+	font-size: 0.7rem !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.14em !important;
+	text-transform: uppercase;
+	color: var(--o-altin-acik) !important;
+	position: relative;
+	z-index: 4;
+	box-shadow: 12px 0 20px -8px rgba(0, 0, 0, 0.95);
+}
+.orion-serit__akis {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	-webkit-mask-image: linear-gradient(90deg, transparent 0px, #000 32px, #000 calc(100% - 32px), transparent 100%) !important;
+	mask-image: linear-gradient(90deg, transparent 0px, #000 32px, #000 calc(100% - 32px), transparent 100%) !important;
+}
+.orion-kur {
+	padding: 0 1.35rem !important;
+	gap: 0.55rem !important;
+	font-size: 0.79rem !important;
+}
+.orion-kur--takvim .orion-kur__fark {
+	padding: 0.14rem 0.56rem;
+	border-radius: 999px;
+	background: rgba(201, 165, 90, 0.15);
+	border: 1px solid rgba(201, 165, 90, 0.36);
+	color: var(--o-altin-acik) !important;
+	font-size: 0.69rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+}
+html[data-tema="acik"] .orion-serit {
+	background: #EFEAE0 !important;
+	border-bottom-color: rgba(140, 106, 43, 0.24) !important;
+}
+html[data-tema="acik"] .orion-serit__etiket {
+	background: #EFEAE0 !important;
+	border-right-color: rgba(140, 106, 43, 0.28) !important;
+	color: #7A5B21 !important;
+	box-shadow: 12px 0 20px -8px rgba(239, 234, 224, 0.98) !important;
+}
+html[data-tema="acik"] .orion-kur--takvim .orion-kur__fark {
+	background: rgba(140, 106, 43, 0.12) !important;
+	border-color: rgba(140, 106, 43, 0.32) !important;
+	color: #7A5B21 !important;
+}
+
+/* 2. Hero Altı Modern Resmî Vergi & SGK Takvimi (Arkadaki Yazıyla Asla Çakışmaz) */
+.orion-hero--foto {
+	padding-block: clamp(2.8rem, 5.5vh, 4.8rem) clamp(3.4rem, 6vh, 5rem) !important;
+}
+.orion-hero__foto img {
+	filter: grayscale(1) contrast(1.1) brightness(0.32) !important;
+}
+.orion-portre--ekip {
+	max-width: 545px !important;
+	margin: 0.4rem 0 0.4rem auto !important;
+}
+.orion-portre--ekip::before {
+	inset: 12px -12px -12px 12px !important;
+	border-radius: 24px !important;
+	border-color: rgba(201, 165, 90, 0.28) !important;
+}
+.orion-portre__cerceve {
+	padding: 10px 10px 0 !important;
+	border-radius: 22px !important;
+	background: linear-gradient(160deg, rgba(22, 22, 22, 0.97), rgba(11, 11, 11, 0.99)) !important;
+	border: 1px solid rgba(201, 165, 90, 0.38) !important;
+	box-shadow: 0 30px 70px -22px rgba(0, 0, 0, 0.82), 0 0 42px -20px rgba(201, 165, 90, 0.18) !important;
+}
+
+.orion-takvim-modern-bolum {
+	position: relative;
+	z-index: 3;
+	margin: 2.2rem auto 0.5rem !important;
+	padding-inline: clamp(1.1rem, 4vw, 2.5rem);
+}
+.orion-takvim-modern {
+	padding: clamp(1.4rem, 3vw, 2rem);
+	border-radius: 26px;
+	background:
+		radial-gradient(600px 220px at 15% 0%, rgba(201, 165, 90, 0.1), transparent 70%),
+		linear-gradient(160deg, rgba(22, 22, 22, 0.95), rgba(12, 12, 12, 0.98));
+	border: 1px solid rgba(201, 165, 90, 0.28);
+	box-shadow: 0 28px 65px -24px rgba(0, 0, 0, 0.78);
+}
+.orion-takvim-modern__ust {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-bottom: 1.25rem;
+	margin-bottom: 1.35rem;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.orion-takvim-modern__baslik {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.65rem 1.1rem;
+}
+.orion-takvim-modern__etiket {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.32rem 0.8rem;
+	border-radius: 999px;
+	font-size: 0.68rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	background: rgba(201, 165, 90, 0.12);
+	border: 1px solid rgba(201, 165, 90, 0.34);
+	color: var(--o-altin-acik);
+}
+.orion-takvim-modern__baslik h3 {
+	margin: 0 !important;
+	font-size: clamp(1.15rem, 1.8vw, 1.4rem) !important;
+	color: #fff;
+	letter-spacing: -0.02em !important;
+}
+.orion-takvim-modern__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.5rem 1.05rem;
+	border-radius: 999px;
+	font-size: 0.82rem;
+	font-weight: 600;
+	color: var(--o-altin-acik) !important;
+	text-decoration: none !important;
+	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid rgba(201, 165, 90, 0.34);
+	transition: background 0.3s, transform 0.3s, border-color 0.3s, color 0.3s;
+}
+.orion-takvim-modern__link:hover {
+	background: var(--o-altin-gecis);
+	color: #0A0A0A !important;
+	border-color: transparent;
+	transform: translateX(2px);
+}
+.orion-takvim-modern__izgara {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 1rem;
+}
+.orion-takvim-kart {
+	padding: 1.15rem 1.2rem;
+	border-radius: 18px;
+	background: rgba(255, 255, 255, 0.03);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 1rem;
+	transition: transform 0.35s var(--o-egri), border-color 0.35s, background 0.35s;
+}
+.orion-takvim-kart:hover {
+	transform: translateY(-4px);
+	border-color: rgba(201, 165, 90, 0.48);
+	background: rgba(201, 165, 90, 0.05);
+}
+.orion-takvim-kart__ust {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 0.6rem;
+}
+.orion-takvim-kart__tarih {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-width: 56px;
+	height: 56px;
+	padding: 0 0.5rem;
+	border-radius: 14px;
+	background: linear-gradient(145deg, rgba(201, 165, 90, 0.16), rgba(201, 165, 90, 0.05));
+	border: 1px solid rgba(201, 165, 90, 0.36);
+}
+.orion-takvim-kart__tarih b {
+	font-size: 1.35rem;
+	line-height: 1;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	color: #fff;
+}
+.orion-takvim-kart__tarih span {
+	margin-top: 0.18rem;
+	font-size: 0.64rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--o-altin-acik);
+}
+.orion-takvim-kart__rozet {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.38rem;
+	padding: 0.26rem 0.65rem;
+	border-radius: 999px;
+	font-size: 0.72rem;
+	font-weight: 600;
+	background: rgba(255, 255, 255, 0.06);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	color: #E5E0D5;
+	white-space: nowrap;
+}
+.orion-takvim-kart__rozet i {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--o-altin-acik);
+}
+.orion-takvim-kart--acil .orion-takvim-kart__rozet {
+	background: rgba(201, 165, 90, 0.18);
+	border-color: rgba(232, 207, 142, 0.45);
+	color: var(--o-altin-acik);
+}
+.orion-takvim-kart--doldu {
+	opacity: 0.72;
+}
+.orion-takvim-kart--doldu .orion-takvim-kart__rozet {
+	background: rgba(248, 113, 113, 0.14);
+	border-color: rgba(248, 113, 113, 0.35);
+	color: #fca5a5;
+}
+.orion-takvim-kart--doldu .orion-takvim-kart__rozet i {
+	background: #f87171;
+}
+.orion-takvim-kart__govde h4 {
+	margin: 0 0 0.25rem !important;
+	font-size: 1rem !important;
+	line-height: 1.32;
+	color: #fff;
+}
+.orion-takvim-kart__govde p {
+	margin: 0;
+	font-size: 0.78rem;
+	color: var(--o-gri);
+}
+
+/* Light Mode — Modern Vergi Takvimi */
+html[data-tema="acik"] .orion-takvim-modern {
+	background: #FFFFFF !important;
+	border-color: rgba(140, 106, 43, 0.25) !important;
+	box-shadow: 0 24px 55px -22px rgba(0, 0, 0, 0.1) !important;
+}
+html[data-tema="acik"] .orion-takvim-modern__ust {
+	border-bottom-color: rgba(10, 10, 10, 0.08) !important;
+}
+html[data-tema="acik"] .orion-takvim-modern__etiket {
+	background: #F7F3EA !important;
+	color: #7A5B21 !important;
+	border-color: rgba(140, 106, 43, 0.3) !important;
+}
+html[data-tema="acik"] .orion-takvim-modern__baslik h3 {
+	color: #0A0A0A !important;
+}
+html[data-tema="acik"] .orion-takvim-modern__link {
+	background: #FAF8F3 !important;
+	color: #7A5B21 !important;
+	border-color: rgba(140, 106, 43, 0.32) !important;
+}
+html[data-tema="acik"] .orion-takvim-modern__link:hover {
+	background: var(--o-altin-gecis) !important;
+	color: #FFFFFF !important;
+}
+html[data-tema="acik"] .orion-takvim-kart {
+	background: #FAF8F4 !important;
+	border-color: rgba(10, 10, 10, 0.08) !important;
+}
+html[data-tema="acik"] .orion-takvim-kart:hover {
+	background: #FFFFFF !important;
+	border-color: rgba(140, 106, 43, 0.45) !important;
+}
+html[data-tema="acik"] .orion-takvim-kart__tarih {
+	background: rgba(140, 106, 43, 0.1) !important;
+	border-color: rgba(140, 106, 43, 0.28) !important;
+}
+html[data-tema="acik"] .orion-takvim-kart__tarih b {
+	color: #0A0A0A !important;
+}
+html[data-tema="acik"] .orion-takvim-kart__tarih span {
+	color: #7A5B21 !important;
+}
+html[data-tema="acik"] .orion-takvim-kart__rozet {
+	background: #EFECE3 !important;
+	border-color: rgba(10, 10, 10, 0.1) !important;
+	color: #3A362F !important;
+}
+html[data-tema="acik"] .orion-takvim-kart__govde h4 {
+	color: #0A0A0A !important;
+}
+
+/* 3. Ana Sayfa — Hakkımızda + Fotoğraflar Bölümü */
+.orion-hakkimizda-ust {
+	align-items: flex-end !important;
+	margin-bottom: 2rem !important;
+}
+.orion-hakkimizda-ust__sol {
+	max-width: 760px;
+}
+.orion-hakkimizda-ust__ozet {
+	margin: 0.9rem 0 0;
+	color: var(--o-gri);
+	font-size: 1.02rem;
+	line-height: 1.72;
+}
+.orion-hakkimizda-ust__ozet strong {
+	color: var(--o-altin-acik);
+}
+html[data-tema="acik"] .orion-hakkimizda-ust__ozet strong {
+	color: #7A5B21;
+}
+.orion-degerler-izgara--anasayfa {
+	margin: 0 auto 2rem !important;
+}
+
+@media (max-width: 960px) {
+	.orion-takvim-modern__izgara {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	.orion-portre--ekip {
+		max-width: 540px !important;
+		margin: 2rem auto 0.5rem !important;
+	}
+}
+@media (max-width: 600px) {
+	.orion-takvim-modern__izgara {
+		grid-template-columns: 1fr;
+	}
+	.orion-serit__etiket {
+		padding: 0 0.7rem !important;
+		font-size: 0 !important;
+		gap: 0 !important;
+	}
+}
