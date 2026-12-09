@@ -295,8 +295,8 @@
 			if ( akis.childNodes.length ) return;
 			var isEn = d.documentElement.lang === 'en-US';
 			var msg = isEn
-				? 'Welcome to **Orion Digital Guide**.\n\nOn behalf of **Orion Audit & CPA Advisory**, you can ask about company formation, tax, social security, e-Invoice, and advisory workflows.'
-				: '**' + ( C.firma || 'Orion Denetim Mali Müşavirlik' ) + '** dijital rehberine hoş geldiniz.\n\nŞirket kuruluşu, vergi, SGK, e-fatura ve danışmanlık süreçlerimiz hakkında sorularınızı iletebilirsiniz.';
+				? 'Hello! I am **ORI** — the digital financial assistant of **Orion Audit & CPA Advisory**.\n\nHow may I assist you with company formation, tax, social security, e-Invoice, or advisory processes?'
+				: 'Merhaba! Ben **ORI** — **' + ( C.firma || 'Orion Denetim Mali Müşavirlik' ) + '** dijital mali asistanıyım.\n\nŞirket kuruluşu, vergi, SGK, e-fatura ve danışmanlık süreçlerimiz hakkında size nasıl yardımcı olabilirim?';
 			ekle( 'asistan', msg, false );
 			gecmis.forEach( function ( g ) { ekle( g.rol, g.metin, false ); } );
 		}
@@ -845,7 +845,12 @@
 		"Üretim": "Manufacturing",
 		"İthalat & İhracat": "Import & Export",
 		"Teknopark & Ar-Ge": "Technopark & R&D",
-		"Serbest Bölge": "Free Zone"
+		"Serbest Bölge": "Free Zone",
+		"ORI · Dijital Asistan": "ORI · Digital Assistant",
+		"Orion Denetim Mali Rehberi": "Orion Financial Guide",
+		"Merhaba! Ben": "Hello! I'm",
+		"· Nasıl yardımcı olabilirim?": "· How can I help?",
+		"Instagram:": "Instagram:"
 	};
 
 	var MONTHS_TR_EN = {
@@ -934,6 +939,7 @@
 	var ATTR_TR_TO_EN = {
 		'Kısaca işletmenizden ve ihtiyacınızdan bahsedin…': 'Briefly describe your business and requirements…',
 		'Sorunuzu yazın…': 'Type your question…',
+		"ORI'ye sorunuzu yazın…": 'Ask ORI your question…',
 		'Güncel döviz kurları ve vergi takvimi': 'Live exchange rates and tax calendar',
 		'Ana menü': 'Main menu',
 		'Dil seçimi': 'Language selector',
@@ -947,8 +953,12 @@
 		'Kurumsal': 'Corporate',
 		'Hızlı iletişim': 'Quick contact',
 		'Hemen arayın': 'Call now',
+		'Instagram sayfamız': 'Our Instagram page',
+		'Instagram: @oriondenetim': 'Instagram: @oriondenetim',
 		'Orion AI Asistan': 'Orion AI Assistant',
 		'Orion Dijital Rehber': 'Orion Digital Guide',
+		'ORI Dijital Mali Asistan': 'ORI Digital Financial Assistant',
+		'ORI · Dijital Mali Asistan': 'ORI · Digital Financial Assistant',
 		'Hızlı Danışma': 'Quick Inquiry',
 		'Kapat': 'Close',
 		'Mesajınız': 'Your message',
