@@ -221,8 +221,8 @@
 			if ( akis.childNodes.length ) return;
 			var isEn = d.documentElement.lang === 'en-US';
 			var msg = isEn
-				? 'Hello! I am **Orion AI** ✦\n\nOn behalf of **Orion Audit & CPA Advisory**, I can answer your questions regarding company formation, tax, social security, e-Invoice, and financial processes. How may I assist you?'
-				: 'Merhaba! Ben **Orion AI** ✦\n\n' + ( C.firma || 'Orion Denetim Mali Müşavirlik' ) + ' adına şirket kuruluşu, vergi, SGK, e-fatura ve mali süreçler hakkındaki sorularınızı yanıtlayabilirim. Size nasıl yardımcı olabilirim?';
+				? 'Welcome to **Orion Digital Guide**.\n\nOn behalf of **Orion Audit & CPA Advisory**, you can ask about company formation, tax, social security, e-Invoice, and advisory workflows.'
+				: '**' + ( C.firma || 'Orion Denetim Mali Müşavirlik' ) + '** dijital rehberine hoş geldiniz.\n\nŞirket kuruluşu, vergi, SGK, e-fatura ve danışmanlık süreçlerimiz hakkında sorularınızı iletebilirsiniz.';
 			ekle( 'asistan', msg, false );
 			gecmis.forEach( function ( g ) { ekle( g.rol, g.metin, false ); } );
 		}
@@ -248,14 +248,6 @@
 		}
 		form.addEventListener( 'submit', function ( e ) { e.preventDefault(); gonder( inp.value ); } );
 		$$( '.orion-ai__oneriler button', ai ).forEach( function ( b ) { b.addEventListener( 'click', function () { gonder( b.textContent ); } ); } );
-
-		if ( ! sessionStorage.getItem( 'orion_selam' ) ) {
-			setTimeout( function () {
-				if ( ai.dataset.acik === 'true' ) return;
-				ai.classList.add( 'is-selam' ); sessionStorage.setItem( 'orion_selam', 1 );
-				setTimeout( function () { ai.classList.remove( 'is-selam' ); }, 7000 );
-			}, 6000 );
-		}
 	}
 
 	// =========================================================================
@@ -733,7 +725,53 @@
 		"Yaklaşan Yasal Beyan ve Ödeme Günleri": "Upcoming Statutory Filing & Payment Deadlines",
 		"Tüm Takvimi İncele": "View Full Calendar",
 		"Süresi Doldu": "Expired",
-		"Bugün Son Gün": "Due Today"
+		"Bugün Son Gün": "Due Today",
+		"Ataşehir Merkez Ofis · Ulusal & Yurt Dışı": "Ataşehir HQ · Across Turkey & International",
+		"✦ 2006'dan Bugüne": "✦ Since 2006",
+		"Uzman Kadromuz & Yönetim Ekibimiz": "Senior CPA & Leadership Team",
+		"Ekibimizi Tanıyın →": "Meet Our Team →",
+		"Kıdem & Tecrübe": "Seniority & Trust",
+		"1 Günde": "1-Day",
+		"Mevzuat Uyumu": "Legal Compliance",
+		"Hızlı Çözümler:": "Quick Solutions:",
+		"Teknopark & İhracat": "Technopark & Export",
+		"Vergi Hesapla": "Tax Calculator",
+		"2006'dan Beri · Ataşehir, İstanbul": "Since 2006 · Ataşehir, Istanbul",
+		"Biz Kimiz →": "About Us →",
+		"Mevzuata tam uyum": "Full compliance",
+		"Dijital süreç": "Digital workflow",
+		"Aynı gün dönüş": "Same-day response",
+		"Hakkımızda Sayfası →": "About Us Page →",
+		"Yönetim, Ekip & Ofisimiz": "Leadership, Team & Office",
+		"Ataşehir merkez ofisimiz ve uzman mali müşavir kadromuz": "Our Ataşehir headquarters and senior CPA advisory team",
+		"Kaydırarak inceleyin · Büyütmek için fotoğrafa tıklayın": "Swipe to explore · Click any photo to enlarge",
+		"Kurucu & Yönetim Kadrosu": "Founding & Leadership Team",
+		"Uzman Mali Kadromuz": "Senior Financial Advisory Team",
+		"Ataşehir Merkez Ofis": "Ataşehir Headquarters",
+		"Stratejik Mali Danışmanlık & Yönetim": "Strategic Financial Advisory & Leadership",
+		"Dijital Muhasebe & Mevzuat Uyumu": "Digital Accounting & Regulatory Compliance",
+		"Hızlı Danışma": "Quick Inquiry",
+		"Orion Dijital Rehber": "Orion Digital Guide",
+		"Mevzuat & Süreç Bilgisi": "Legislation & Workflow Guide",
+		"Online Teklif Alın →": "Request Online Quote →",
+		"Küçükbakkalköy, Ataşehir · Ofis Konumu": "Küçükbakkalköy, Ataşehir · Office Location",
+		"ORION DENETİM MALİ MÜŞAVİRLİK": "ORION AUDIT & CPA ADVISORY",
+		"E-Ticaret": "E-Commerce",
+		"Yazılım & Bilişim": "Software & IT",
+		"İnşaat": "Construction",
+		"Sağlık & Klinikler": "Healthcare & Clinics",
+		"Restoran & Kafe": "Hospitality & F&B",
+		"Lojistik": "Logistics",
+		"Gayrimenkul": "Real Estate",
+		"Serbest Meslek": "Independent Professionals",
+		"Tekstil": "Textile",
+		"Danışmanlık": "Consulting",
+		"Turizm": "Tourism",
+		"Eğitim": "Education",
+		"Üretim": "Manufacturing",
+		"İthalat & İhracat": "Import & Export",
+		"Teknopark & Ar-Ge": "Technopark & R&D",
+		"Serbest Bölge": "Free Zone"
 	};
 
 	var MONTHS_TR_EN = {
@@ -749,6 +787,9 @@
 
 		var mExp = str.match( /^✦\s*ORION DENETİM\s*·\s*(\d+\+)\s*YILLIK TECRÜBE$/ );
 		if ( mExp ) return '✦ ORION ADVISORY · ' + mExp[1] + ' YEARS EXPERIENCE';
+
+		var mYil = str.match( /^(\d+\+)\s*Yıl$/ );
+		if ( mYil ) return mYil[1] + ' Years';
 
 		// "X gün kaldı" / "X gün"
 		var m1 = str.match( /^(⏳\s*)?(\d+)\s+gün\s+kaldı$/ );
@@ -833,6 +874,8 @@
 		'Hızlı iletişim': 'Quick contact',
 		'Hemen arayın': 'Call now',
 		'Orion AI Asistan': 'Orion AI Assistant',
+		'Orion Dijital Rehber': 'Orion Digital Guide',
+		'Hızlı Danışma': 'Quick Inquiry',
 		'Kapat': 'Close',
 		'Mesajınız': 'Your message',
 		'Gönder': 'Send',
@@ -880,11 +923,11 @@
 				var em = $( 'em', h1 );
 				if ( h1.firstChild && h1.firstChild.nodeType === 3 ) {
 					if ( ! h1.dataset.trBas ) h1.dataset.trBas = h1.firstChild.nodeValue;
-					h1.firstChild.nodeValue = 'New Standard in ';
+					h1.firstChild.nodeValue = 'Corporate Standard in ';
 				}
 				if ( em ) {
 					if ( ! em.dataset.trEm ) em.dataset.trEm = em.textContent;
-					em.textContent = 'CPA Advisory';
+					em.textContent = 'CPA & Tax Advisory.';
 				}
 			} );
 			$$( '.orion-donen' ).forEach( function ( el ) {
@@ -1279,7 +1322,7 @@
 				lbImg.style.setProperty( '--lb-w', oge.w + 'px' );
 				lbImg.src = oge.src;
 				lbImg.alt = oge.alt;
-				if ( lbUst ) lbUst.textContent = oge.ustEl ? oge.ustEl.textContent : '';
+				if ( lbUst ) lbUst.textContent = oge.ustEl ? oge.ustEl.textContent.replace( /^(\d{2})(?=\S)/, '$1 · ' ) : '';
 				if ( lbBaslik ) lbBaslik.textContent = oge.basEl ? oge.basEl.textContent : '';
 				if ( lbSayac ) lbSayac.textContent = pad2( lbAktif + 1 ) + ' / ' + pad2( lbListe.length );
 			}
