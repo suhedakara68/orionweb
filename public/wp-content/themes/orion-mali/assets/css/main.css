@@ -3421,4 +3421,63 @@ html[data-tema="acik"] .orion-ai--minimal .orion-ai__ac {
 	}
 }
 
+/* ==========================================================================
+   v11 · RESMÎ Mᵐ MALİ MÜŞAVİRLİK AMBLEMİ & EKİP İSİM TİPOGRAFİSİ
+   ========================================================================== */
+.orion-logo {
+	gap: 0.78rem !important;
+}
+.orion-logo__link--amblem {
+	width: 38px !important;
+	height: 38px !important;
+	border-radius: 8px;
+	overflow: hidden;
+	background: #323278;
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	box-shadow:
+		0 6px 16px -6px rgba(0, 0, 0, 0.75),
+		0 0 0 1px rgba(201, 165, 90, 0.14);
+	transition: transform 0.28s var(--o-egri), border-color 0.28s, box-shadow 0.28s;
+}
+.orion-logo:hover .orion-logo__link--amblem {
+	transform: translateY(-1px);
+	border-color: rgba(232, 207, 142, 0.45);
+	box-shadow:
+		0 10px 20px -6px rgba(0, 0, 0, 0.82),
+		0 0 0 1px rgba(232, 207, 142, 0.24);
+}
+.orion-logo__amblem {
+	width: 100%;
+	height: 100%;
+	display: block;
+	object-fit: cover;
+	filter: none !important;
+}
+.orion-alt__ad {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.62rem;
+}
+.orion-alt__amblem {
+	width: 26px;
+	height: 26px;
+	border-radius: 6px;
+	flex: none;
+	display: block;
+	border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.orion-slayt__bilgi b {
+	font-size: 1.02rem !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.005em !important;
+}
+html[data-tema="acik"] .orion-logo__link--amblem {
+	border-color: rgba(50, 50, 120, 0.22);
+	box-shadow: 0 6px 14px -6px rgba(35, 35, 90, 0.28);
+}
+html[data-tema="acik"] .orion-alt__amblem {
+	border-color: rgba(50, 50, 120, 0.2);
+}
+
+
 

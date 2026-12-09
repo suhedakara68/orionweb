@@ -190,14 +190,14 @@ function renderCalendar(adet = 6) {
 
 
 const EKIP_SLAYTLAR = [
-  { src: '/assets/img/ekip/02.jpg', w: 683, h: 956, sinif: 'orion-slayt--yonetim', ust: 'Kurucu & Yönetim Kadrosu', baslik: 'Orion Denetim Mali Müşavirlik', alt: 'Orion Denetim Mali Müşavirlik — Kurucu ve Yönetim Kadrosu' },
-  { src: '/assets/img/ekip/10.jpg', w: 683, h: 956, sinif: 'orion-slayt--yonetim', ust: 'Kurucu & Yönetim Kadrosu', baslik: 'Orion Denetim Mali Müşavirlik', alt: 'Orion Denetim Mali Müşavirlik — Yönetim ve Mali Müşavirlik' },
-  { src: '/assets/img/ekip/08.jpg', w: 697, h: 976, sinif: '', ust: 'Uzman Mali Kadromuz', baslik: 'Orion Denetim Mali Müşavirlik', alt: 'Orion Denetim Mali Müşavirlik — Uzman Kadromuz' },
-  { src: '/assets/img/ekip/04.jpg', w: 640, h: 896, sinif: '', ust: 'Uzman Mali Kadromuz', baslik: 'Orion Denetim Mali Müşavirlik', alt: 'Orion Denetim Mali Müşavirlik — Uzman Kadromuz' },
-  { src: '/assets/img/ekip/07.jpg', w: 683, h: 956, sinif: '', ust: 'Uzman Mali Kadromuz', baslik: 'Orion Denetim Mali Müşavirlik', alt: 'Orion Denetim Mali Müşavirlik — Uzman Kadromuz' },
-  { src: '/assets/img/ekip/03.jpg', w: 610, h: 854, sinif: '', ust: 'Uzman Mali Kadromuz', baslik: 'Orion Denetim Mali Müşavirlik', alt: 'Orion Denetim Mali Müşavirlik — Uzman Kadromuz' },
-  { src: '/assets/img/ekip/06.jpg', w: 610, h: 854, sinif: '', ust: 'Uzman Mali Kadromuz', baslik: 'Orion Denetim Mali Müşavirlik', alt: 'Orion Denetim Mali Müşavirlik — Uzman Kadromuz' },
-  { src: '/assets/img/ekip/05.jpg', w: 600, h: 840, sinif: '', ust: 'Uzman Mali Kadromuz', baslik: 'Orion Denetim Mali Müşavirlik', alt: 'Orion Denetim Mali Müşavirlik — Uzman Kadromuz' },
+  { src: '/assets/img/ekip/02.jpg', w: 683, h: 956, sinif: 'orion-slayt--yonetim', ust: 'Kurucu & Yönetim Kadrosu', baslik: 'Arslan UZUN', alt: 'Arslan UZUN — Orion Denetim Mali Müşavirlik' },
+  { src: '/assets/img/ekip/10.jpg', w: 683, h: 956, sinif: 'orion-slayt--yonetim', ust: 'Kurucu & Yönetim Kadrosu', baslik: 'Yasemin UZUN', alt: 'Yasemin UZUN — Orion Denetim Mali Müşavirlik' },
+  { src: '/assets/img/ekip/08.jpg', w: 697, h: 976, sinif: '', ust: 'Uzman Mali Kadromuz', baslik: 'Serdar ÇELEBİ', alt: 'Serdar ÇELEBİ — Orion Denetim Mali Müşavirlik' },
+  { src: '/assets/img/ekip/04.jpg', w: 640, h: 896, sinif: '', ust: 'Uzman Mali Kadromuz', baslik: 'Ümran ÇELEBİ', alt: 'Ümran ÇELEBİ — Orion Denetim Mali Müşavirlik' },
+  { src: '/assets/img/ekip/06.jpg', w: 610, h: 854, sinif: '', ust: 'Uzman Mali Kadromuz', baslik: 'Ayla UZUN ÇELİK', alt: 'Ayla UZUN ÇELİK — Orion Denetim Mali Müşavirlik' },
+  { src: '/assets/img/ekip/03.jpg', w: 610, h: 854, sinif: '', ust: 'Uzman Mali Kadromuz', baslik: 'Aslı YILMAZ', alt: 'Aslı YILMAZ — Orion Denetim Mali Müşavirlik' },
+  { src: '/assets/img/ekip/07.jpg', w: 683, h: 956, sinif: '', ust: 'Uzman Mali Kadromuz', baslik: 'Özgür YILMAZ', alt: 'Özgür YILMAZ — Orion Denetim Mali Müşavirlik' },
+  { src: '/assets/img/ekip/05.jpg', w: 600, h: 840, sinif: '', ust: 'Uzman Mali Kadromuz', baslik: 'Şuheda KARA', alt: 'Şuheda KARA — Orion Denetim Mali Müşavirlik' },
   { src: '/assets/img/ekip/13.jpg', w: 948, h: 659, sinif: 'orion-slayt--genis', ust: 'Ataşehir Merkez Ofis', baslik: 'Stratejik Mali Danışmanlık & Yönetim', alt: 'Orion Denetim Mali Müşavirlik — Ataşehir Merkez Ofis Yönetim Masası' },
   { src: '/assets/img/ekip/12.jpg', w: 948, h: 659, sinif: 'orion-slayt--genis', ust: 'Ataşehir Merkez Ofis', baslik: 'Dijital Muhasebe & Mevzuat Uyumu', alt: 'Orion Denetim Mali Müşavirlik — Dijital Muhasebe ve Mevzuat Takibi' },
 ];
@@ -600,9 +600,9 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 <meta name="twitter:image" content="${PROD}/assets/img/ekip/01-ekip.jpg">
 
 <!-- Favicon, Manifest & PWA -->
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="alternate icon" href="/favicon.svg">
-<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2.5.0">
+<link rel="alternate icon" type="image/png" href="/assets/img/mm-logo.png">
+<link rel="apple-touch-icon" href="/assets/img/mm-logo.png">
 <link rel="manifest" href="/site.webmanifest">
 
 <!-- Google & Search Engine Verification Hooks (Search Console) -->
@@ -613,7 +613,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap">
-<link rel="stylesheet" href="/assets/css/main.css?v=2.4.0">
+<link rel="stylesheet" href="/assets/css/main.css?v=2.5.0">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
 <body>
@@ -623,14 +623,8 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
   <header class="orion-ust">
     <div class="alignwide orion-ust__ic">
       <div class="orion-logo" id="orion-logo-container">
-        <a href="/" class="orion-logo__link" aria-label="Orion Denetim Mali Müşavirlik">
-          <div class="orion-logo__kanat orion-logo__kanat--sol" aria-hidden="true">
-            <svg viewBox="0 0 20 40"><path d="M19 1 A19 19 0 0 0 19 39" fill="none" stroke="url(#og)" stroke-width="1.5"/><circle cx="13" cy="9" r="2" fill="#E8CF8E"/><circle cx="17" cy="20" r="1.5" fill="#E8CF8E"/><circle cx="12" cy="31" r="2" fill="#E8CF8E"/><path d="M13 9 L17 20 L12 31" stroke="#C9A55A" stroke-width="0.8" opacity="0.8"/><defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E8CF8E"/><stop offset="1" stop-color="#9A7633"/></linearGradient></defs></svg>
-          </div>
-          <div class="orion-logo__parilti" aria-hidden="true"></div>
-          <div class="orion-logo__kanat orion-logo__kanat--sag" aria-hidden="true">
-            <svg viewBox="20 0 20 40"><path d="M21 1 A19 19 0 0 1 21 39" fill="none" stroke="url(#og2)" stroke-width="1.5"/><circle cx="28" cy="11" r="1.8" fill="#E8CF8E"/><circle cx="23" cy="19" r="1.5" fill="#E8CF8E"/><circle cx="28" cy="30" r="2" fill="#E8CF8E"/><path d="M28 11 L23 19 L28 30" stroke="#C9A55A" stroke-width="0.8" opacity="0.8"/><defs><linearGradient id="og2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E8CF8E"/><stop offset="1" stop-color="#9A7633"/></linearGradient></defs></svg>
-          </div>
+        <a href="/" class="orion-logo__link orion-logo__link--amblem" aria-label="Orion Denetim Mali Müşavirlik">
+          <img src="/assets/img/mm-logo.png" width="40" height="40" alt="Mali Müşavirlik Mᵐ Logosu" class="orion-logo__amblem" decoding="async">
         </a>
         <div class="orion-logo__metinler">
           <p class="orion-logo__ad"><a href="/">Orion Denetim</a></p>
@@ -667,7 +661,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 <footer class="orion-alt">
   <div class="orion-alt__izgara alignwide">
     <div class="orion-alt__marka">
-      <p class="orion-alt__ad">${esc(FIRMA.ad)}</p>
+      <p class="orion-alt__ad"><img src="/assets/img/mm-logo.png" width="28" height="28" alt="" class="orion-alt__amblem" aria-hidden="true" loading="lazy" decoding="async"><span>${esc(FIRMA.ad)}</span></p>
       <p>${esc(FIRMA.slogan)} Türkiye geneli ve yurt dışı odaklı; Türkiye geneline online muhasebe, vergi ve şirket danışmanlığı.</p>
     </div>
     <nav aria-label="Hizmetler"><p class="orion-alt__baslik">Hizmetler</p><ul>${SERVICES.slice(0, 6).map((s) => `<li><a href="/hizmetler/${s.slug}/">${esc(s.ad)}</a></li>`).join('')}</ul></nav>
@@ -733,7 +727,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 </div>
 <div class="orion-ilerleme" aria-hidden="true"></div>
 <script>window.ORION=${JSON.stringify({ rest: '/api/', canli: 1, tel: FIRMA.telefon, firma: FIRMA.ad })};</script>
-<script defer src="/assets/js/main.js?v=2.4.0"></script>
+<script defer src="/assets/js/main.js?v=2.5.0"></script>
 </body>
 </html>`;
 }
