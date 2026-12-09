@@ -3479,5 +3479,322 @@ html[data-tema="acik"] .orion-alt__amblem {
 	border-color: rgba(50, 50, 120, 0.2);
 }
 
+/* ==========================================================================
+   v12 · HOLOGRAMLI "ORI" MASKOT ASİSTAN & INSTAGRAM (@oriondenetim) ENTEGRASYONU
+   ========================================================================== */
+.orion-alt__sosyal {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: 0.95rem;
+	padding: 0.42rem 0.9rem;
+	border-radius: 999px;
+	border: 1px solid rgba(201, 165, 90, 0.3);
+	background: rgba(201, 165, 90, 0.06);
+	color: var(--o-altin-acik) !important;
+	text-decoration: none !important;
+	font-size: 0.84rem;
+	font-weight: 500;
+	letter-spacing: 0.01em;
+	transition: transform 0.28s var(--o-egri), border-color 0.28s, background 0.28s, color 0.28s;
+}
+.orion-alt__sosyal .orion-ikon {
+	width: 17px;
+	height: 17px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: currentColor;
+}
+.orion-alt__sosyal:hover {
+	transform: translateY(-2px);
+	background: rgba(201, 165, 90, 0.14);
+	border-color: var(--o-altin-acik);
+	color: #fff !important;
+}
+
+.orion-hizli__ig {
+	background: rgba(18, 18, 22, 0.94);
+	border: 1px solid rgba(201, 165, 90, 0.34);
+}
+.orion-hizli__ig .orion-ikon {
+	width: 22px;
+	height: 22px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--o-altin-acik);
+	transition: color 0.28s;
+}
+.orion-hizli__ig:hover {
+	border-color: var(--o-altin-acik);
+}
+.orion-hizli__ig:hover .orion-ikon {
+	color: #fff;
+}
+
+/* Sağ Alt Köşe — Hologramlı ORI Maskot Sahnesi */
+.orion-ai--hologram {
+	right: 1.2rem !important;
+	bottom: 0.9rem !important;
+}
+.orion-ai--hologram .orion-ori-holo {
+	position: relative;
+	width: 82px !important;
+	height: 114px !important;
+	padding: 0 !important;
+	border: 0 !important;
+	outline: none !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	cursor: pointer;
+	display: block !important;
+	overflow: visible !important;
+}
+.orion-ai--hologram .orion-ori-holo:focus,
+.orion-ai--hologram .orion-ori-holo:focus-visible {
+	outline: none !important;
+}
+.orion-ai--hologram .orion-ori-holo::before {
+	display: none !important;
+	animation: none !important;
+}
+.orion-ai--hologram .orion-ori-holo:hover {
+	transform: none !important;
+}
+
+/* 1. Yukarı süzülen konik hologram ışık demeti */
+.orion-ori-holo__isik {
+	position: absolute;
+	left: 50%;
+	bottom: 10px;
+	width: 78px;
+	height: 84px;
+	transform: translateX(-50%);
+	pointer-events: none;
+	clip-path: polygon(25% 100%, 75% 100%, 100% 0%, 0% 0%);
+	background:
+		repeating-linear-gradient(
+			180deg,
+			rgba(125, 228, 255, 0.09) 0px,
+			rgba(125, 228, 255, 0.09) 1.5px,
+			transparent 1.5px,
+			transparent 4px
+		),
+		linear-gradient(
+			0deg,
+			rgba(102, 220, 255, 0.34) 0%,
+			rgba(120, 224, 255, 0.13) 42%,
+			rgba(201, 165, 90, 0.05) 78%,
+			transparent 100%
+		);
+	filter: blur(0.6px);
+	animation: o-ori-isik-nefes 3.6s ease-in-out infinite;
+}
+
+/* 2. Havada süzülen 3B Hologram ORI karakteri */
+.orion-ori-holo__karakter {
+	position: absolute;
+	left: 50%;
+	bottom: 10px;
+	width: 72px;
+	transform: translateX(-50%);
+	pointer-events: none;
+	z-index: 2;
+	animation: o-ori-suzulen 3.6s ease-in-out infinite;
+	transition: filter 0.35s var(--o-egri);
+}
+.orion-ori-holo__karakter img {
+	width: 100%;
+	height: auto;
+	display: block;
+	opacity: 0.96;
+	filter:
+		drop-shadow(0 0 8px rgba(105, 224, 255, 0.58))
+		drop-shadow(0 -2px 14px rgba(232, 207, 142, 0.32));
+	transition: transform 0.38s var(--o-egri), filter 0.38s var(--o-egri);
+}
+/* İnce hologram tarama çizgisi & ışık geçişi */
+.orion-ori-holo__karakter::after {
+	content: "";
+	position: absolute;
+	inset: 4% 8% 12%;
+	pointer-events: none;
+	border-radius: 40%;
+	background: linear-gradient(
+		180deg,
+		transparent 0%,
+		rgba(140, 234, 255, 0.22) 48%,
+		rgba(232, 207, 142, 0.16) 52%,
+		transparent 100%
+	);
+	background-size: 100% 220%;
+	mix-blend-mode: screen;
+	opacity: 0.7;
+	animation: o-ori-tarama 4.4s ease-in-out infinite;
+}
+
+.orion-ori-holo:hover .orion-ori-holo__karakter img,
+.orion-ori-holo:focus-visible .orion-ori-holo__karakter img {
+	transform: translateY(-4px) scale(1.06);
+	opacity: 1;
+	filter:
+		drop-shadow(0 0 13px rgba(118, 232, 255, 0.82))
+		drop-shadow(0 -2px 18px rgba(232, 207, 142, 0.48));
+}
+
+/* 3. Alt 3B Hologram Projektör Kaidesi (Halka) */
+.orion-ori-holo__kaide {
+	position: absolute;
+	left: 50%;
+	bottom: 2px;
+	width: 56px;
+	height: 15px;
+	transform: translateX(-50%);
+	border-radius: 50%;
+	z-index: 1;
+	pointer-events: none;
+	border: 1.5px solid rgba(125, 230, 255, 0.78);
+	background: radial-gradient(
+		ellipse at center,
+		rgba(140, 236, 255, 0.62) 0%,
+		rgba(72, 184, 235, 0.32) 46%,
+		rgba(201, 165, 90, 0.26) 76%,
+		rgba(10, 14, 22, 0.9) 100%
+	);
+	box-shadow:
+		0 0 16px rgba(96, 218, 255, 0.72),
+		0 0 28px rgba(201, 165, 90, 0.32),
+		inset 0 0 8px rgba(190, 248, 255, 0.85);
+	display: grid;
+	place-items: center;
+}
+.orion-ori-holo__kaide i {
+	width: 26px;
+	height: 4px;
+	border-radius: 50%;
+	background: #E4FAFF;
+	box-shadow: 0 0 10px #8CE6FF;
+}
+
+@keyframes o-ori-suzulen {
+	0%, 100% {
+		transform: translateX(-50%) translateY(0);
+	}
+	50% {
+		transform: translateX(-50%) translateY(-5px);
+	}
+}
+@keyframes o-ori-isik-nefes {
+	0%, 100% {
+		opacity: 0.78;
+		transform: translateX(-50%) scaleX(0.97);
+	}
+	50% {
+		opacity: 1;
+		transform: translateX(-50%) scaleX(1.03);
+	}
+}
+@keyframes o-ori-tarama {
+	0%, 100% {
+		background-position: 0% 130%;
+	}
+	50% {
+		background-position: 0% -30%;
+	}
+}
+
+/* Hover / Odak Konuşma Balonu & Sohbet Paneli Konumu */
+.orion-ai--hologram .orion-ai__balon {
+	right: 88px !important;
+	top: 52% !important;
+	padding: 0.55rem 0.95rem !important;
+	border-radius: 12px 12px 3px 12px !important;
+	font-size: 0.8rem !important;
+	background: rgba(14, 16, 22, 0.96) !important;
+	border: 1px solid rgba(125, 226, 255, 0.34) !important;
+	box-shadow:
+		0 16px 34px -10px rgba(0, 0, 0, 0.8),
+		0 0 18px -6px rgba(105, 220, 255, 0.28) !important;
+}
+.orion-ai--hologram .orion-ori-holo:hover .orion-ai__balon,
+.orion-ai--hologram .orion-ori-holo:focus-visible .orion-ai__balon {
+	opacity: 1;
+	transform: translateX(0);
+}
+.orion-ai--hologram .orion-ai__panel {
+	bottom: 124px !important;
+}
+.orion-ai__avatar--ori {
+	width: 44px !important;
+	height: 44px !important;
+	border-radius: 50% !important;
+	overflow: hidden;
+	padding: 0;
+	background: radial-gradient(circle at 50% 65%, rgba(105, 222, 255, 0.26), rgba(18, 22, 34, 0.95)) !important;
+	border: 1px solid rgba(125, 228, 255, 0.45) !important;
+	box-shadow: 0 0 14px -3px rgba(105, 222, 255, 0.45);
+}
+.orion-ai__avatar--ori img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center top;
+	display: block;
+}
+
+/* Gündüz (Light) Modu Uyumları */
+html[data-tema="acik"] .orion-alt__sosyal {
+	color: #7A5B21 !important;
+	border-color: rgba(140, 106, 43, 0.32);
+	background: rgba(140, 106, 43, 0.07);
+}
+html[data-tema="acik"] .orion-alt__sosyal:hover {
+	color: #0A0A0A !important;
+	background: rgba(140, 106, 43, 0.14);
+}
+html[data-tema="acik"] .orion-hizli__ig {
+	background: #FFFFFF;
+	border-color: rgba(140, 106, 43, 0.32);
+}
+html[data-tema="acik"] .orion-hizli__ig .orion-ikon {
+	color: #7A5B21;
+}
+html[data-tema="acik"] .orion-ori-holo__karakter img {
+	filter:
+		drop-shadow(0 4px 10px rgba(32, 85, 130, 0.32))
+		drop-shadow(0 0 10px rgba(72, 195, 240, 0.52));
+}
+
+@media (max-width: 600px) {
+	.orion-ai--hologram {
+		right: 0.75rem !important;
+		bottom: 0.7rem !important;
+	}
+	.orion-ai--hologram .orion-ori-holo {
+		width: 68px !important;
+		height: 96px !important;
+	}
+	.orion-ori-holo__karakter {
+		width: 60px;
+	}
+	.orion-ori-holo__kaide {
+		width: 48px;
+		height: 13px;
+	}
+	.orion-ori-holo__isik {
+		width: 64px;
+		height: 70px;
+	}
+	.orion-ai--hologram .orion-ai__balon {
+		display: none !important;
+	}
+	.orion-ai--hologram .orion-ai__panel {
+		bottom: 106px !important;
+	}
+}
+
+
 
 

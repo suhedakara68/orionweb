@@ -22,6 +22,8 @@ const FIRMA = {
   sehir: 'Orion Denetim',
   bolge: 'Türkiye geneli ve yurt dışı',
   saatler: 'Pzt-Cum 09:00-18:00, Cmt 10:00-14:00',
+  instagram: '@oriondenetim',
+  instagramUrl: 'https://www.instagram.com/oriondenetim/',
   kurulus: 2006,
 };
 const YIL = new Date().getFullYear();
@@ -40,6 +42,7 @@ const ICONS = {
   ev: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z"/>',
   telefon: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/>',
   whatsapp: '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/>',
+  instagram: '<rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.05" fill="currentColor" stroke="none"/>',
 };
 const icon = (n) => `<svg class="orion-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ICONS.yildiz}</svg>`;
 
@@ -365,6 +368,7 @@ const iletisimSection = `<div id="iletisim" class="orion-bolum orion-bolum--pane
   <div><dt>Cep Telefonu</dt><dd><a href="${FIRMA.cepTelHref}">${esc(FIRMA.cepTel)}</a></dd></div>
   <div><dt>Adres</dt><dd>${esc(FIRMA.adres)}</dd></div>
   <div><dt>E-posta</dt><dd><a href="mailto:${FIRMA.eposta}">${esc(FIRMA.eposta)}</a></dd></div>
+  <div><dt>Instagram</dt><dd><a href="${FIRMA.instagramUrl}" target="_blank" rel="noopener noreferrer">${esc(FIRMA.instagram)} ↗</a></dd></div>
   <div><dt>Hizmet Alanı</dt><dd>${esc(FIRMA.bolge)}</dd></div>
   <div><dt>Çalışma Saatleri</dt><dd>${esc(FIRMA.saatler)}</dd></div>
 </dl></div><div class="orion-harita-kart orion-reveal">
@@ -520,6 +524,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
         image: `${PROD}/assets/img/ekip/01-ekip.jpg`,
         telephone: FIRMA.ofisTel,
         email: FIRMA.eposta,
+        sameAs: [FIRMA.instagramUrl],
         foundingDate: String(FIRMA.kurulus),
         priceRange: '₺₺',
         address: { '@type': 'PostalAddress', streetAddress: 'Küçükbakkalköy Mah., Tevfik Fikret Cad., Orhan Apt. No: 40/9', addressLocality: 'Ataşehir', addressRegion: 'İstanbul', postalCode: '34750', addressCountry: 'TR' },
@@ -613,7 +618,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap">
-<link rel="stylesheet" href="/assets/css/main.css?v=2.5.0">
+<link rel="stylesheet" href="/assets/css/main.css?v=2.6.0">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
 <body>
@@ -663,6 +668,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
     <div class="orion-alt__marka">
       <p class="orion-alt__ad"><img src="/assets/img/mm-logo.png" width="28" height="28" alt="" class="orion-alt__amblem" aria-hidden="true" loading="lazy" decoding="async"><span>${esc(FIRMA.ad)}</span></p>
       <p>${esc(FIRMA.slogan)} Türkiye geneli ve yurt dışı odaklı; Türkiye geneline online muhasebe, vergi ve şirket danışmanlığı.</p>
+      <a class="orion-alt__sosyal" href="${FIRMA.instagramUrl}" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @oriondenetim">${icon('instagram')}<span>${esc(FIRMA.instagram)}</span></a>
     </div>
     <nav aria-label="Hizmetler"><p class="orion-alt__baslik">Hizmetler</p><ul>${SERVICES.slice(0, 6).map((s) => `<li><a href="/hizmetler/${s.slug}/">${esc(s.ad)}</a></li>`).join('')}</ul></nav>
     <nav aria-label="Kurumsal"><p class="orion-alt__baslik">Kurumsal</p><ul><li><a href="/hakkimizda/">Hakkımızda</a></li><li><a href="/hesaplama-araclari/">Vergi Hesaplayıcı</a></li><li><a href="/mali-gundem/">Mali Gündem</a></li><li><a href="/sikca-sorulan-sorular/">SSS</a></li><li><a href="/kvkk-aydinlatma-metni/">KVKK</a></li><li><a href="/iletisim/">İletişim</a></li></ul></nav>
@@ -671,6 +677,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
       <a href="${FIRMA.ofisTelHref}"><b>Ofis Tel:</b> ${esc(FIRMA.ofisTel)}</a>
       <a href="${FIRMA.cepTelHref}"><b>Cep Tel:</b> ${esc(FIRMA.cepTel)}</a>
       <a href="mailto:${FIRMA.eposta}">${esc(FIRMA.eposta)}</a>
+      <a href="${FIRMA.instagramUrl}" target="_blank" rel="noopener noreferrer"><b>Instagram:</b> ${esc(FIRMA.instagram)}</a>
       <span>${esc(FIRMA.adres)}</span>
       <span>${esc(FIRMA.bolge)} · ${esc(FIRMA.saatler)}</span>
     </address>
@@ -711,23 +718,28 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
     </section>
   </div>
   <a class="orion-hizli__btn orion-hizli__tel" href="${FIRMA.cepTelHref}" aria-label="Hemen arayın" title="Telefonla Arayın">${icon('telefon')}</a>
+  <a class="orion-hizli__btn orion-hizli__ig" href="${FIRMA.instagramUrl}" target="_blank" rel="noopener noreferrer" aria-label="Instagram sayfamız" title="Instagram: @oriondenetim">${icon('instagram')}</a>
 </div>
-<div class="orion-ai orion-ai--minimal" data-acik="false">
-  <button class="orion-ai__ac" type="button" aria-expanded="false" aria-controls="orion-ai-panel" aria-label="Hızlı Danışma" title="Hızlı Danışma">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-    <span class="orion-ai__balon">Hızlı Danışma</span>
+<div class="orion-ai orion-ai--hologram" data-acik="false">
+  <button class="orion-ai__ac orion-ori-holo" type="button" aria-expanded="false" aria-controls="orion-ai-panel" aria-label="ORI Dijital Mali Asistan" title="ORI · Dijital Mali Asistan">
+    <span class="orion-ori-holo__isik" aria-hidden="true"></span>
+    <span class="orion-ori-holo__karakter" aria-hidden="true">
+      <img src="/assets/img/ori-hologram.png" width="76" height="117" alt="" decoding="async">
+    </span>
+    <span class="orion-ori-holo__kaide" aria-hidden="true"><i></i></span>
+    <span class="orion-ai__balon">Merhaba! Ben <b>ORI</b> · Nasıl yardımcı olabilirim?</span>
   </button>
-  <section id="orion-ai-panel" class="orion-ai__panel" role="dialog" aria-label="Orion Dijital Rehber" hidden>
-    <header class="orion-ai__ust"><div class="orion-ai__avatar" aria-hidden="true">O</div><div><b>Orion Dijital Rehber</b><small><i class="orion-nabiz"></i> Mevzuat &amp; Süreç Bilgisi</small></div><button type="button" class="orion-ai__kapat" aria-label="Kapat">×</button></header>
+  <section id="orion-ai-panel" class="orion-ai__panel" role="dialog" aria-label="ORI Dijital Mali Asistan" hidden>
+    <header class="orion-ai__ust"><div class="orion-ai__avatar orion-ai__avatar--ori" aria-hidden="true"><img src="/assets/img/ori-avatar.png" width="44" height="44" alt=""></div><div><b>ORI · Dijital Asistan</b><small><i class="orion-nabiz"></i> Orion Denetim Mali Rehberi</small></div><button type="button" class="orion-ai__kapat" aria-label="Kapat">×</button></header>
     <div class="orion-ai__akis" aria-live="polite"></div>
     <div class="orion-ai__oneriler"><button type="button">Şirket kurmak istiyorum</button><button type="button">Süreç ve hizmet detayları nelerdir?</button><button type="button">Yaklaşan vergi son günleri</button><button type="button">E-faturaya geçmeli miyim?</button></div>
-    <form class="orion-ai__form"><input type="text" name="q" placeholder="Sorunuzu yazın…" autocomplete="off" maxlength="600" aria-label="Mesajınız"><button type="submit" aria-label="Gönder"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg></button></form>
+    <form class="orion-ai__form"><input type="text" name="q" placeholder="ORI'ye sorunuzu yazın…" autocomplete="off" maxlength="600" aria-label="Mesajınız"><button type="submit" aria-label="Gönder"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg></button></form>
     <p class="orion-ai__dipnot">Yanıtlar genel bilgilendirme amaçlıdır; kişisel danışmanlık yerine geçmez.</p>
   </section>
 </div>
 <div class="orion-ilerleme" aria-hidden="true"></div>
 <script>window.ORION=${JSON.stringify({ rest: '/api/', canli: 1, tel: FIRMA.telefon, firma: FIRMA.ad })};</script>
-<script defer src="/assets/js/main.js?v=2.5.0"></script>
+<script defer src="/assets/js/main.js?v=2.6.0"></script>
 </body>
 </html>`;
 }
