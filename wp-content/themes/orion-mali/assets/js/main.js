@@ -1,3 +1,77 @@
+/* GitHub Pages static API fallback (main branch untouched for Vercel) */
+(function () {
+  var FIXED_HOLIDAYS = { '01-01':1, '04-23':1, '05-01':1, '05-19':1, '07-15':1, '08-30':1, '10-29':1 };
+  var MONTHS_TR = ['', 'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+  var MONTHS_SHORT = ['', 'Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+  function nextWorkday(d) {
+    var cur = new Date(d.getTime());
+    while (true) {
+      var dow = cur.getDay();
+      var md = String(cur.getMonth() + 1).padStart(2, '0') + '-' + String(cur.getDate()).padStart(2, '0');
+      if (dow !== 0 && dow !== 6 && !FIXED_HOLIDAYS[md]) break;
+      cur.setDate(cur.getDate() + 1);
+    }
+    return cur;
+  }
+  function getTaxDeadlines(limit) {
+    limit = limit || 6;
+    var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), list = [];
+    function add(y, m, day, ad, aciklama) {
+      var raw = day === 'son' ? new Date(y, m, 0) : new Date(y, m - 1, day);
+      var d = nextWorkday(raw), diff = Math.round((d - today) / 86400000);
+      if (diff >= -30) list.push({ ad: ad, aciklama: aciklama, gun: String(d.getDate()).padStart(2, '0'), ayKisa: MONTHS_SHORT[d.getMonth() + 1], iso: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'), tarih: d.getDate() + ' ' + MONTHS_TR[d.getMonth() + 1], kalan: diff, doldu: diff < 0 });
+    }
+    for (var i = -1; i < 4; i++) {
+      var ref = new Date(today.getFullYear(), today.getMonth() + i, 1), y = ref.getFullYear(), m = ref.getMonth() + 1, pm = MONTHS_TR[new Date(y, m - 2, 1).getMonth() + 1];
+      add(y, m, 26, 'Muhtasar ve Prim Hizmet', pm + ' dönemi muhtasar ve prim hizmet beyannamesi ile damga vergisi beyanı ve ödemesi.');
+      add(y, m, 28, 'KDV Beyannamesi', pm + ' dönemi katma değer vergisi beyannamesi ve ödemesi.');
+      add(y, m, 'son', 'SGK Prim Ödemesi', pm + ' dönemi SGK sigorta primlerinin son ödeme günü.');
+    }
+    list.sort(function (a, b) { return a.kalan - b.kalan; });
+    return list.slice(0, limit);
+  }
+  function ruleReply(q, takvim, isEn) {
+    var t = String(q || '').toLocaleLowerCase('tr-TR');
+    function has(arr) { return arr.some(function (w) { return t.indexOf(w) !== -1; }); }
+    var cta = isEn ? '\n\nReach us via **Office: +90 216 450 40 40** / **Mobile: 0553 315 28 11** or fill out our [contact form](/orionweb/iletisim/).' : '\n\nDetaylı bilgi için **Ofis: +90 216 450 40 40** / **Cep: 0553 315 28 11** hatlarından bize ulaşabilir veya [iletişim formunu](/orionweb/iletisim/) doldurabilirsiniz.';
+    if (isEn) {
+      if (has(['fee', 'price', 'cost', 'pricing'])) return 'We prepare a tailored roadmap during a **free initial consultation** based on your company structure and scope of work.' + cta;
+      if (has(['company', 'incorporat', 'llc', 'ltd', 'startup'])) return 'We manage end-to-end **Company Formation** across Turkey & for international founders.' + cta;
+      return 'Since 2006, Orion Audit & CPA Advisory has served businesses across Turkey and internationally in bookkeeping, tax advisory, company formation, payroll-SGK, and special zone exemptions.' + cta;
+    }
+    if (has(['ücret', 'fiyat', 'tarife', 'kaç para', 'ne kadar'])) return 'Hizmet kapsamı işletmenizin yapısına göre **ücretsiz ön görüşme** sırasında değerlendirilir ve size özel yol haritası paylaşılır.' + cta;
+    if (has(['şirket', 'kuruluş', 'limited', 'anonim', 'şahıs', 'nevi'])) return 'Şahıs, Limited ve Anonim **Şirket Kuruluşu** ile nev\'i değişikliği süreçlerini MERSİS, ticaret sicil ve vergi dairesi açılışı dahil uçtan uca yönetiyoruz.' + cta;
+    if (has(['teknopark', 'serbest bölge', 'irtibat', 'istisna', 'ihracat'])) return '**Teknopark**, **Serbest Bölge**, yabancı şirket **İrtibat Bürosu** ve yurt dışı yazılım/hizmet ihracatı kazanç indirimlerinde mevzuata tam uyumlu danışmanlık sunuyoruz.' + cta;
+    if (has(['e-fatura', 'efatura', 'e-defter', 'edefter'])) return '**E-Dönüşüm** kapsamında ciro ve sektör bazlı zorunluluk analizi, entegratör kurulumu ve aylık e-defter berat süreçlerini yönetiyoruz.' + cta;
+    if (has(['takvim', 'beyanname', 'son gün', 'kdv', 'muhtasar', 'sgk'])) {
+      var up = takvim.filter(function (d) { return d.kalan >= 0; }).slice(0, 3);
+      return 'Yaklaşan vergi ve SGK son günleri:\n' + up.map(function (d) { return '• **' + d.tarih + '**: ' + d.ad + ' (' + (d.kalan === 0 ? 'Bugün' : d.kalan + ' gün kaldı') + ')'; }).join('\n') + cta;
+    }
+    return '2006\'dan bu yana Türkiye geneli ve yurt dışındaki işletmelere muhasebe, şirket kuruluşu, vergi danışmanlığı, bordro-SGK, e-dönüşüm ve özel bölge istisnaları alanlarında hizmet veriyoruz.' + cta;
+  }
+  var origFetch = window.fetch.bind(window);
+  function jsonRes(obj, status) { return Promise.resolve(new Response(JSON.stringify(obj), { status: status || 200, headers: { 'Content-Type': 'application/json; charset=utf-8' } })); }
+  window.fetch = function (input, init) {
+    var url = typeof input === 'string' ? input : (input && input.url) || '';
+    if (url.indexOf('/api/kurlar') !== -1) { return jsonRes({ tarih: '', kurlar: {}, takvim: getTaxDeadlines(4), seritHtml: '' }); }
+    if (url.indexOf('/api/haberler') !== -1) { return jsonRes([]); }
+    if (url.indexOf('/api/sohbet') !== -1) {
+      var b = {}; try { b = JSON.parse((init && init.body) || '{}'); } catch (e) {}
+      var msgs = Array.isArray(b.mesajlar) ? b.mesajlar : [];
+      return jsonRes({ cevap: ruleReply(msgs.length ? msgs[msgs.length - 1].metin : '', getTaxDeadlines(6), b.lang === 'en'), mod: 'kural' });
+    }
+    if (url.indexOf('/api/iletisim') !== -1) {
+      var lb = {}; try { lb = JSON.parse((init && init.body) || '{}'); } catch (e) {}
+      var en = lb.lang === 'en';
+      var tel = lb.telefon || lb.tel;
+      if (!lb.ad || String(lb.ad).trim().length < 2 || !tel || String(tel).trim().length < 7) return jsonRes({ message: en ? 'Please provide your name and phone number.' : 'Lütfen ad soyad ve geçerli bir telefon numarası girin.' }, 400);
+      if (!lb.kvkk) return jsonRes({ message: en ? 'Please confirm the KVKK consent checkbox.' : 'Lütfen KVKK aydınlatma metnini onaylayın.' }, 400);
+      return jsonRes({ ok: true, mesaj: en ? 'Thank you, ' + lb.ad + '! Your request has been received.' : 'Teşekkürler ' + lb.ad + '! Talebiniz alındı. Hızlı dönüş için WhatsApp (0553 315 28 11) üzerinden de yazabilirsiniz.' });
+    }
+    return origFetch(input, init);
+  };
+})();
+
 ( function () {
 	'use strict';
 	var d = document, w = window, C = w.ORION || {};
@@ -221,8 +295,8 @@
 			if ( akis.childNodes.length ) return;
 			var isEn = d.documentElement.lang === 'en-US';
 			var msg = isEn
-				? 'Hello! I am **Orion AI** ✦\n\nOn behalf of **Orion Audit & CPA Advisory**, I can answer your questions regarding company formation, tax, social security, e-Invoice, and financial processes. How may I assist you?'
-				: 'Merhaba! Ben **Orion AI** ✦\n\n' + ( C.firma || 'Orion Denetim Mali Müşavirlik' ) + ' adına şirket kuruluşu, vergi, SGK, e-fatura ve mali süreçler hakkındaki sorularınızı yanıtlayabilirim. Size nasıl yardımcı olabilirim?';
+				? 'Welcome to **Orion Digital Guide**.\n\nOn behalf of **Orion Audit & CPA Advisory**, you can ask about company formation, tax, social security, e-Invoice, and advisory workflows.'
+				: '**' + ( C.firma || 'Orion Denetim Mali Müşavirlik' ) + '** dijital rehberine hoş geldiniz.\n\nŞirket kuruluşu, vergi, SGK, e-fatura ve danışmanlık süreçlerimiz hakkında sorularınızı iletebilirsiniz.';
 			ekle( 'asistan', msg, false );
 			gecmis.forEach( function ( g ) { ekle( g.rol, g.metin, false ); } );
 		}
@@ -248,14 +322,6 @@
 		}
 		form.addEventListener( 'submit', function ( e ) { e.preventDefault(); gonder( inp.value ); } );
 		$$( '.orion-ai__oneriler button', ai ).forEach( function ( b ) { b.addEventListener( 'click', function () { gonder( b.textContent ); } ); } );
-
-		if ( ! sessionStorage.getItem( 'orion_selam' ) ) {
-			setTimeout( function () {
-				if ( ai.dataset.acik === 'true' ) return;
-				ai.classList.add( 'is-selam' ); sessionStorage.setItem( 'orion_selam', 1 );
-				setTimeout( function () { ai.classList.remove( 'is-selam' ); }, 7000 );
-			}, 6000 );
-		}
 	}
 
 	// =========================================================================
@@ -733,7 +799,53 @@
 		"Yaklaşan Yasal Beyan ve Ödeme Günleri": "Upcoming Statutory Filing & Payment Deadlines",
 		"Tüm Takvimi İncele": "View Full Calendar",
 		"Süresi Doldu": "Expired",
-		"Bugün Son Gün": "Due Today"
+		"Bugün Son Gün": "Due Today",
+		"Ataşehir Merkez Ofis · Ulusal & Yurt Dışı": "Ataşehir HQ · Across Turkey & International",
+		"✦ 2006'dan Bugüne": "✦ Since 2006",
+		"Uzman Kadromuz & Yönetim Ekibimiz": "Senior CPA & Leadership Team",
+		"Ekibimizi Tanıyın →": "Meet Our Team →",
+		"Kıdem & Tecrübe": "Seniority & Trust",
+		"1 Günde": "1-Day",
+		"Mevzuat Uyumu": "Legal Compliance",
+		"Hızlı Çözümler:": "Quick Solutions:",
+		"Teknopark & İhracat": "Technopark & Export",
+		"Vergi Hesapla": "Tax Calculator",
+		"2006'dan Beri · Ataşehir, İstanbul": "Since 2006 · Ataşehir, Istanbul",
+		"Biz Kimiz →": "About Us →",
+		"Mevzuata tam uyum": "Full compliance",
+		"Dijital süreç": "Digital workflow",
+		"Aynı gün dönüş": "Same-day response",
+		"Hakkımızda Sayfası →": "About Us Page →",
+		"Yönetim, Ekip & Ofisimiz": "Leadership, Team & Office",
+		"Ataşehir merkez ofisimiz ve uzman mali müşavir kadromuz": "Our Ataşehir headquarters and senior CPA advisory team",
+		"Kaydırarak inceleyin · Büyütmek için fotoğrafa tıklayın": "Swipe to explore · Click any photo to enlarge",
+		"Kurucu & Yönetim Kadrosu": "Founding & Leadership Team",
+		"Uzman Mali Kadromuz": "Senior Financial Advisory Team",
+		"Ataşehir Merkez Ofis": "Ataşehir Headquarters",
+		"Stratejik Mali Danışmanlık & Yönetim": "Strategic Financial Advisory & Leadership",
+		"Dijital Muhasebe & Mevzuat Uyumu": "Digital Accounting & Regulatory Compliance",
+		"Hızlı Danışma": "Quick Inquiry",
+		"Orion Dijital Rehber": "Orion Digital Guide",
+		"Mevzuat & Süreç Bilgisi": "Legislation & Workflow Guide",
+		"Online Teklif Alın →": "Request Online Quote →",
+		"Küçükbakkalköy, Ataşehir · Ofis Konumu": "Küçükbakkalköy, Ataşehir · Office Location",
+		"ORION DENETİM MALİ MÜŞAVİRLİK": "ORION AUDIT & CPA ADVISORY",
+		"E-Ticaret": "E-Commerce",
+		"Yazılım & Bilişim": "Software & IT",
+		"İnşaat": "Construction",
+		"Sağlık & Klinikler": "Healthcare & Clinics",
+		"Restoran & Kafe": "Hospitality & F&B",
+		"Lojistik": "Logistics",
+		"Gayrimenkul": "Real Estate",
+		"Serbest Meslek": "Independent Professionals",
+		"Tekstil": "Textile",
+		"Danışmanlık": "Consulting",
+		"Turizm": "Tourism",
+		"Eğitim": "Education",
+		"Üretim": "Manufacturing",
+		"İthalat & İhracat": "Import & Export",
+		"Teknopark & Ar-Ge": "Technopark & R&D",
+		"Serbest Bölge": "Free Zone"
 	};
 
 	var MONTHS_TR_EN = {
@@ -749,6 +861,9 @@
 
 		var mExp = str.match( /^✦\s*ORION DENETİM\s*·\s*(\d+\+)\s*YILLIK TECRÜBE$/ );
 		if ( mExp ) return '✦ ORION ADVISORY · ' + mExp[1] + ' YEARS EXPERIENCE';
+
+		var mYil = str.match( /^(\d+\+)\s*Yıl$/ );
+		if ( mYil ) return mYil[1] + ' Years';
 
 		// "X gün kaldı" / "X gün"
 		var m1 = str.match( /^(⏳\s*)?(\d+)\s+gün\s+kaldı$/ );
@@ -833,6 +948,8 @@
 		'Hızlı iletişim': 'Quick contact',
 		'Hemen arayın': 'Call now',
 		'Orion AI Asistan': 'Orion AI Assistant',
+		'Orion Dijital Rehber': 'Orion Digital Guide',
+		'Hızlı Danışma': 'Quick Inquiry',
 		'Kapat': 'Close',
 		'Mesajınız': 'Your message',
 		'Gönder': 'Send',
@@ -880,11 +997,11 @@
 				var em = $( 'em', h1 );
 				if ( h1.firstChild && h1.firstChild.nodeType === 3 ) {
 					if ( ! h1.dataset.trBas ) h1.dataset.trBas = h1.firstChild.nodeValue;
-					h1.firstChild.nodeValue = 'New Standard in ';
+					h1.firstChild.nodeValue = 'Corporate Standard in ';
 				}
 				if ( em ) {
 					if ( ! em.dataset.trEm ) em.dataset.trEm = em.textContent;
-					em.textContent = 'CPA Advisory';
+					em.textContent = 'CPA & Tax Advisory.';
 				}
 			} );
 			$$( '.orion-donen' ).forEach( function ( el ) {
@@ -1279,7 +1396,7 @@
 				lbImg.style.setProperty( '--lb-w', oge.w + 'px' );
 				lbImg.src = oge.src;
 				lbImg.alt = oge.alt;
-				if ( lbUst ) lbUst.textContent = oge.ustEl ? oge.ustEl.textContent : '';
+				if ( lbUst ) lbUst.textContent = oge.ustEl ? oge.ustEl.textContent.replace( /^(\d{2})(?=\S)/, '$1 · ' ) : '';
 				if ( lbBaslik ) lbBaslik.textContent = oge.basEl ? oge.basEl.textContent : '';
 				if ( lbSayac ) lbSayac.textContent = pad2( lbAktif + 1 ) + ' / ' + pad2( lbListe.length );
 			}
