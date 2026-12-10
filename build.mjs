@@ -17,7 +17,7 @@ const FIRMA = {
   telefon: '0553 315 28 11',
   telHref: 'tel:+905533152811',
   adres: 'Küçükbakkalköy Mah., Tevfik Fikret Cad., Orhan Apt. No: 40/9, Ataşehir, İstanbul',
-  eposta: 'info@orionmalimusavirlik.com',
+  eposta: 'info@oriondenetim.com.tr',
   konum: 'Türkiye Geneli ve Yurt Dışı',
   sehir: 'Orion Denetim',
   bolge: 'Türkiye geneli ve yurt dışı',
@@ -177,7 +177,7 @@ function renderCalendar(adet = 6) {
       const isUrgent = d.kalan <= 5;
       const ogeClass = isUrgent ? ' orion-takvim__oge--acil' : '';
       const kalanTxt = d.kalan === 0 ? 'Bugün Son Gün' : `${d.kalan} gün kaldı`;
-      return `<article class="orion-takvim__oge${ogeClass} orion-reveal" style="--i:${i}"><time datetime="${d.iso}"><b>${d.gun}</b><span>${esc(d.ayKisa)}</span></time><div class="orion-takvim__detay"><div class="orion-takvim__baslik-satir"><h3>${esc(d.ad)}</h3><span class="orion-takvim__kalan${d.kalan === 0 ? ' orion-takvim__kalan--bugun' : ''}"><i></i>${esc(kalanTxt)}</span></div><p>${esc(d.aciklama)}</p></div></article>`;
+      return `<article class="orion-takvim__oge${ogeClass} orion-reveal" style="--i:${i}"><time datetime="${d.iso}"><b>${d.gun}</b><span>${esc(d.ayKisa)}</span></time><div class="orion-takvim__detay"><div class="orion-takvim__baslik-satir"><h3>${esc(d.ad)}</h3><span class="orion-takvim__kalan${d.kalan === 0 ? ' orion-takvim__kalan--bugun' : ''}"><i></i>${esc(kalanTxt)}</span></div><p>${esc(d.aciklama)}</p><button type="button" class="orion-takvim-hatirlat orion-takvim-hatirlat--yan" data-ics-iso="${d.iso}" data-ics-ad="${esc(d.ad)}" data-ics-aciklama="${esc(d.aciklama)}" title="Telefon veya bilgisayar takvimine 1 gün önce bildirimli ekle"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="14" x2="12" y2="18"/><line x1="10" y1="16" x2="14" y2="16"/></svg><span>Hatırlatıcı Ekle</span></button></div></article>`;
     })
     .join('');
   return `<div class="orion-takvim" data-adet="${adet}"><div class="orion-takvim__liste">${rows}</div><p class="orion-not">Hafta sonu ve sabit resmî tatillere denk gelen günler otomatik kaydırılır. Dini bayramlar ve süre uzatımları için GİB duyurularını sizin yerinize takip ediyoruz.</p></div>`;
@@ -330,6 +330,10 @@ function renderBantTakvim() {
       <div class="orion-takvim-kart__govde">
         <h4 class="${isExpired ? 'orion-cizili' : ''}">${esc(d.ad)}</h4>
         <p>${esc(d.tarih)} · Resmi Son Gün</p>
+        <button type="button" class="orion-takvim-hatirlat" data-ics-iso="${d.iso}" data-ics-ad="${esc(d.ad)}" data-ics-aciklama="${esc(d.aciklama)}" title="Telefon veya bilgisayar takvimine 1 gün önce bildirimli ekle">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="14" x2="12" y2="18"/><line x1="10" y1="16" x2="14" y2="16"/></svg>
+          <span>Hatırlatıcı Ekle</span>
+        </button>
       </div>
     </article>`;
   }).join('');
@@ -366,10 +370,20 @@ const iletisimSection = `<div id="iletisim" class="orion-bolum orion-bolum--pane
 </dl></div><div class="orion-harita-kart orion-reveal">
   <div class="orion-harita-kart__ust">
     <span class="orion-harita-kart__etiket">Küçükbakkalköy, Ataşehir · Ofis Konumu</span>
-    <a href="https://maps.google.com/?q=K%C3%BC%C3%A7%C3%BCkbakkalk%C3%B6y+Mah.+Tevfik+Fikret+Cad.+No%3A40%2F9+Ata%C5%9Fehir+%C4%B0stanbul" target="_blank" rel="noopener noreferrer" class="orion-harita-kart__link">Google Haritalar'da Aç ↗</a>
+    <span class="orion-harita-kart__konum-badge">İstanbul</span>
   </div>
   <div class="orion-harita-kart__govde">
-    <iframe title="Orion Denetim Mali Müşavirlik Ataşehir Ofis Haritası" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=29.1070%2C40.9765%2C29.1310%2C40.9955&amp;layer=mapnik&amp;marker=40.9858%2C29.1190"></iframe>
+    <iframe title="Orion Denetim Mali Müşavirlik Ataşehir Ofis Haritası" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=K%C3%BC%C3%A7%C3%BCkbakkalk%C3%B6y%20Mah.,%20Tevfik%20Fikret%20Cad.,%20No:40,%20Ata%C5%9Fehir,%20%C4%B0stanbul&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
+  </div>
+  <div class="orion-harita-kart__aksiyonlar">
+    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=K%C3%BC%C3%A7%C3%BCkbakkalk%C3%B6y+Mah.,+Tevfik+Fikret+Cad.,+Orhan+Apt.+No:+40/9,+Ata%C5%9Fehir,+%C4%B0stanbul" target="_blank" rel="noopener noreferrer" class="orion-harita-btn orion-harita-btn--ana">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+      <span>Google Maps Yol Tarifi</span>
+    </a>
+    <a href="https://maps.apple.com/?daddr=K%C3%BC%C3%A7%C3%BCkbakkalk%C3%B6y+Mah.,+Tevfik+Fikret+Cad.,+No:+40,+Ata%C5%9Fehir,+%C4%B0stanbul&amp;dirflg=d" target="_blank" rel="noopener noreferrer" class="orion-harita-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>Apple Maps Yol Tarifi</span>
+    </a>
   </div>
 </div>
 </div><div class="wp-block-column" style="flex-basis:55%"><div class="orion-form-kart orion-reveal"><h3>Ücretsiz ön görüşme talebi</h3>${contactForm}</div></div></div></div>`;
@@ -699,7 +713,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap">
-<link rel="stylesheet" href="/assets/css/main.css?v=3.0.0">
+<link rel="stylesheet" href="/assets/css/main.css?v=3.1.0">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
 <body>
@@ -820,7 +834,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 </div>
 <div class="orion-ilerleme" aria-hidden="true"></div>
 <script>window.ORION=${JSON.stringify({ rest: '/api/', canli: 1, tel: FIRMA.telefon, firma: FIRMA.ad })};</script>
-<script defer src="/assets/js/main.js?v=3.0.0"></script>
+<script defer src="/assets/js/main.js?v=3.1.0"></script>
 </body>
 </html>`;
 }

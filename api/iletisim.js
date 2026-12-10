@@ -10,11 +10,11 @@ function escHtml(s) {
 
 async function notifyLead(lead) {
   const deliveries = [];
+  const toEmail = process.env.CONTACT_TO_EMAIL || 'info@oriondenetim.com.tr';
 
-  // 1. E-posta bildirimi (Resend API)
+  // 1. E-posta bildirimi (Resend API varsa öncelikli, yoksa FormSubmit ile doğrudan e-posta)
   const resendKey = process.env.RESEND_API_KEY;
   if (resendKey) {
-    const toEmail = process.env.CONTACT_TO_EMAIL || 'info@orionmalimusavirlik.com';
     const fromEmail = process.env.RESEND_FROM_EMAIL || 'Orion Web <onboarding@resend.dev>';
     const html = `
       <div style="font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif;max-width:560px;padding:24px;border:1px solid #e5e0d5;border-radius:16px;">
@@ -39,6 +39,31 @@ async function notifyLead(lead) {
           html,
         }),
         signal: AbortSignal.timeout(6000),
+      })
+    );
+  } else {
+    deliveries.push(
+      fetch(`https://formsubmit.co/ajax/${encodeURIComponent(toEmail)}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+          Origin: 'https://orion-malimusavirlik.vercel.app',
+          Referer: 'https://orion-malimusavirlik.vercel.app/',
+        },
+        body: JSON.stringify({
+          'Ad Soyad': lead.ad,
+          Telefon: lead.tel,
+          'E-posta': lead.mail || '-',
+          Hizmet: lead.hizmet || '-',
+          Mesaj: lead.mesaj || '-',
+          Sayfa: lead.sayfa || '/',
+          _subject: `[Orion Web] Yeni Ön Görüşme Talebi: ${lead.ad}`,
+          _replyto: lead.mail || undefined,
+          _template: 'table',
+          _captcha: 'false',
+        }),
+        signal: AbortSignal.timeout(8000),
       })
     );
   }

@@ -11,7 +11,7 @@ const FIRMA = {
   ofisTel: '+90 216 450 40 40',
   cepTel: '0553 315 28 11',
   adres: 'Küçükbakkalköy Mah., Tevfik Fikret Cad., Orhan Apt. No: 40/9, Ataşehir, İstanbul',
-  eposta: 'info@orionmalimusavirlik.com',
+  eposta: 'info@oriondenetim.com.tr',
   bolge: 'Türkiye geneli ve yurt dışı',
   saatler: 'Pzt-Cum 09:00-18:00, Cmt 10:00-14:00',
 };
