@@ -3795,6 +3795,147 @@ html[data-tema="acik"] .orion-ori-holo__karakter img {
 	}
 }
 
+/* ==========================================================================
+   v13 · MALİ GÜNDEM YAN SÜTUN VERGİ TAKVİMİ MODERNİZASYONU (ÜST TAKVİMLE UYUMLU)
+   ========================================================================== */
+.orion-gundem__yan {
+	background: linear-gradient(180deg, rgba(20, 20, 22, 0.94), rgba(14, 14, 15, 0.96)) !important;
+	border: 1px solid rgba(201, 165, 90, 0.24) !important;
+	border-radius: 16px !important;
+	padding: 1.45rem 1.4rem !important;
+}
+.orion-takvim__liste {
+	display: flex;
+	flex-direction: column;
+}
+.orion-takvim__oge {
+	display: grid !important;
+	grid-template-columns: 56px 1fr !important;
+	align-items: start;
+	gap: 0.95rem !important;
+	padding: 1rem 0 !important;
+	border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+.orion-takvim__oge:first-child {
+	border-top: 1px solid rgba(201, 165, 90, 0.16) !important;
+}
+.orion-takvim__oge time {
+	display: flex !important;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px !important;
+	border-radius: 13px !important;
+	background: linear-gradient(145deg, rgba(201, 165, 90, 0.16), rgba(201, 165, 90, 0.05)) !important;
+	border: 1px solid rgba(201, 165, 90, 0.36) !important;
+}
+.orion-takvim__oge time b {
+	font-family: var(--wp--preset--font-family--sans) !important;
+	font-size: 1.3rem !important;
+	font-weight: 700 !important;
+	line-height: 1 !important;
+	font-variant-numeric: tabular-nums;
+	color: #fff !important;
+}
+.orion-takvim__oge time span {
+	margin-top: 0.18rem !important;
+	font-size: 0.63rem !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.12em !important;
+	text-transform: uppercase;
+	color: var(--o-altin-acik) !important;
+}
+.orion-takvim__baslik-satir {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.45rem 0.6rem;
+	margin-bottom: 0.3rem;
+}
+.orion-takvim__oge h3 {
+	margin: 0 !important;
+	font-size: 0.96rem !important;
+	font-weight: 600 !important;
+	line-height: 1.3 !important;
+	color: #F4EFE4 !important;
+}
+.orion-takvim__oge p {
+	margin: 0 !important;
+	font-size: 0.79rem !important;
+	line-height: 1.52 !important;
+	color: var(--o-gri) !important;
+}
+.orion-takvim__kalan {
+	grid-column: auto !important;
+	margin-top: 0 !important;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.36rem;
+	padding: 0.22rem 0.62rem !important;
+	border-radius: 999px !important;
+	font-size: 0.7rem !important;
+	font-weight: 600 !important;
+	background: rgba(255, 255, 255, 0.06) !important;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	color: #E5E0D5 !important;
+	white-space: nowrap;
+}
+.orion-takvim__kalan i {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--o-altin-acik);
+	flex: none;
+}
+.orion-takvim__oge--acil time {
+	background: linear-gradient(145deg, rgba(232, 207, 142, 0.26), rgba(201, 165, 90, 0.12)) !important;
+	border-color: rgba(232, 207, 142, 0.55) !important;
+}
+.orion-takvim__oge--acil time b {
+	color: #fff !important;
+}
+.orion-takvim__oge--acil time span {
+	color: var(--o-altin-acik) !important;
+}
+.orion-takvim__oge--acil .orion-takvim__kalan,
+.orion-takvim__kalan--bugun {
+	background: rgba(201, 165, 90, 0.18) !important;
+	border-color: rgba(232, 207, 142, 0.45) !important;
+	color: var(--o-altin-acik) !important;
+}
+
+/* Gündüz (Light) Modu Uyumları */
+html[data-tema="acik"] .orion-gundem__yan {
+	background: #FFFFFF !important;
+	border-color: rgba(140, 106, 43, 0.25) !important;
+	box-shadow: 0 20px 45px -22px rgba(0, 0, 0, 0.08);
+}
+html[data-tema="acik"] .orion-takvim__oge {
+	border-top-color: rgba(10, 10, 10, 0.08) !important;
+}
+html[data-tema="acik"] .orion-takvim__oge time {
+	background: rgba(140, 106, 43, 0.1) !important;
+	border-color: rgba(140, 106, 43, 0.28) !important;
+}
+html[data-tema="acik"] .orion-takvim__oge time b,
+html[data-tema="acik"] .orion-takvim__oge h3 {
+	color: #0A0A0A !important;
+}
+html[data-tema="acik"] .orion-takvim__oge time span {
+	color: #7A5B21 !important;
+}
+html[data-tema="acik"] .orion-takvim__oge p {
+	color: #5C574D !important;
+}
+html[data-tema="acik"] .orion-takvim__kalan {
+	background: #EFECE3 !important;
+	border-color: rgba(10, 10, 10, 0.1) !important;
+	color: #3A362F !important;
+}
+
+
 
 
 
