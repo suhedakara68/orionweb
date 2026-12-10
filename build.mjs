@@ -417,6 +417,93 @@ const sssSection = `<div class="orion-bolum"><div class="orion-dar"><p class="ha
 
 const sektorSatir = ['E-Ticaret', 'Yazılım & Bilişim', 'İnşaat', 'Sağlık & Klinikler', 'Restoran & Kafe', 'Lojistik', 'Gayrimenkul', 'Serbest Meslek', 'Tekstil', 'Danışmanlık', 'Turizm', 'Eğitim', 'Üretim', 'İthalat & İhracat', 'Teknopark & Ar-Ge', 'Serbest Bölge'].map((s) => `<span>${esc(s)}</span><i>·</i>`).join('');
 
+const kurumSeritSection = `<div class="orion-kurum-serit" aria-label="Resmî Kurum ve Dijital Entegrasyonlar">
+  <div class="alignwide orion-kurum-serit__ic">
+    <span class="orion-kurum-serit__etiket">Resmî Mevzuat &amp; Dijital Entegrasyon</span>
+    <ul class="orion-kurum-serit__liste">
+      <li><b>TÜRMOB</b><small>Meslek Birliği</small></li>
+      <li><b>İSMMMO</b><small>İstanbul Odası</small></li>
+      <li><b>GİB</b><small>e-Fatura &amp; e-Defter</small></li>
+      <li><b>SGK</b><small>Bordro &amp; Teşvik</small></li>
+      <li><b>MERSİS</b><small>Şirket Kuruluşu</small></li>
+      <li><b>KOSGEB</b><small>Destek &amp; Ar-Ge</small></li>
+    </ul>
+  </div>
+</div>`;
+
+const hizliSimulatorSection = `<section id="hizli-simulator" class="orion-bolum orion-bolum--dar orion-sim-bolum">
+  <div class="alignwide orion-sim-kart orion-reveal" id="orion-home-sim">
+    <div class="orion-sim-kart__ust">
+      <div>
+        <p class="orion-ust-baslik">İnteraktif Ön Analiz</p>
+        <h2>Hızlı Vergi &amp; <em class="orion-altin-metin">Şirket Türü Simülatörü</em></h2>
+        <p class="orion-sim-kart__ozet">Aylık tahmini net kârınızı kaydırın; <strong>Şahıs Şirketi</strong> ile <strong>Limited / A.Ş.</strong> arasındaki yıllık tahmini vergi farkını anında görün.</p>
+      </div>
+      <div class="orion-sim-ori" id="home-sim-ori">
+        <div class="orion-sim-ori__avatar">
+          <img id="home-sim-ori-img" src="/assets/img/ori-dusunen.png" width="66" height="69" alt="ORI Vergi Simülatörü Rehberi" decoding="async">
+        </div>
+        <div class="orion-sim-ori__metin">
+          <b id="home-sim-ori-baslik">ORI · Analiz Hazır</b>
+          <span id="home-sim-ori-not">Sürgüyü kaydırın, en avantajlı şirket yapısını birlikte görelim.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="orion-sim-kart__govde">
+      <div class="orion-sim-kontrol">
+        <div class="orion-sim-kontrol__bas">
+          <label for="home-sim-kar">Aylık Tahmini Net Kârınız</label>
+          <div class="orion-sim-kontrol__deger">
+            <strong id="home-sim-aylik">150.000 ₺</strong>
+            <small id="home-sim-yillik">Yıllık: 1.800.000 ₺</small>
+          </div>
+        </div>
+        <input type="range" id="home-sim-kar" class="orion-sim-surgu" min="50000" max="1000000" step="10000" value="150000" aria-label="Aylık tahmini net kâr">
+        <div class="orion-sim-olcek" aria-hidden="true">
+          <span>50 bin ₺</span>
+          <span>250 bin ₺</span>
+          <span>500 bin ₺</span>
+          <span>750 bin ₺</span>
+          <span>1 milyon ₺</span>
+        </div>
+      </div>
+
+      <div class="orion-sim-sonuclar">
+        <div class="orion-sim-kutu" id="home-sim-kutu-sahis">
+          <div class="orion-sim-kutu__ust">
+            <span>Şahıs Şirketi</span>
+            <small>Artan Oranlı (%15–%40)</small>
+          </div>
+          <b id="home-sim-sahis">-</b>
+          <div class="orion-sim-bar"><i id="home-sim-bar-sahis"></i></div>
+        </div>
+
+        <div class="orion-sim-kutu" id="home-sim-kutu-ltd">
+          <div class="orion-sim-kutu__ust">
+            <span>Limited / A.Ş.</span>
+            <small>Sabit %25 Kurumlar</small>
+          </div>
+          <b id="home-sim-ltd">-</b>
+          <div class="orion-sim-bar"><i id="home-sim-bar-ltd"></i></div>
+        </div>
+
+        <div class="orion-sim-kutu orion-sim-kutu--fark">
+          <div class="orion-sim-kutu__ust">
+            <span>Ön Değerlendirme</span>
+            <small>Yıllık Tahmini Avantaj</small>
+          </div>
+          <b id="home-sim-yorum">-</b>
+          <div class="orion-sim-aksiyonlar">
+            <a href="#iletisim" class="orion-sim-btn-ana">Ücretsiz Ön Görüşme →</a>
+            <a href="/hesaplama-araclari/" class="orion-sim-btn-yan">KDV &amp; Kira Hesapla ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>`;
+
 const nextTax = takvim10[0];
 const homeMain = `
 <div class="orion-hero orion-hero--minimal">
@@ -456,6 +543,7 @@ const homeMain = `
     </div>
   </div>
 </div>
+${kurumSeritSection}
 ${rakamlarSection}
 <div id="hizmetler" class="orion-bolum">
   <div class="alignwide orion-bolum-ust">
@@ -464,6 +552,7 @@ ${rakamlarSection}
   </div>
   ${renderServices(10)}
 </div>
+${hizliSimulatorSection}
 <div class="orion-kayan-bolum orion-kayan-bolum--minimal">
   <div class="orion-kayan" aria-label="Hizmet verdiğimiz sektörler"><div class="orion-kayan__ic">${sektorSatir}<span class="orion-serit__kopya" aria-hidden="true">${sektorSatir}</span></div></div>
 </div>
@@ -610,7 +699,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap">
-<link rel="stylesheet" href="/assets/css/main.css?v=2.9.0">
+<link rel="stylesheet" href="/assets/css/main.css?v=3.0.0">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
 <body>
@@ -731,7 +820,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 </div>
 <div class="orion-ilerleme" aria-hidden="true"></div>
 <script>window.ORION=${JSON.stringify({ rest: '/api/', canli: 1, tel: FIRMA.telefon, firma: FIRMA.ad })};</script>
-<script defer src="/assets/js/main.js?v=2.9.0"></script>
+<script defer src="/assets/js/main.js?v=3.0.0"></script>
 </body>
 </html>`;
 }
