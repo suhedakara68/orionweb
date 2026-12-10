@@ -255,8 +255,17 @@
 				.then( function ( r ) { return r.json().then( function ( j ) { return { ok: r.ok, j: j }; } ); } )
 				.then( function ( s ) {
 					durum.classList.add( s.ok ? 'ok' : 'hata' );
-					durum.textContent = s.ok ? s.j.mesaj : ( s.j.message || 'Bir hata oluştu.' );
-					if ( s.ok ) f.reset();
+					if ( s.ok ) {
+						var isEn = d.documentElement.lang === 'en-US';
+						var baslik = isEn ? 'Thank You — Request Received' : 'Teşekkürler — Talebiniz Alındı';
+						durum.innerHTML = '<div class="orion-ori-tesekkur">' +
+							'<div class="orion-ori-tesekkur__avatar"><img src="/orionweb/assets/img/ori-memnun.png" width="64" height="63" alt="ORI"></div>' +
+							'<div class="orion-ori-tesekkur__govde"><b>' + esc( baslik ) + '</b><span>' + esc( s.j.mesaj ) + '</span></div>' +
+						'</div>';
+						f.reset();
+					} else {
+						durum.textContent = s.j.message || 'Bir hata oluştu.';
+					}
 				} )
 				.catch( function () { durum.classList.add( 'hata' ); durum.textContent = 'Bağlantı hatası. Lütfen bizi arayın: ' + ( C.tel || '' ); } )
 				.then( function () { btn.disabled = false; } );
@@ -962,7 +971,9 @@
 		"Instagram:": "Instagram:",
 		"Yönetim Kadrosu": "Leadership Team",
 		"Tecil ve Taksitlendirme": "Tax Deferral & Installment",
-		"Vergi ve SGK borçları tecil ve taksitlendirme son günü.": "Final day for tax and social security debt deferral and installment."
+		"Vergi ve SGK borçları tecil ve taksitlendirme son günü.": "Final day for tax and social security debt deferral and installment.",
+		"ORI · Analitik Hesaplama Rehberi": "ORI · Analytical Tax Guide",
+		"Tutar ve oranları değiştirdiğinizde sonuçlar anında güncellenir; dilerseniz kesin vergi planlaması için uzman kadromuzla görüşebilirsiniz.": "Results update instantly as you edit values; reach out to our CPA team anytime for tailored tax planning."
 	};
 
 	var MONTHS_TR_EN = {
@@ -1286,6 +1297,35 @@
 		if ( el ) el.addEventListener( 'change', hesaplaKira );
 	} );
 	hesaplaKira();
+
+	// Düşünen ORI -> Hesaplama yapıldığında Memnun ORI geçişi
+	var oriRehber = $( '#orion-ori-rehber' );
+	if ( oriRehber ) {
+		var oriImg = $( '#orion-ori-rehber-img', oriRehber );
+		var oriBas = $( '#orion-ori-rehber-baslik', oriRehber );
+		var oriNot = $( '#orion-ori-rehber-not', oriRehber );
+		var oriMemnunTimer = null;
+		function oriHesapTamam() {
+			clearTimeout( oriMemnunTimer );
+			oriMemnunTimer = setTimeout( function () {
+				var isEn = d.documentElement.lang === 'en-US';
+				if ( oriImg && oriImg.getAttribute( 'src' ) !== '/orionweb/assets/img/ori-memnun.png' ) {
+					oriImg.setAttribute( 'src', '/orionweb/assets/img/ori-memnun.png' );
+				}
+				oriRehber.classList.add( 'is-tamam' );
+				if ( oriBas ) oriBas.textContent = isEn ? 'ORI · Calculation Updated' : 'ORI · Hesaplamanız Güncellendi';
+				if ( oriNot ) oriNot.textContent = isEn
+					? 'Your estimate is ready! Contact our senior CPA team for legal tax incentives and exact compliance.'
+					: 'Ön hesaplamanız hazır! Bu rakamlar üzerinden yasal teşvik ve vergi optimizasyonu için ekibimizle görüşebilirsiniz.';
+			}, 320 );
+		}
+		[ kdvTutar, kdvYon, kdvOran, kdvTev, sirketKar, kiraTutar, kiraTur ].forEach( function ( el ) {
+			if ( el ) {
+				el.addEventListener( 'input', oriHesapTamam );
+				el.addEventListener( 'change', oriHesapTamam );
+			}
+		} );
+	}
 
 
 	// =========================================================================
