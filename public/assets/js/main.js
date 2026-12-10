@@ -330,6 +330,7 @@
 					ekleTarih( y, 11, 30, 'Emlak Vergisi 2. Taksit', 'Emlak vergisi ikinci taksit ödemesi.' );
 				}
 			}
+			ekleTarih( 2026, 12, 29, 'Tecil ve Taksitlendirme', 'Vergi ve SGK borçları tecil ve taksitlendirme son günü.' );
 			liste.sort( function ( a, b ) { return a.kalan - b.kalan; } );
 			return liste.slice( 0, limit );
 		}
@@ -883,7 +884,10 @@
 		"Orion Denetim Mali Rehberi": "Orion Financial Guide",
 		"Merhaba! Ben": "Hello! I'm",
 		"· Nasıl yardımcı olabilirim?": "· How can I help?",
-		"Instagram:": "Instagram:"
+		"Instagram:": "Instagram:",
+		"Yönetim Kadrosu": "Leadership Team",
+		"Tecil ve Taksitlendirme": "Tax Deferral & Installment",
+		"Vergi ve SGK borçları tecil ve taksitlendirme son günü.": "Final day for tax and social security debt deferral and installment."
 	};
 
 	var MONTHS_TR_EN = {
@@ -1368,28 +1372,19 @@
 			setTimeout( function () { surukleHareket = false; }, 60 );
 		} );
 
-		// Hafif ve zarif otomatik akış (üzerine gelince veya kullanıcı seçince durur)
-		var vitrinEl = $( '.orion-ekip-vitrin' );
-		if ( vitrinEl ) {
-			vitrinEl.addEventListener( 'mouseenter', function () { otoDurdur = true; } );
-			vitrinEl.addEventListener( 'mouseleave', function () { otoDurdur = false; } );
-			vitrinEl.addEventListener( 'touchstart', function () { otoDurdur = true; kullaniciSecimi = true; }, { passive: true } );
-			vitrinEl.addEventListener( 'focusin', function () { otoDurdur = true; } );
-			vitrinEl.addEventListener( 'focusout', function () { otoDurdur = false; } );
+		// Açılışta her zaman 01. karttan (Arslan UZUN) başlamayı ve sırayla ilerlemeyi garantile
+		function basaAl() {
+			ekipRay.style.scrollBehavior = 'auto';
+			ekipRay.scrollLeft = 0;
+			aktifIdx = 0;
+			rayBilgiGuncelle();
+			requestAnimationFrame( function () {
+				ekipRay.style.scrollBehavior = '';
+			} );
 		}
-		if ( ! azHareket ) {
-			setInterval( function () {
-				if ( kullaniciSecimi || otoDurdur || d.hidden || ( ekipLb && ! ekipLb.hidden ) ) return;
-				var maxS = Math.max( 1, ekipRay.scrollWidth - ekipRay.clientWidth );
-				if ( ekipRay.scrollLeft >= maxS - 12 ) {
-					slaytaGit( 0 );
-				} else {
-					slaytaGit( aktifIdx + 1 );
-				}
-			}, 5200 );
-		}
-
-		rayBilgiGuncelle();
+		basaAl();
+		w.addEventListener( 'load', basaAl );
+		w.addEventListener( 'pageshow', basaAl );
 
 		// Lightbox (Tam Ekran Orijinal Netlikte İnceleme)
 		if ( ekipLb ) {

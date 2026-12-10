@@ -78,6 +78,8 @@ export function getTaxDeadlines(limit = 6) {
     }
   }
 
+  add(2026, 12, 29, 'Tecil ve Taksitlendirme', 'Vergi ve SGK borçları tecil ve taksitlendirme son günü.');
+
   list.sort((a, b) => a.kalan - b.kalan);
   return list.slice(0, limit);
 }

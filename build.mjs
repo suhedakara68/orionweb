@@ -187,7 +187,7 @@ function renderCalendar(adet = 6) {
 const EKIP_SLAYTLAR = [
   { src: '/assets/img/ekip/02.jpg', w: 683, h: 956, sinif: 'orion-slayt--yonetim', ust: 'Kurucu & Yönetim Kadrosu', baslik: 'Arslan UZUN', alt: 'Arslan UZUN — Orion Denetim Mali Müşavirlik' },
   { src: '/assets/img/ekip/10.jpg', w: 683, h: 956, sinif: 'orion-slayt--yonetim', ust: 'Kurucu & Yönetim Kadrosu', baslik: 'Yasemin UZUN', alt: 'Yasemin UZUN — Orion Denetim Mali Müşavirlik' },
-  { src: '/assets/img/ekip/08.jpg', w: 697, h: 976, sinif: '', ust: 'Uzman Mali Kadromuz', baslik: 'Serdar ÇELEBİ', alt: 'Serdar ÇELEBİ — Orion Denetim Mali Müşavirlik' },
+  { src: '/assets/img/ekip/08.jpg', w: 697, h: 976, sinif: 'orion-slayt--yonetim', ust: 'Yönetim Kadrosu', baslik: 'Serdar ÇELEBİ', alt: 'Serdar ÇELEBİ — Orion Denetim Mali Müşavirlik' },
   { src: '/assets/img/ekip/04.jpg', w: 640, h: 896, sinif: '', ust: 'Uzman Mali Kadromuz', baslik: 'Ümran ÇELEBİ', alt: 'Ümran ÇELEBİ — Orion Denetim Mali Müşavirlik' },
   { src: '/assets/img/ekip/06.jpg', w: 610, h: 854, sinif: '', ust: 'Uzman Mali Kadromuz', baslik: 'Ayla UZUN ÇELİK', alt: 'Ayla UZUN ÇELİK — Orion Denetim Mali Müşavirlik' },
   { src: '/assets/img/ekip/03.jpg', w: 610, h: 854, sinif: '', ust: 'Uzman Mali Kadromuz', baslik: 'Aslı YILMAZ', alt: 'Aslı YILMAZ — Orion Denetim Mali Müşavirlik' },
@@ -610,7 +610,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap">
-<link rel="stylesheet" href="/assets/css/main.css?v=2.7.0">
+<link rel="stylesheet" href="/assets/css/main.css?v=2.8.0">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
 <body>
@@ -731,7 +731,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 </div>
 <div class="orion-ilerleme" aria-hidden="true"></div>
 <script>window.ORION=${JSON.stringify({ rest: '/api/', canli: 1, tel: FIRMA.telefon, firma: FIRMA.ad })};</script>
-<script defer src="/assets/js/main.js?v=2.7.0"></script>
+<script defer src="/assets/js/main.js?v=2.8.0"></script>
 </body>
 </html>`;
 }

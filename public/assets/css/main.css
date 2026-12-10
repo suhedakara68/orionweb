@@ -2611,8 +2611,14 @@ html[data-tema="acik"] .orion-slider__nokta.is-aktif {
 	.orion-ekip-sahne__gorsel {
 		border-radius: 13px;
 	}
+	.orion-slider__ray {
+		padding-left: 1.1rem;
+		padding-right: 1.1rem;
+		scroll-padding-left: 1.1rem;
+	}
 	.orion-slayt {
 		flex-basis: 255px;
+		scroll-snap-stop: always;
 	}
 	.orion-slayt--genis {
 		flex-basis: min(84vw, 460px);
