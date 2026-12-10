@@ -250,24 +250,73 @@
 			var durum = $( '.orion-form__durum', f ), btn = $( 'button', f ), veri = {};
 			new FormData( f ).forEach( function ( v, k ) { veri[ k ] = v; } );
 			veri.sayfa = location.href; veri.lang = d.documentElement.lang === 'en-US' ? 'en' : 'tr';
-			btn.disabled = true; durum.className = 'orion-form__durum'; durum.textContent = 'Gönderiliyor…';
+			var isEn = veri.lang === 'en';
+
+			function gosterBasari( mesaj ) {
+				durum.className = 'orion-form__durum ok';
+				var baslik = isEn ? 'Thank You — Request Received' : 'Teşekkürler — Talebiniz Alındı';
+				durum.innerHTML = '<div class="orion-ori-tesekkur">' +
+					'<div class="orion-ori-tesekkur__avatar"><img src="/orionweb/assets/img/ori-memnun.png" width="64" height="63" alt="ORI"></div>' +
+					'<div class="orion-ori-tesekkur__govde"><b>' + esc( baslik ) + '</b><span>' + esc( mesaj ) + '</span></div>' +
+				'</div>';
+				f.reset();
+			}
+
+			btn.disabled = true; durum.className = 'orion-form__durum'; durum.textContent = isEn ? 'Sending…' : 'Gönderiliyor…';
 			fetch( C.rest + 'iletisim', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify( veri ) } )
-				.then( function ( r ) { return r.json().then( function ( j ) { return { ok: r.ok, j: j }; } ); } )
+				.then( function ( r ) {
+					var ct = ( r.headers.get( 'content-type' ) || '' ).toLowerCase();
+					if ( ct.indexOf( 'application/json' ) === -1 ) throw new Error( 'no_api' );
+					return r.json().then( function ( j ) { return { ok: r.ok, j: j }; } );
+				} )
 				.then( function ( s ) {
-					durum.classList.add( s.ok ? 'ok' : 'hata' );
 					if ( s.ok ) {
-						var isEn = d.documentElement.lang === 'en-US';
-						var baslik = isEn ? 'Thank You — Request Received' : 'Teşekkürler — Talebiniz Alındı';
-						durum.innerHTML = '<div class="orion-ori-tesekkur">' +
-							'<div class="orion-ori-tesekkur__avatar"><img src="/orionweb/assets/img/ori-memnun.png" width="64" height="63" alt="ORI"></div>' +
-							'<div class="orion-ori-tesekkur__govde"><b>' + esc( baslik ) + '</b><span>' + esc( s.j.mesaj ) + '</span></div>' +
-						'</div>';
-						f.reset();
+						gosterBasari( s.j.mesaj );
 					} else {
-						durum.textContent = s.j.message || 'Bir hata oluştu.';
+						durum.className = 'orion-form__durum hata';
+						durum.textContent = s.j.message || ( isEn ? 'An error occurred.' : 'Bir hata oluştu.' );
 					}
 				} )
-				.catch( function () { durum.classList.add( 'hata' ); durum.textContent = 'Bağlantı hatası. Lütfen bizi arayın: ' + ( C.tel || '' ); } )
+				.catch( function () {
+					// Statik yansıma veya API erişilemediğinde doğrudan info@oriondenetim.com.tr adresine FormSubmit üzerinden gönder
+					var ad = String( veri.ad || '' ).trim();
+					var tel = String( veri.telefon || '' ).trim();
+					var mail = String( veri.eposta || '' ).trim();
+					if ( ad.length < 2 || ( tel.replace( /\D/g, '' ).length < 10 && ! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test( mail ) ) ) {
+						durum.className = 'orion-form__durum hata';
+						durum.textContent = isEn ? 'Please enter your name and a valid phone number or email.' : 'Lütfen adınızı ve geçerli bir telefon ya da e-posta girin.';
+						return;
+					}
+					if ( ! veri.kvkk ) {
+						durum.className = 'orion-form__durum hata';
+						durum.textContent = isEn ? 'Please confirm the KVKK checkbox.' : 'Lütfen KVKK aydınlatma metnini onaylayın.';
+						return;
+					}
+					return fetch( 'https://formsubmit.co/ajax/info@oriondenetim.com.tr', {
+						method: 'POST',
+						headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+						body: JSON.stringify( {
+							'Ad Soyad': ad,
+							'Telefon': tel,
+							'E-posta': mail || '-',
+							'Hizmet': veri.hizmet || '-',
+							'Mesaj': veri.mesaj || '-',
+							'Sayfa': veri.sayfa,
+							_subject: '[Orion Web] Yeni Ön Görüşme Talebi: ' + ad,
+							_replyto: mail || undefined,
+							_template: 'table',
+							_captcha: 'false'
+						} )
+					} ).then( function ( r2 ) {
+						if ( ! r2.ok ) throw new Error( 'fallback_fail' );
+						gosterBasari( isEn
+							? 'Thank you, ' + ad + '! Your request has been sent to info@oriondenetim.com.tr.'
+							: 'Teşekkürler ' + ad + '! Talebiniz info@oriondenetim.com.tr adresine iletildi, en geç 1 iş günü içinde dönüş yapacağız.' );
+					} ).catch( function () {
+						durum.className = 'orion-form__durum hata';
+						durum.textContent = ( isEn ? 'Connection error. Please call us: ' : 'Bağlantı hatası. Lütfen bizi arayın: ' ) + ( C.tel || '' );
+					} );
+				} )
 				.then( function () { btn.disabled = false; } );
 		} );
 	} );
@@ -426,6 +475,8 @@
 		var yaklasan = hesaplaYaklasanlar( 12 );
 		if ( ! yaklasan.length ) return;
 
+		var hatirlatIkon = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="14" x2="12" y2="18"/><line x1="10" y1="16" x2="14" y2="16"/></svg>';
+
 		ustIzgaralar.forEach( function ( izgara ) {
 			izgara.innerHTML = yaklasan.slice( 0, 4 ).map( function ( o, idx ) {
 				var acil = o.kalan <= 5 ? ' orion-takvim-kart--acil' : '';
@@ -438,6 +489,9 @@
 					'<div class="orion-takvim-kart__govde">' +
 						'<h4>' + esc( o.ad ) + '</h4>' +
 						'<p>' + esc( o.tarih ) + ' · Resmi Son Gün</p>' +
+						'<button type="button" class="orion-takvim-hatirlat" data-ics-iso="' + esc( o.iso ) + '" data-ics-ad="' + esc( o.ad ) + '" data-ics-aciklama="' + esc( o.aciklama ) + '" title="Telefon veya bilgisayar takvimine 1 gün önce bildirimli ekle">' +
+							hatirlatIkon + '<span>Hatırlatıcı Ekle</span>' +
+						'</button>' +
 					'</div>' +
 				'</article>';
 			} ).join( '' );
@@ -455,12 +509,88 @@
 					'<div class="orion-takvim__detay">' +
 						'<div class="orion-takvim__baslik-satir"><h3>' + esc( o.ad ) + '</h3><span class="orion-takvim__kalan' + bugunCls + '"><i></i>' + esc( etiket ) + '</span></div>' +
 						'<p>' + esc( o.aciklama ) + '</p>' +
+						'<button type="button" class="orion-takvim-hatirlat orion-takvim-hatirlat--yan" data-ics-iso="' + esc( o.iso ) + '" data-ics-ad="' + esc( o.ad ) + '" data-ics-aciklama="' + esc( o.aciklama ) + '" title="Telefon veya bilgisayar takvimine 1 gün önce bildirimli ekle">' +
+							hatirlatIkon + '<span>Hatırlatıcı Ekle</span>' +
+						'</button>' +
 					'</div>' +
 				'</article>';
 			} ).join( '' );
 			if ( listeKutu ) {
 				listeKutu.innerHTML = satirlar;
 			}
+		} );
+
+		function icsTemizle( metin ) {
+			return String( metin || '' )
+				.replace( /\\/g, '\\\\' )
+				.replace( /;/g, '\\;' )
+				.replace( /,/g, '\\,' )
+				.replace( /\r?\n/g, '\\n' );
+		}
+
+		function icsIndir( iso, ad, aciklama ) {
+			var parca = String( iso || '' ).split( '-' );
+			if ( parca.length !== 3 ) return;
+			var y = parca[ 0 ], m = parca[ 1 ], g = parca[ 2 ];
+			var dtStart = y + m + g + 'T093000';
+			var dtEnd = y + m + g + 'T170000';
+			var now = new Date();
+			var stamp = now.toISOString().replace( /[-:]/g, '' ).replace( /\.\d{3}Z$/, 'Z' );
+			var uid = 'orion-vergi-' + y + m + g + '-' + Math.random().toString( 36 ).slice( 2, 8 ) + '@oriondenetim.com.tr';
+			var ozet = 'Son Gün: ' + ad + ' (Orion Mali Müşavirlik)';
+			var detay = ( aciklama ? aciklama + '\n\n' : '' ) +
+				'Orion Denetim & Mali Müşavirlik\nTel: +90 216 450 40 40 | info@oriondenetim.com.tr\nhttps://orion-malimusavirlik.vercel.app/';
+
+			var ics = [
+				'BEGIN:VCALENDAR',
+				'VERSION:2.0',
+				'PRODID:-//Orion Denetim Mali Musavirlik//Vergi Takvimi//TR',
+				'CALSCALE:GREGORIAN',
+				'METHOD:PUBLISH',
+				'BEGIN:VEVENT',
+				'UID:' + uid,
+				'DTSTAMP:' + stamp,
+				'DTSTART;TZID=Europe/Istanbul:' + dtStart,
+				'DTEND;TZID=Europe/Istanbul:' + dtEnd,
+				'SUMMARY:' + icsTemizle( ozet ),
+				'DESCRIPTION:' + icsTemizle( detay ),
+				'LOCATION:GİB / Orion Denetim Mali Müşavirlik',
+				'BEGIN:VALARM',
+				'TRIGGER:-P1D',
+				'ACTION:DISPLAY',
+				'DESCRIPTION:' + icsTemizle( 'Yarın Son Gün: ' + ad ),
+				'END:VALARM',
+				'END:VEVENT',
+				'END:VCALENDAR'
+			].join( '\r\n' );
+
+			var blob = new Blob( [ ics ], { type: 'text/calendar;charset=utf-8' } );
+			var url = URL.createObjectURL( blob );
+			var a = d.createElement( 'a' );
+			var slug = String( ad || 'vergi' ).toLowerCase().replace( /[^a-z0-9]+/g, '-' ).replace( /^-|-$/g, '' );
+			a.href = url;
+			a.download = 'orion-' + slug + '-' + iso + '.ics';
+			d.body.appendChild( a );
+			a.click();
+			setTimeout( function () {
+				URL.revokeObjectURL( url );
+				if ( a.parentNode ) a.parentNode.removeChild( a );
+			}, 400 );
+		}
+
+		d.addEventListener( 'click', function ( e ) {
+			var btn = e.target.closest( '.orion-takvim-hatirlat' );
+			if ( ! btn ) return;
+			e.preventDefault();
+			icsIndir( btn.dataset.icsIso, btn.dataset.icsAd, btn.dataset.icsAciklama );
+			var span = $( 'span', btn );
+			var eski = span ? span.textContent : '';
+			btn.classList.add( 'is-eklendi' );
+			if ( span ) span.textContent = d.documentElement.lang === 'en-US' ? 'Added ✓' : 'Takvime İndi ✓';
+			setTimeout( function () {
+				btn.classList.remove( 'is-eklendi' );
+				if ( span && eski ) span.textContent = eski;
+			}, 2200 );
 		} );
 	} )();
 
