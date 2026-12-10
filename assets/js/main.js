@@ -1168,6 +1168,7 @@
 			} );
 		}
 		if ( typeof hesaplaSirket === 'function' ) hesaplaSirket();
+		if ( typeof hesaplaHomeSim === 'function' ) hesaplaHomeSim( false );
 	}
 
 	var kayitliDil = localStorage.getItem( 'orion_dil' ) || 'tr';
@@ -1325,6 +1326,91 @@
 				el.addEventListener( 'change', oriHesapTamam );
 			}
 		} );
+	}
+
+	// Ana Sayfa Gömülü Hızlı Vergi / Şirket Simülatörü (#home-sim-kar)
+	var homeSimKar = $( '#home-sim-kar' );
+	function hesaplaHomeSim( etkilesim ) {
+		if ( ! homeSimKar ) return;
+		var aylik = Math.max( 0, parseFloat( homeSimKar.value ) || 0 );
+		var yillik = aylik * 12;
+		var dilimler = [
+			[ 158000, 0.15 ],
+			[ 330000, 0.20 ],
+			[ 800000, 0.27 ],
+			[ 4300000, 0.35 ],
+			[ Infinity, 0.40 ]
+		];
+		var kalan = yillik, alt = 0, sahis = 0;
+		for ( var i = 0; i < dilimler.length && kalan > 0; i++ ) {
+			var ust = dilimler[ i ][ 0 ], r = dilimler[ i ][ 1 ];
+			var pay = Math.min( kalan, ust - alt );
+			sahis += pay * r;
+			kalan -= pay;
+			alt = ust;
+		}
+		var ltd = yillik * 0.25;
+		var fark = Math.abs( sahis - ltd );
+		var maxV = Math.max( 1, sahis, ltd );
+		var isEn = d.documentElement.lang === 'en-US';
+		function tamPara( n ) {
+			return Math.round( n ).toLocaleString( 'tr-TR' ) + ' ₺';
+		}
+
+		var elAylik = $( '#home-sim-aylik' );
+		var elYillik = $( '#home-sim-yillik' );
+		var elSahis = $( '#home-sim-sahis' );
+		var elLtd = $( '#home-sim-ltd' );
+		var elYorum = $( '#home-sim-yorum' );
+		var barSahis = $( '#home-sim-bar-sahis' );
+		var barLtd = $( '#home-sim-bar-ltd' );
+		var kutuSahis = $( '#home-sim-kutu-sahis' );
+		var kutuLtd = $( '#home-sim-kutu-ltd' );
+
+		if ( elAylik ) elAylik.textContent = tamPara( aylik );
+		if ( elYillik ) elYillik.textContent = ( isEn ? 'Annual: ' : 'Yıllık: ' ) + tamPara( yillik );
+		if ( elSahis ) elSahis.textContent = tamPara( sahis );
+		if ( elLtd ) elLtd.textContent = tamPara( ltd );
+		if ( barSahis ) barSahis.style.width = Math.max( 14, Math.round( ( sahis / maxV ) * 100 ) ) + '%';
+		if ( barLtd ) barLtd.style.width = Math.max( 14, Math.round( ( ltd / maxV ) * 100 ) ) + '%';
+
+		var ltdAvantajli = sahis > ltd;
+		if ( kutuSahis ) kutuSahis.classList.toggle( 'is-avantajli', ! ltdAvantajli );
+		if ( kutuLtd ) kutuLtd.classList.toggle( 'is-avantajli', ltdAvantajli );
+
+		if ( elYorum ) {
+			if ( ltdAvantajli ) {
+				elYorum.textContent = isEn
+					? 'LLC / Corp saves ~' + tamPara( fark ) + '/yr'
+					: 'Limited / A.Ş. ~' + tamPara( fark ) + ' avantajlı';
+			} else {
+				elYorum.textContent = isEn
+					? 'Sole Prop. saves ~' + tamPara( fark ) + '/yr'
+					: 'Şahıs Şirketi ~' + tamPara( fark ) + ' avantajlı';
+			}
+		}
+
+		if ( etkilesim ) {
+			var simOri = $( '#home-sim-ori' );
+			var simImg = $( '#home-sim-ori-img' );
+			var simBas = $( '#home-sim-ori-baslik' );
+			var simNot = $( '#home-sim-ori-not' );
+			if ( simOri ) simOri.classList.add( 'is-tamam' );
+			if ( simImg && simImg.getAttribute( 'src' ) !== '/orionweb/assets/img/ori-memnun.png' ) {
+				simImg.setAttribute( 'src', '/orionweb/assets/img/ori-memnun.png' );
+			}
+			if ( simBas ) simBas.textContent = isEn ? 'ORI · Estimate Ready' : 'ORI · Simülasyon Hazır';
+			if ( simNot ) {
+				simNot.textContent = ltdAvantajli
+					? ( isEn ? 'At this profit level, an LLC / Corp structure can reduce annual tax burden.' : 'Bu kâr düzeyinde Limited / A.Ş. yapısı yıllık vergi yükünüzü azaltabilir.' )
+					: ( isEn ? 'At this profit level, a Sole Proprietorship may offer lower initial tax.' : 'Bu kâr düzeyinde Şahıs Şirketi başlangıç için daha avantajlı görünüyor.' );
+			}
+		}
+	}
+	if ( homeSimKar ) {
+		homeSimKar.addEventListener( 'input', function () { hesaplaHomeSim( true ); } );
+		homeSimKar.addEventListener( 'change', function () { hesaplaHomeSim( true ); } );
+		hesaplaHomeSim( false );
 	}
 
 

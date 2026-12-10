@@ -4110,6 +4110,408 @@ html[data-tema="acik"] .orion-ori-tesekkur__govde span {
 	}
 }
 
+/* ==========================================================================
+   v15 · RESMÎ KURUM & ENTEGRASYON ŞERİDİ + ANA SAYFA GÖMÜLÜ VERGİ SİMÜLATÖRÜ
+   ========================================================================== */
+.orion-kurum-serit {
+	border-block: 1px solid rgba(255, 255, 255, 0.07);
+	background: #0D0D0F;
+	padding-block: 1.25rem;
+}
+.orion-kurum-serit__ic {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.5rem 2.2rem;
+	flex-wrap: wrap;
+}
+.orion-kurum-serit__etiket {
+	font-size: 0.7rem;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: rgba(201, 165, 90, 0.78);
+	white-space: nowrap;
+}
+.orion-kurum-serit__liste {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.9rem 2rem;
+	flex: 1;
+	justify-content: space-between;
+}
+.orion-kurum-serit__liste li {
+	display: flex;
+	flex-direction: column;
+	gap: 0.1rem;
+}
+.orion-kurum-serit__liste b {
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: 1.02rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	color: rgba(244, 239, 228, 0.88);
+	line-height: 1.15;
+}
+.orion-kurum-serit__liste small {
+	font-size: 0.67rem;
+	letter-spacing: 0.04em;
+	color: rgba(169, 164, 154, 0.74);
+}
+
+/* Ana Sayfa Gömülü Hızlı Vergi & Şirket Simülatörü */
+.orion-sim-bolum {
+	padding-top: 1.5rem !important;
+	padding-bottom: 3.5rem !important;
+}
+.orion-sim-kart {
+	border-radius: 18px;
+	padding: clamp(1.5rem, 3.2vw, 2.5rem);
+	background: linear-gradient(160deg, rgba(22, 22, 25, 0.96) 0%, rgba(13, 13, 15, 0.98) 100%);
+	border: 1px solid rgba(201, 165, 90, 0.24);
+	box-shadow: 0 28px 65px -26px rgba(0, 0, 0, 0.85);
+}
+.orion-sim-kart__ust {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1.5rem 2rem;
+	flex-wrap: wrap;
+	padding-bottom: 1.6rem;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.orion-sim-kart__ust h2 {
+	margin: 0.2rem 0 0.55rem !important;
+}
+.orion-sim-kart__ozet {
+	margin: 0;
+	max-width: 580px;
+	font-size: 0.94rem;
+	line-height: 1.6;
+	color: var(--o-gri);
+}
+.orion-sim-kart__ozet strong {
+	color: #F4EFE4;
+	font-weight: 600;
+}
+
+.orion-sim-ori {
+	display: flex;
+	align-items: center;
+	gap: 0.85rem;
+	max-width: 360px;
+	padding: 0.72rem 1rem;
+	border-radius: 13px;
+	background: rgba(12, 13, 17, 0.88);
+	border: 1px solid rgba(125, 226, 255, 0.24);
+	transition: border-color 0.35s, box-shadow 0.35s;
+}
+.orion-sim-ori.is-tamam {
+	border-color: rgba(201, 165, 90, 0.52);
+	box-shadow: 0 12px 28px -16px rgba(201, 165, 90, 0.42);
+}
+.orion-sim-ori__avatar {
+	width: 54px;
+	height: 54px;
+	flex: none;
+	border-radius: 50%;
+	display: grid;
+	place-items: center;
+	overflow: hidden;
+	background: radial-gradient(circle at 50% 62%, rgba(105, 222, 255, 0.22), rgba(14, 16, 22, 0.95));
+	border: 1px solid rgba(125, 228, 255, 0.38);
+	transition: background 0.35s, border-color 0.35s, transform 0.35s var(--o-egri);
+}
+.orion-sim-ori.is-tamam .orion-sim-ori__avatar {
+	background: radial-gradient(circle at 50% 62%, rgba(232, 207, 142, 0.26), rgba(18, 16, 12, 0.95));
+	border-color: rgba(232, 207, 142, 0.58);
+	transform: scale(1.05);
+}
+.orion-sim-ori__avatar img {
+	width: 50px;
+	height: auto;
+	display: block;
+}
+.orion-sim-ori__metin {
+	display: flex;
+	flex-direction: column;
+	gap: 0.16rem;
+}
+.orion-sim-ori__metin b {
+	font-size: 0.82rem;
+	font-weight: 600;
+	color: var(--o-altin-acik);
+}
+.orion-sim-ori__metin span {
+	font-size: 0.77rem;
+	line-height: 1.45;
+	color: #CFCBC2;
+}
+
+.orion-sim-kart__govde {
+	padding-top: 1.7rem;
+	display: flex;
+	flex-direction: column;
+	gap: 1.6rem;
+}
+.orion-sim-kontrol__bas {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	flex-wrap: wrap;
+	margin-bottom: 0.85rem;
+}
+.orion-sim-kontrol__bas label {
+	font-size: 0.88rem;
+	font-weight: 500;
+	color: #D8D4CB;
+	letter-spacing: 0.01em;
+}
+.orion-sim-kontrol__deger {
+	display: flex;
+	align-items: baseline;
+	gap: 0.85rem;
+	flex-wrap: wrap;
+}
+.orion-sim-kontrol__deger strong {
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+	font-weight: 600;
+	color: var(--o-altin-acik);
+	font-variant-numeric: tabular-nums;
+}
+.orion-sim-kontrol__deger small {
+	font-size: 0.8rem;
+	color: var(--o-gri);
+	font-variant-numeric: tabular-nums;
+}
+.orion-sim-surgu {
+	width: 100%;
+	height: 6px;
+	border-radius: 999px;
+	appearance: none;
+	-webkit-appearance: none;
+	background: linear-gradient(90deg, rgba(201, 165, 90, 0.55), rgba(232, 207, 142, 0.22));
+	outline: none;
+	cursor: pointer;
+}
+.orion-sim-surgu::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: var(--o-altin-gecis);
+	border: 2px solid #0A0A0B;
+	box-shadow: 0 0 0 3px rgba(201, 165, 90, 0.28), 0 6px 14px rgba(0, 0, 0, 0.6);
+	cursor: grab;
+	transition: transform 0.2s;
+}
+.orion-sim-surgu::-webkit-slider-thumb:hover {
+	transform: scale(1.12);
+}
+.orion-sim-surgu::-moz-range-thumb {
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: #E8CF8E;
+	border: 2px solid #0A0A0B;
+	box-shadow: 0 0 0 3px rgba(201, 165, 90, 0.28);
+	cursor: grab;
+}
+.orion-sim-olcek {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 0.55rem;
+	font-size: 0.72rem;
+	color: rgba(169, 164, 154, 0.72);
+	font-variant-numeric: tabular-nums;
+}
+
+.orion-sim-sonuclar {
+	display: grid;
+	grid-template-columns: 1fr 1fr 1.25fr;
+	gap: 1rem;
+}
+.orion-sim-kutu {
+	padding: 1.2rem 1.25rem;
+	border-radius: 14px;
+	background: rgba(255, 255, 255, 0.03);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 0.7rem;
+	transition: border-color 0.3s, background 0.3s;
+}
+.orion-sim-kutu.is-avantajli {
+	border-color: rgba(201, 165, 90, 0.45);
+	background: rgba(201, 165, 90, 0.06);
+}
+.orion-sim-kutu__ust {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+.orion-sim-kutu__ust span {
+	font-size: 0.84rem;
+	font-weight: 600;
+	color: #F4EFE4;
+}
+.orion-sim-kutu__ust small {
+	font-size: 0.7rem;
+	color: var(--o-gri);
+}
+.orion-sim-kutu > b {
+	font-size: 1.42rem;
+	font-weight: 700;
+	color: #fff;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.2;
+}
+.orion-sim-bar {
+	height: 5px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.08);
+	overflow: hidden;
+}
+.orion-sim-bar i {
+	display: block;
+	height: 100%;
+	width: 50%;
+	border-radius: inherit;
+	background: rgba(214, 208, 196, 0.48);
+	transition: width 0.25s ease-out, background 0.25s;
+}
+.orion-sim-kutu.is-avantajli .orion-sim-bar i {
+	background: var(--o-altin-gecis);
+}
+.orion-sim-kutu--fark {
+	border-color: rgba(201, 165, 90, 0.35);
+	background: linear-gradient(145deg, rgba(201, 165, 90, 0.11), rgba(20, 20, 22, 0.9));
+}
+.orion-sim-kutu--fark > b {
+	font-size: 1.15rem;
+	color: var(--o-altin-acik);
+}
+.orion-sim-aksiyonlar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.55rem 0.9rem;
+	margin-top: 0.15rem;
+}
+.orion-sim-btn-ana {
+	padding: 0.48rem 0.95rem;
+	border-radius: 999px;
+	background: var(--o-altin-gecis);
+	color: #0A0A0A !important;
+	text-decoration: none !important;
+	font-size: 0.78rem;
+	font-weight: 600;
+	transition: transform 0.2s;
+}
+.orion-sim-btn-ana:hover {
+	transform: translateY(-1px);
+}
+.orion-sim-btn-yan {
+	color: var(--o-altin-acik) !important;
+	text-decoration: none !important;
+	font-size: 0.77rem;
+	font-weight: 500;
+}
+.orion-sim-btn-yan:hover {
+	color: #fff !important;
+}
+
+/* Gündüz (Light) Modu Uyumları */
+html[data-tema="acik"] .orion-kurum-serit {
+	background: #EFECE3;
+	border-block-color: rgba(10, 10, 10, 0.08);
+}
+html[data-tema="acik"] .orion-kurum-serit__etiket {
+	color: #7A5B21;
+}
+html[data-tema="acik"] .orion-kurum-serit__liste b {
+	color: #161513;
+}
+html[data-tema="acik"] .orion-kurum-serit__liste small {
+	color: #5C574D;
+}
+html[data-tema="acik"] .orion-sim-kart {
+	background: #FFFFFF;
+	border-color: rgba(140, 106, 43, 0.25);
+	box-shadow: 0 22px 50px -24px rgba(0, 0, 0, 0.1);
+}
+html[data-tema="acik"] .orion-sim-kart__ust {
+	border-bottom-color: rgba(10, 10, 10, 0.08);
+}
+html[data-tema="acik"] .orion-sim-kart__ozet,
+html[data-tema="acik"] .orion-sim-kontrol__deger small,
+html[data-tema="acik"] .orion-sim-olcek,
+html[data-tema="acik"] .orion-sim-kutu__ust small {
+	color: #5C574D;
+}
+html[data-tema="acik"] .orion-sim-kart__ozet strong,
+html[data-tema="acik"] .orion-sim-kontrol__bas label,
+html[data-tema="acik"] .orion-sim-kutu__ust span,
+html[data-tema="acik"] .orion-sim-kutu > b {
+	color: #0A0A0A;
+}
+html[data-tema="acik"] .orion-sim-kontrol__deger strong,
+html[data-tema="acik"] .orion-sim-kutu--fark > b,
+html[data-tema="acik"] .orion-sim-btn-yan,
+html[data-tema="acik"] .orion-sim-ori__metin b {
+	color: #7A5B21 !important;
+}
+html[data-tema="acik"] .orion-sim-ori {
+	background: #FAF8F3;
+	border-color: rgba(140, 106, 43, 0.28);
+}
+html[data-tema="acik"] .orion-sim-ori__metin span {
+	color: #4A463F;
+}
+html[data-tema="acik"] .orion-sim-kutu {
+	background: #FAF8F4;
+	border-color: rgba(10, 10, 10, 0.08);
+}
+html[data-tema="acik"] .orion-sim-kutu.is-avantajli,
+html[data-tema="acik"] .orion-sim-kutu--fark {
+	background: #F6F0E2;
+	border-color: rgba(140, 106, 43, 0.36);
+}
+html[data-tema="acik"] .orion-sim-bar {
+	background: rgba(10, 10, 10, 0.08);
+}
+
+@media (max-width: 960px) {
+	.orion-sim-sonuclar {
+		grid-template-columns: 1fr;
+	}
+	.orion-kurum-serit__liste {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 0.9rem 1rem;
+		width: 100%;
+	}
+}
+@media (max-width: 520px) {
+	.orion-kurum-serit__liste {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	.orion-sim-olcek span:nth-child(2),
+	.orion-sim-olcek span:nth-child(4) {
+		display: none;
+	}
+}
+
+
 
 
 
