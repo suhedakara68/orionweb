@@ -610,7 +610,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap">
-<link rel="stylesheet" href="/assets/css/main.css?v=2.8.0">
+<link rel="stylesheet" href="/assets/css/main.css?v=2.9.0">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
 <body>
@@ -731,7 +731,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 </div>
 <div class="orion-ilerleme" aria-hidden="true"></div>
 <script>window.ORION=${JSON.stringify({ rest: '/api/', canli: 1, tel: FIRMA.telefon, firma: FIRMA.ad })};</script>
-<script defer src="/assets/js/main.js?v=2.8.0"></script>
+<script defer src="/assets/js/main.js?v=2.9.0"></script>
 </body>
 </html>`;
 }
@@ -880,6 +880,17 @@ writeOut('hesaplama-araclari/index.html', wrapHtml({
       <p class="orion-ust-baslik">Pratik Mali Araçlar</p>
       <h1>Vergi ve Muhasebe <em class="orion-altin-metin">Hesaplama Araçları</em></h1>
       <p class="has-orta-font-size">İşletmenizin ve bireysel gelirlerinizin vergisel sonuçlarını ön bilgi amacıyla saniyeler içinde hesaplayın.</p>
+
+      <aside class="orion-ori-rehber orion-reveal" id="orion-ori-rehber" aria-live="polite">
+        <div class="orion-ori-rehber__avatar">
+          <img id="orion-ori-rehber-img" src="/assets/img/ori-dusunen.png" width="76" height="79" alt="ORI Analitik Mali Rehber" decoding="async">
+        </div>
+        <div class="orion-ori-rehber__metin">
+          <b id="orion-ori-rehber-baslik">ORI · Analitik Hesaplama Rehberi</b>
+          <p id="orion-ori-rehber-not">Tutar ve oranları değiştirdiğinizde sonuçlar anında güncellenir; dilerseniz kesin vergi planlaması için uzman kadromuzla görüşebilirsiniz.</p>
+        </div>
+        <a href="/iletisim/" class="orion-ori-rehber__link">Ücretsiz Ön Görüşme →</a>
+      </aside>
 
       <div class="orion-hesap-izgara">
         <!-- Araç 1: KDV & Tevkifat -->
