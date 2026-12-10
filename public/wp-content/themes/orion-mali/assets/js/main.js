@@ -273,6 +273,113 @@
 	}
 
 	// =========================================================================
+	// v13 · Canlı Vergi & SGK Takvimi Otomatik Günceleme (Üst & Yan Takvim)
+	// =========================================================================
+	( function canliTakvimGuncelle() {
+		var SABIT_TATILLER = { '01-01': 1, '04-23': 1, '05-01': 1, '05-19': 1, '07-15': 1, '08-30': 1, '10-29': 1 };
+		var AYLAR_TR = [ '', 'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık' ];
+		var AYLAR_KISA = [ '', 'Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara' ];
+		function p2( n ) { return ( n < 10 ? '0' : '' ) + n; }
+		function isGunu( dt ) {
+			var c = new Date( dt.getTime() );
+			while ( true ) {
+				var g = c.getDay(), md = p2( c.getMonth() + 1 ) + '-' + p2( c.getDate() );
+				if ( g !== 0 && g !== 6 && ! SABIT_TATILLER[ md ] ) break;
+				c.setDate( c.getDate() + 1 );
+			}
+			return c;
+		}
+		function hesaplaYaklasanlar( limit ) {
+			var simdi = new Date(), bugun = new Date( simdi.getFullYear(), simdi.getMonth(), simdi.getDate() ), liste = [];
+			function ekleTarih( y, m, gun, ad, aciklama ) {
+				var ham = gun === 'son' ? new Date( y, m, 0 ) : new Date( y, m - 1, gun );
+				var dt = isGunu( ham ), fark = Math.round( ( dt - bugun ) / 86400000 );
+				if ( fark >= 0 ) {
+					liste.push( {
+						ad: ad,
+						aciklama: aciklama,
+						gun: p2( dt.getDate() ),
+						ayKisa: AYLAR_KISA[ dt.getMonth() + 1 ],
+						iso: dt.getFullYear() + '-' + p2( dt.getMonth() + 1 ) + '-' + p2( dt.getDate() ),
+						tarih: dt.getDate() + ' ' + AYLAR_TR[ dt.getMonth() + 1 ],
+						kalan: fark
+					} );
+				}
+			}
+			for ( var i = 0; i < 6; i++ ) {
+				var ref = new Date( bugun.getFullYear(), bugun.getMonth() + i, 1 );
+				var y = ref.getFullYear(), m = ref.getMonth() + 1;
+				var pm = AYLAR_TR[ new Date( y, m - 2, 1 ).getMonth() + 1 ];
+				ekleTarih( y, m, 26, 'Muhtasar ve Prim Hizmet', pm + ' dönemi muhtasar ve prim hizmet beyannamesi ile damga vergisi beyanı ve ödemesi.' );
+				ekleTarih( y, m, 28, 'KDV Beyannamesi', pm + ' dönemi katma değer vergisi beyannamesi ve ödemesi.' );
+				ekleTarih( y, m, 'son', 'SGK Prim Ödemesi', pm + ' ayına ait SGK primlerinin son ödeme günü.' );
+				if ( m === 1 ) ekleTarih( y, 1, 31, 'MTV 1. Taksit', 'Motorlu taşıtlar vergisi birinci taksit ödemesi.' );
+				if ( m === 3 ) ekleTarih( y, 3, 31, 'Yıllık Gelir Vergisi', ( y - 1 ) + ' yılı gelir vergisi beyannamesi ve 1. taksit ödemesi.' );
+				if ( m === 4 ) ekleTarih( y, 4, 30, 'Kurumlar Vergisi', ( y - 1 ) + ' yılı kurumlar vergisi beyannamesi ve ödemesi.' );
+				if ( m === 5 ) {
+					ekleTarih( y, 5, 17, 'Geçici Vergi (1. Dönem)', 'Ocak-Mart dönemi geçici vergi beyannamesi ve ödemesi.' );
+					ekleTarih( y, 5, 31, 'Emlak Vergisi 1. Taksit', 'Emlak vergisi birinci taksit ödemesi.' );
+				}
+				if ( m === 7 ) {
+					ekleTarih( y, 7, 31, 'Gelir Vergisi 2. Taksit', 'Yıllık gelir vergisi ikinci taksit ödemesi.' );
+					ekleTarih( y, 7, 31, 'MTV 2. Taksit', 'Motorlu taşıtlar vergisi ikinci taksit ödemesi.' );
+				}
+				if ( m === 8 ) ekleTarih( y, 8, 17, 'Geçici Vergi (2. Dönem)', 'Nisan-Haziran dönemi geçici vergi beyannamesi ve ödemesi.' );
+				if ( m === 11 ) {
+					ekleTarih( y, 11, 17, 'Geçici Vergi (3. Dönem)', 'Temmuz-Eylül dönemi geçici vergi beyannamesi ve ödemesi.' );
+					ekleTarih( y, 11, 30, 'Emlak Vergisi 2. Taksit', 'Emlak vergisi ikinci taksit ödemesi.' );
+				}
+			}
+			liste.sort( function ( a, b ) { return a.kalan - b.kalan; } );
+			return liste.slice( 0, limit );
+		}
+
+		var ustIzgaralar = $$( '.orion-takvim-modern__izgara' );
+		var yanTakvimler = $$( '.orion-takvim' );
+		if ( ! ustIzgaralar.length && ! yanTakvimler.length ) return;
+
+		var yaklasan = hesaplaYaklasanlar( 12 );
+		if ( ! yaklasan.length ) return;
+
+		ustIzgaralar.forEach( function ( izgara ) {
+			izgara.innerHTML = yaklasan.slice( 0, 4 ).map( function ( o, idx ) {
+				var acil = o.kalan <= 5 ? ' orion-takvim-kart--acil' : '';
+				var etiket = o.kalan === 0 ? 'Bugün Son Gün' : ( o.kalan + ' gün kaldı' );
+				return '<article class="orion-takvim-kart' + acil + ' orion-reveal is-gorundu" style="--i:' + idx + '">' +
+					'<div class="orion-takvim-kart__ust">' +
+						'<div class="orion-takvim-kart__tarih"><b>' + esc( o.gun ) + '</b><span>' + esc( o.ayKisa ) + '</span></div>' +
+						'<span class="orion-takvim-kart__rozet"><i></i>' + esc( etiket ) + '</span>' +
+					'</div>' +
+					'<div class="orion-takvim-kart__govde">' +
+						'<h4>' + esc( o.ad ) + '</h4>' +
+						'<p>' + esc( o.tarih ) + ' · Resmi Son Gün</p>' +
+					'</div>' +
+				'</article>';
+			} ).join( '' );
+		} );
+
+		yanTakvimler.forEach( function ( kutu ) {
+			var adet = parseInt( kutu.dataset.adet || '5', 10 );
+			var listeKutu = $( '.orion-takvim__liste', kutu );
+			var satirlar = yaklasan.slice( 0, adet ).map( function ( o, idx ) {
+				var acil = o.kalan <= 5 ? ' orion-takvim__oge--acil' : '';
+				var bugunCls = o.kalan === 0 ? ' orion-takvim__kalan--bugun' : '';
+				var etiket = o.kalan === 0 ? 'Bugün Son Gün' : ( o.kalan + ' gün kaldı' );
+				return '<article class="orion-takvim__oge' + acil + ' orion-reveal is-gorundu" style="--i:' + idx + '">' +
+					'<time datetime="' + esc( o.iso ) + '"><b>' + esc( o.gun ) + '</b><span>' + esc( o.ayKisa ) + '</span></time>' +
+					'<div class="orion-takvim__detay">' +
+						'<div class="orion-takvim__baslik-satir"><h3>' + esc( o.ad ) + '</h3><span class="orion-takvim__kalan' + bugunCls + '"><i></i>' + esc( etiket ) + '</span></div>' +
+						'<p>' + esc( o.aciklama ) + '</p>' +
+					'</div>' +
+				'</article>';
+			} ).join( '' );
+			if ( listeKutu ) {
+				listeKutu.innerHTML = satirlar;
+			}
+		} );
+	} )();
+
+	// =========================================================================
 	// v5 · Tam Sayfa Türkçe / İngilizce Çeviri Motoru (Her Nokta Çevrilir)
 	// =========================================================================
 	var TR_TO_EN = {
@@ -880,7 +987,7 @@
 		'Hızlı iletişim': 'Quick contact',
 		'Hemen arayın': 'Call now',
 		'Instagram sayfamız': 'Our Instagram page',
-		'Instagram: @oriondenetim': 'Instagram: @oriondenetim',
+		'Instagram: @orionmalimusavirlik': 'Instagram: @orionmalimusavirlik',
 		'Orion AI Asistan': 'Orion AI Assistant',
 		'Orion Dijital Rehber': 'Orion Digital Guide',
 		'ORI Dijital Mali Asistan': 'ORI Digital Financial Assistant',

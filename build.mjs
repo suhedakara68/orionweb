@@ -22,8 +22,8 @@ const FIRMA = {
   sehir: 'Orion Denetim',
   bolge: 'Türkiye geneli ve yurt dışı',
   saatler: 'Pzt-Cum 09:00-18:00, Cmt 10:00-14:00',
-  instagram: '@oriondenetim',
-  instagramUrl: 'https://www.instagram.com/oriondenetim/',
+  instagram: '@orionmalimusavirlik',
+  instagramUrl: 'https://www.instagram.com/orionmalimusavirlik/',
   kurulus: 2006,
 };
 const YIL = new Date().getFullYear();
@@ -171,24 +171,16 @@ function renderNews(adet = 7, duzen = 'manset') {
 }
 
 function renderCalendar(adet = 6) {
-  const rows = takvim10
-    .slice(0, adet)
+  const aktifListe = takvim10.filter((d) => !d.doldu && d.kalan >= 0).slice(0, adet);
+  const rows = aktifListe
     .map((d, i) => {
-      const isExpired = d.doldu || d.kalan < 0;
-      const isUrgent = !isExpired && d.kalan <= 5;
-      const ogeClass = isExpired ? ' orion-takvim__oge--doldu' : (isUrgent ? ' orion-takvim__oge--acil' : '');
-      let kalanHtml = '';
-      if (isExpired) {
-        kalanHtml = '<span class="orion-takvim__kalan orion-takvim__kalan--doldu">⚠️ Süresi Doldu</span>';
-      } else if (d.kalan === 0) {
-        kalanHtml = '<span class="orion-takvim__kalan orion-takvim__kalan--bugun">Bugün son gün</span>';
-      } else {
-        kalanHtml = `<span class="orion-takvim__kalan">${d.kalan} gün kaldı</span>`;
-      }
-      return `<article class="orion-takvim__oge${ogeClass} orion-reveal" style="--i:${i}"><time datetime="${d.iso}"><b>${d.gun}</b><span>${esc(d.ayKisa)}</span></time><div class="orion-takvim__detay"><h3 class="${isExpired ? 'orion-cizili' : ''}">${esc(d.ad)}</h3><p class="${isExpired ? 'orion-cizili' : ''}">${esc(d.aciklama)}</p></div>${kalanHtml}</article>`;
+      const isUrgent = d.kalan <= 5;
+      const ogeClass = isUrgent ? ' orion-takvim__oge--acil' : '';
+      const kalanTxt = d.kalan === 0 ? 'Bugün Son Gün' : `${d.kalan} gün kaldı`;
+      return `<article class="orion-takvim__oge${ogeClass} orion-reveal" style="--i:${i}"><time datetime="${d.iso}"><b>${d.gun}</b><span>${esc(d.ayKisa)}</span></time><div class="orion-takvim__detay"><div class="orion-takvim__baslik-satir"><h3>${esc(d.ad)}</h3><span class="orion-takvim__kalan${d.kalan === 0 ? ' orion-takvim__kalan--bugun' : ''}"><i></i>${esc(kalanTxt)}</span></div><p>${esc(d.aciklama)}</p></div></article>`;
     })
     .join('');
-  return `<div class="orion-takvim">${rows}<p class="orion-not">Hafta sonu ve sabit resmî tatillere denk gelen günler otomatik kaydırılır. Dini bayramlar ve süre uzatımları için GİB duyurularını sizin yerinize takip ediyoruz.</p></div>`;
+  return `<div class="orion-takvim" data-adet="${adet}"><div class="orion-takvim__liste">${rows}</div><p class="orion-not">Hafta sonu ve sabit resmî tatillere denk gelen günler otomatik kaydırılır. Dini bayramlar ve süre uzatımları için GİB duyurularını sizin yerinize takip ediyoruz.</p></div>`;
 }
 
 
@@ -618,7 +610,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap">
-<link rel="stylesheet" href="/assets/css/main.css?v=2.6.0">
+<link rel="stylesheet" href="/assets/css/main.css?v=2.7.0">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
 <body>
@@ -668,7 +660,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
     <div class="orion-alt__marka">
       <p class="orion-alt__ad"><img src="/assets/img/mm-logo.png" width="28" height="28" alt="" class="orion-alt__amblem" aria-hidden="true" loading="lazy" decoding="async"><span>${esc(FIRMA.ad)}</span></p>
       <p>${esc(FIRMA.slogan)} Türkiye geneli ve yurt dışı odaklı; Türkiye geneline online muhasebe, vergi ve şirket danışmanlığı.</p>
-      <a class="orion-alt__sosyal" href="${FIRMA.instagramUrl}" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @oriondenetim">${icon('instagram')}<span>${esc(FIRMA.instagram)}</span></a>
+      <a class="orion-alt__sosyal" href="${FIRMA.instagramUrl}" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @orionmalimusavirlik">${icon('instagram')}<span>${esc(FIRMA.instagram)}</span></a>
     </div>
     <nav aria-label="Hizmetler"><p class="orion-alt__baslik">Hizmetler</p><ul>${SERVICES.slice(0, 6).map((s) => `<li><a href="/hizmetler/${s.slug}/">${esc(s.ad)}</a></li>`).join('')}</ul></nav>
     <nav aria-label="Kurumsal"><p class="orion-alt__baslik">Kurumsal</p><ul><li><a href="/hakkimizda/">Hakkımızda</a></li><li><a href="/hesaplama-araclari/">Vergi Hesaplayıcı</a></li><li><a href="/mali-gundem/">Mali Gündem</a></li><li><a href="/sikca-sorulan-sorular/">SSS</a></li><li><a href="/kvkk-aydinlatma-metni/">KVKK</a></li><li><a href="/iletisim/">İletişim</a></li></ul></nav>
@@ -718,7 +710,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
     </section>
   </div>
   <a class="orion-hizli__btn orion-hizli__tel" href="${FIRMA.cepTelHref}" aria-label="Hemen arayın" title="Telefonla Arayın">${icon('telefon')}</a>
-  <a class="orion-hizli__btn orion-hizli__ig" href="${FIRMA.instagramUrl}" target="_blank" rel="noopener noreferrer" aria-label="Instagram sayfamız" title="Instagram: @oriondenetim">${icon('instagram')}</a>
+  <a class="orion-hizli__btn orion-hizli__ig" href="${FIRMA.instagramUrl}" target="_blank" rel="noopener noreferrer" aria-label="Instagram sayfamız" title="Instagram: @orionmalimusavirlik">${icon('instagram')}</a>
 </div>
 <div class="orion-ai orion-ai--hologram" data-acik="false">
   <button class="orion-ai__ac orion-ori-holo" type="button" aria-expanded="false" aria-controls="orion-ai-panel" aria-label="ORI Dijital Mali Asistan" title="ORI · Dijital Mali Asistan">
@@ -739,7 +731,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 </div>
 <div class="orion-ilerleme" aria-hidden="true"></div>
 <script>window.ORION=${JSON.stringify({ rest: '/api/', canli: 1, tel: FIRMA.telefon, firma: FIRMA.ad })};</script>
-<script defer src="/assets/js/main.js?v=2.6.0"></script>
+<script defer src="/assets/js/main.js?v=2.7.0"></script>
 </body>
 </html>`;
 }

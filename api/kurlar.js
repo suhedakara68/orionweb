@@ -35,7 +35,7 @@ export function getTaxDeadlines(limit = 6) {
     const raw = day === 'son' ? new Date(y, m, 0) : new Date(y, m - 1, day);
     const d = nextWorkday(raw);
     const diff = Math.round((d - today) / 86400000);
-    if (diff >= -30) {
+    if (diff >= 0) {
       list.push({
         ad,
         aciklama,
@@ -44,12 +44,12 @@ export function getTaxDeadlines(limit = 6) {
         iso: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
         tarih: `${d.getDate()} ${MONTHS_TR[d.getMonth() + 1]}`,
         kalan: diff,
-        doldu: diff < 0,
+        doldu: false,
       });
     }
   };
 
-  for (let i = -1; i < 4; i++) {
+  for (let i = 0; i < 6; i++) {
     const ref = new Date(today.getFullYear(), today.getMonth() + i, 1);
     const y = ref.getFullYear();
     const m = ref.getMonth() + 1;
