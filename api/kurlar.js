@@ -119,11 +119,11 @@ export function buildSeritHtml(tarih, kurlar, takvim) {
   for (const d of takvim) {
     if (d.kalan < 0) continue;
     const kalanTxt = d.kalan === 0 ? 'BUGÜN' : `${d.kalan} gün`;
-    items += `<span class="orion-kur orion-kur--takvim"><b>${esc(d.ad)}</b><span class="orion-kur__deger">${esc(d.tarih)}</span><span class="orion-kur__fark">${esc(kalanTxt)}</span></span>`;
+    items += `<a href="/mali-gundem/" class="orion-kur orion-kur--takvim"><b>${esc(d.ad)}</b><span class="orion-kur__deger">${esc(d.tarih)}</span><span class="orion-kur__fark">${esc(kalanTxt)}</span></a>`;
   }
   if (!items) return '';
   const etiketTxt = tarih ? `TCMB ${esc(tarih)}` : 'VERGİ TAKVİMİ';
-  return `<div class="orion-serit" role="region" aria-label="Güncel döviz kurları ve vergi takvimi"><span class="orion-serit__etiket"><i class="orion-nabiz"></i>${etiketTxt}</span><div class="orion-serit__akis"><div class="orion-serit__ic">${items}<span class="orion-serit__kopya" aria-hidden="true">${items}</span></div></div></div>`;
+  return `<div class="orion-serit" role="region" aria-label="Güncel döviz kurları ve vergi takvimi"><a href="/mali-gundem/" class="orion-serit__etiket"><i class="orion-nabiz"></i>${etiketTxt}</a><div class="orion-serit__akis"><div class="orion-serit__ic">${items}<span class="orion-serit__kopya" aria-hidden="true">${items}</span></div></div></div>`;
 }
 
 export async function GET() {

@@ -309,7 +309,7 @@ const galeriSection = `<section id="hakkimizda" class="orion-bolum orion-anasayf
   ${ekipLightboxHtml}
 </section>`;
 
-const ctaSection = `<div class="orion-bolum orion-bolum--dar"><div class="alignwide orion-cta orion-cta--minimal orion-reveal"><p class="has-text-align-center orion-ust-baslik">İlk Görüşme Ücretsiz</p><h2 class="has-text-align-center">İşletmenizin mali süreçlerini <em class="orion-altin-metin">güvenle yönetin.</em></h2><p class="has-text-align-center">15 dakikalık bir ön görüşmede mevcut durumunuzu değerlendirelim, yasal vergi avantajlarınızı ve kurumsal çözüm önerilerimizi paylaşalım.</p><div class="wp-block-buttons is-center"><div class="wp-block-button"><a class="wp-block-button__link" href="${FIRMA.ofisTelHref}">Ofis: ${esc(FIRMA.ofisTel)}</a></div><div class="wp-block-button is-style-orion-cerceve"><a class="wp-block-button__link" href="${FIRMA.cepTelHref}">Cep: ${esc(FIRMA.cepTel)}</a></div><div class="wp-block-button is-style-orion-cerceve"><a class="wp-block-button__link" href="/iletisim/">Online Teklif Alın →</a></div></div></div></div>`;
+const ctaSection = `<div class="orion-bolum orion-bolum--dar orion-cta-bolum"><div class="alignwide orion-cta orion-cta--minimal orion-reveal"><p class="has-text-align-center orion-ust-baslik">İlk Görüşme Ücretsiz</p><h2 class="has-text-align-center">İşletmenizin mali süreçlerini <em class="orion-altin-metin">güvenle yönetin.</em></h2><p class="has-text-align-center">15 dakikalık bir ön görüşmede mevcut durumunuzu değerlendirelim, yasal vergi avantajlarınızı ve kurumsal çözüm önerilerimizi paylaşalım.</p><div class="wp-block-buttons is-center"><div class="wp-block-button"><a class="wp-block-button__link" href="${FIRMA.ofisTelHref}">Ofis: ${esc(FIRMA.ofisTel)}</a></div><div class="wp-block-button is-style-orion-cerceve"><a class="wp-block-button__link" href="${FIRMA.cepTelHref}">Cep: ${esc(FIRMA.cepTel)}</a></div><div class="wp-block-button is-style-orion-cerceve"><a class="wp-block-button__link" href="/iletisim/">Online Teklif Alın →</a></div></div></div></div>`;
 
 function renderBantTakvim() {
   const aktifler = takvim10.filter((d) => !d.doldu && d.kalan >= 0);
@@ -427,7 +427,7 @@ const referanslarSection = `<div class="orion-bolum">
   </div>
 </div>`;
 
-const sssSection = `<div class="orion-bolum"><div class="orion-dar"><p class="has-text-align-center orion-ust-baslik orion-reveal">Sıkça Sorulan Sorular</p><h2 class="has-text-align-center orion-reveal">Aklınızdaki <em class="orion-altin-metin">soruların yanıtları</em></h2><div class="orion-sss">${GLOBAL_FAQ.map(([q, a]) => `<details class="wp-block-details orion-reveal"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div></div>`;
+const sssSection = `<div id="anasayfa-sss" class="orion-bolum"><div class="orion-dar"><p class="has-text-align-center orion-ust-baslik orion-reveal">Sıkça Sorulan Sorular</p><h2 class="has-text-align-center orion-reveal">Aklınızdaki <em class="orion-altin-metin">soruların yanıtları</em></h2><div class="orion-sss">${GLOBAL_FAQ.map(([q, a]) => `<details class="wp-block-details orion-reveal"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div><div class="orion-mobil-tumu-kutu"><a href="/sikca-sorulan-sorular/" class="orion-mobil-tumu-btn"><span>Tüm Soruları Gör</span><span aria-hidden="true">→</span></a></div></div></div>`;
 
 const sektorSatir = ['E-Ticaret', 'Yazılım & Bilişim', 'İnşaat', 'Sağlık & Klinikler', 'Restoran & Kafe', 'Lojistik', 'Gayrimenkul', 'Serbest Meslek', 'Tekstil', 'Danışmanlık', 'Turizm', 'Eğitim', 'Üretim', 'İthalat & İhracat', 'Teknopark & Ar-Ge', 'Serbest Bölge'].map((s) => `<span>${esc(s)}</span><i>·</i>`).join('');
 
@@ -565,6 +565,12 @@ ${rakamlarSection}
     <p class="orion-bolum-ust__metin orion-reveal">Kuruluştan büyümeye, her aşamada yanınızdayız. Türkiye geneli ve yurt dışındaki işletmelere dijital ve kurumsal standartlarda kesintisiz hizmet veriyoruz.</p>
   </div>
   ${renderServices(10)}
+  <div class="alignwide orion-mobil-tumu-kutu">
+    <button type="button" class="orion-mobil-tumu-btn" id="orion-hizmet-tumu-btn" aria-expanded="false">
+      <span>Tüm Hizmetleri Gör (10)</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+  </div>
 </div>
 ${hizliSimulatorSection}
 <div class="orion-kayan-bolum orion-kayan-bolum--minimal">
@@ -713,7 +719,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap">
-<link rel="stylesheet" href="/assets/css/main.css?v=3.1.0">
+<link rel="stylesheet" href="/assets/css/main.css?v=3.2.0">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
 <body>
@@ -731,15 +737,31 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
           <span class="orion-logo__alt-etiket">Mali Müşavirlik</span>
         </div>
       </div>
-      <nav class="orion-nav" aria-label="Ana menü">
+      <nav class="orion-nav" id="orion-ana-nav" aria-label="Ana menü">
         <ul class="orion-nav__liste">
           <li><a href="/" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</a></li>
-          <li><a href="/hizmetler/" data-tr="Hizmetler" data-en="Services">Hizmetler <span aria-hidden="true">▾</span></a><div class="orion-nav__alt"><div class="orion-nav__alt-ic">${submenuLinks}</div></div></li>
+          <li class="orion-nav__oge-alt">
+            <div class="orion-nav__satir">
+              <a href="/hizmetler/" data-tr="Hizmetler" data-en="Services">Hizmetler <span class="orion-nav__ok-masaustu" aria-hidden="true">▾</span></a>
+              <button type="button" class="orion-nav__alt-btn" aria-expanded="false" aria-label="Hizmetler alt menüsü"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+            </div>
+            <div class="orion-nav__alt"><div class="orion-nav__alt-ic">${submenuLinks}</div></div>
+          </li>
           <li><a href="/hakkimizda/" data-tr="Hakkımızda" data-en="About Us">Hakkımızda</a></li>
           <li><a href="/mali-gundem/" data-tr="Mali Gündem" data-en="Tax News">Mali Gündem</a></li>
           <li><a href="/sikca-sorulan-sorular/" data-tr="SSS" data-en="FAQ">SSS</a></li>
           <li><a href="/iletisim/" data-tr="İletişim" data-en="Contact">İletişim</a></li>
         </ul>
+        <div class="orion-nav__mobil-alt">
+          <a href="/hesaplama-araclari/" class="orion-nav__mobil-arac">Pratik Vergi Hesaplayıcıları →</a>
+          <div class="orion-nav__mobil-iletisim">
+            <a href="/iletisim/" class="orion-nav__mobil-cta">Ücretsiz Ön Görüşme / Teklif</a>
+            <div class="orion-nav__mobil-teller">
+              <a href="${FIRMA.ofisTelHref}">${esc(FIRMA.ofisTel)}</a>
+              <a href="${FIRMA.cepTelHref}">${esc(FIRMA.cepTel)}</a>
+            </div>
+          </div>
+        </div>
       </nav>
       <div class="orion-ust__aksiyonlar">
         <div class="orion-dil-secici" role="group" aria-label="Dil seçimi">
@@ -753,7 +775,10 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
         </button>
         <div class="wp-block-buttons orion-ust__cta"><div class="wp-block-button"><a class="wp-block-button__link" href="/iletisim/">Teklif Alın</a></div></div>
       </div>
-      <button type="button" class="orion-mobil-btn" aria-label="Menüyü aç" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button type="button" class="orion-mobil-btn" id="orion-mobil-toggle" aria-label="Menüyü aç" aria-controls="orion-ana-nav" aria-expanded="false">
+        <svg class="orion-mobil-btn__ac" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="orion-mobil-btn__kapat" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </div>
   </header>
 </div>
@@ -834,7 +859,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 </div>
 <div class="orion-ilerleme" aria-hidden="true"></div>
 <script>window.ORION=${JSON.stringify({ rest: '/api/', canli: 1, tel: FIRMA.telefon, firma: FIRMA.ad })};</script>
-<script defer src="/assets/js/main.js?v=3.1.0"></script>
+<script defer src="/assets/js/main.js?v=3.2.0"></script>
 </body>
 </html>`;
 }

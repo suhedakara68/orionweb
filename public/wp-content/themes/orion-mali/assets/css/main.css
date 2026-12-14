@@ -4656,15 +4656,1033 @@ html[data-tema="acik"] .orion-harita-btn--ana:hover {
 	border-color: rgba(140, 106, 43, 0.6);
 	color: #4A3510;
 }
-@media (max-width: 520px) {
-	.orion-harita-kart__aksiyonlar {
-		grid-template-columns: 1fr;
+/* =========================================================================
+   v17 · iPHONE 13 / MOBİL ÜST BAR (MENÜ) DÜZELTMESİ & KOMPAKT MOBİL DÜZEN
+   ========================================================================= */
+
+/* Masaüstünde mobil-özel yardımcı öğeleri gizle, Hizmetler alt-çizgi efektini koru */
+.orion-nav__satir {
+	display: inline-flex;
+	align-items: center;
+}
+.orion-nav__alt-btn,
+.orion-nav__mobil-alt,
+.orion-mobil-btn__kapat,
+.orion-mobil-tumu-kutu {
+	display: none;
+}
+.orion-nav__liste > li > .orion-nav__satir > a::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -2px;
+	height: 1px;
+	background: var(--o-altin-gecis);
+	transform: scaleX(0);
+	transform-origin: right;
+	transition: transform 0.45s var(--o-egri);
+}
+.orion-nav__liste > li:hover > .orion-nav__satir > a::after {
+	transform: scaleX(1);
+	transform-origin: left;
+}
+.orion-serit__etiket,
+a.orion-kur--takvim {
+	text-decoration: none !important;
+}
+a.orion-kur--takvim:hover b {
+	text-decoration: underline;
+}
+body.orion-menu-acik {
+	overflow: hidden !important;
+}
+
+/* 1. MOBİL & TABLET ÜST BAR / HAMBURGER MENÜ (iOS Safari backdrop-filter tuzağı giderildi) */
+@media (max-width: 900px) {
+	.orion-tepe {
+		position: sticky !important;
+		top: 0 !important;
+		z-index: 1200 !important;
+	}
+	/* iOS Safari'de backdrop-filter altındaki position:fixed öğeyi 64px başlığa hapsediyordu */
+	.orion-ust,
+	.orion-ust.is-kaydirildi {
+		backdrop-filter: none !important;
+		-webkit-backdrop-filter: none !important;
+		transform: none !important;
+		filter: none !important;
+		background: rgba(10, 10, 12, 0.98) !important;
+		padding-block: 0.56rem !important;
+		padding-inline: 0.9rem !important;
+	}
+	html[data-tema="acik"] .orion-ust,
+	html[data-tema="acik"] .orion-ust.is-kaydirildi {
+		background: rgba(248, 246, 240, 0.98) !important;
+	}
+
+	.orion-ust__ic {
+		gap: 0.42rem !important;
+		flex-wrap: nowrap !important;
+	}
+	.orion-logo {
+		gap: 0.5rem !important;
+		min-width: 0;
+	}
+	.orion-logo__link--amblem {
+		width: 34px !important;
+		height: 34px !important;
+		flex-shrink: 0;
+	}
+	.orion-logo__ad {
+		font-size: 0.95rem !important;
+		line-height: 1.1 !important;
+	}
+	.orion-logo__alt-etiket {
+		font-size: 0.57rem !important;
+		letter-spacing: 0.14em !important;
+	}
+	.orion-ust__cta {
+		display: none !important;
+	}
+	.orion-ust__aksiyonlar {
+		gap: 0.38rem !important;
+		margin-left: auto;
+	}
+	.orion-dil-secici {
+		padding: 0.18rem 0.38rem !important;
+		min-height: 34px;
+	}
+	.orion-dil-btn {
+		padding: 0.28rem 0.4rem !important;
+		font-size: 0.72rem !important;
+		touch-action: manipulation;
+		-webkit-tap-highlight-color: transparent;
+	}
+	.orion-tema-btn {
+		width: 35px !important;
+		height: 35px !important;
+		flex-shrink: 0;
+		touch-action: manipulation;
+		-webkit-tap-highlight-color: transparent;
+	}
+	.orion-mobil-btn {
+		display: inline-flex !important;
+		align-items: center;
+		justify-content: center;
+		width: 38px !important;
+		height: 38px !important;
+		flex-shrink: 0;
+		border-radius: 10px !important;
+		background: rgba(201, 165, 90, 0.08) !important;
+		border: 1px solid rgba(201, 165, 90, 0.34) !important;
+		color: var(--o-altin-acik) !important;
+		touch-action: manipulation;
+		-webkit-tap-highlight-color: transparent;
+		position: relative;
+		z-index: 1250;
+	}
+	html[data-tema="acik"] .orion-mobil-btn {
+		background: rgba(140, 106, 43, 0.08) !important;
+		border-color: rgba(140, 106, 43, 0.32) !important;
+		color: #6B4F1D !important;
+	}
+	.orion-mobil-btn.is-acik .orion-mobil-btn__ac {
+		display: none !important;
+	}
+	.orion-mobil-btn.is-acik .orion-mobil-btn__kapat {
+		display: block !important;
+	}
+
+	/* Tam Ekran Mobil Çekmece Menü */
+	.orion-nav {
+		display: none !important;
+		position: fixed !important;
+		left: 0 !important;
+		right: 0 !important;
+		top: var(--orion-tepe-alt, 92px) !important;
+		bottom: 0 !important;
+		width: 100vw !important;
+		height: calc(100dvh - var(--orion-tepe-alt, 92px)) !important;
+		background: #0B0B0E !important;
+		border-top: 1px solid rgba(201, 165, 90, 0.25) !important;
+		padding: 1rem 1.1rem 2rem !important;
+		overflow-y: auto !important;
+		-webkit-overflow-scrolling: touch;
+		z-index: 1230 !important;
+		box-shadow: 0 24px 48px rgba(0, 0, 0, 0.75);
+	}
+	html[data-tema="acik"] .orion-nav,
+	html[data-tema="acik"] .orion-nav.is-acik {
+		background: #F8F6F0 !important;
+		border-top-color: rgba(140, 106, 43, 0.24) !important;
+	}
+	.orion-nav.is-acik {
+		display: flex !important;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 1.1rem;
+	}
+	.orion-nav__liste {
+		flex-direction: column !important;
+		align-items: stretch !important;
+		gap: 0.2rem !important;
+		width: 100%;
+	}
+	.orion-nav__liste > li {
+		border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+	}
+	html[data-tema="acik"] .orion-nav__liste > li {
+		border-bottom-color: rgba(10, 10, 10, 0.08);
+	}
+	.orion-nav__liste > li > a,
+	.orion-nav__satir > a {
+		display: flex !important;
+		align-items: center;
+		width: 100%;
+		padding: 0.78rem 0.25rem !important;
+		font-size: 1.02rem !important;
+		font-weight: 600 !important;
+	}
+	.orion-nav__ok-masaustu {
+		display: none !important;
+	}
+	.orion-nav__satir {
+		display: flex !important;
+		align-items: center;
+		justify-content: space-between;
+		width: 100%;
+		gap: 0.5rem;
+	}
+	.orion-nav__alt-btn {
+		display: inline-flex !important;
+		align-items: center;
+		justify-content: center;
+		width: 36px;
+		height: 36px;
+		flex-shrink: 0;
+		border-radius: 9px;
+		border: 1px solid rgba(201, 165, 90, 0.3);
+		background: rgba(201, 165, 90, 0.09);
+		color: var(--o-altin-acik);
+		cursor: pointer;
+		transition: transform 0.25s ease, background 0.2s ease;
+	}
+	html[data-tema="acik"] .orion-nav__alt-btn {
+		border-color: rgba(140, 106, 43, 0.28);
+		background: rgba(140, 106, 43, 0.08);
+		color: #6B4F1D;
+	}
+	.orion-nav__oge-alt.is-alt-acik .orion-nav__alt-btn svg {
+		transform: rotate(180deg);
+	}
+	.orion-nav__alt {
+		display: none !important;
+		position: static !important;
+		opacity: 1 !important;
+		visibility: visible !important;
+		transform: none !important;
+		padding: 0 0 0.75rem !important;
+	}
+	.orion-nav__oge-alt.is-alt-acik .orion-nav__alt {
+		display: block !important;
+	}
+	.orion-nav__alt-ic {
+		min-width: 0 !important;
+		display: grid !important;
+		grid-template-columns: 1fr 1fr !important;
+		gap: 0.35rem !important;
+		padding: 0.5rem !important;
+		border-radius: 12px !important;
+		background: rgba(255, 255, 255, 0.03) !important;
+	}
+	html[data-tema="acik"] .orion-nav__alt-ic {
+		background: rgba(10, 10, 10, 0.035) !important;
+	}
+	.orion-nav__alt a {
+		padding: 0.48rem 0.58rem !important;
+		font-size: 0.77rem !important;
+		line-height: 1.3 !important;
+		white-space: normal !important;
+		border: 1px solid rgba(255, 255, 255, 0.06);
+		border-radius: 8px !important;
+	}
+	html[data-tema="acik"] .orion-nav__alt a {
+		border-color: rgba(10, 10, 10, 0.07);
+	}
+
+	/* Mobil Çekmece Alt Hızlı Aksiyonlar */
+	.orion-nav__mobil-alt {
+		display: grid !important;
+		gap: 0.65rem;
+		padding-top: 0.5rem;
+	}
+	.orion-nav__mobil-arac {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0.68rem 1rem;
+		border-radius: 11px;
+		border: 1px solid rgba(201, 165, 90, 0.34);
+		background: rgba(201, 165, 90, 0.08);
+		color: var(--o-altin-acik) !important;
+		font-size: 0.84rem;
+		font-weight: 600;
+		text-decoration: none !important;
+	}
+	html[data-tema="acik"] .orion-nav__mobil-arac {
+		border-color: rgba(140, 106, 43, 0.32);
+		background: rgba(140, 106, 43, 0.08);
+		color: #6B4F1D !important;
+	}
+	.orion-nav__mobil-iletisim {
+		display: grid;
+		gap: 0.5rem;
+	}
+	.orion-nav__mobil-cta {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0.78rem 1rem;
+		border-radius: 999px;
+		background: var(--o-altin-gecis);
+		color: #0A0A0A !important;
+		font-size: 0.88rem;
+		font-weight: 700;
+		text-decoration: none !important;
+	}
+	.orion-nav__mobil-teller {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.5rem;
+	}
+	.orion-nav__mobil-teller a {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0.58rem 0.5rem;
+		border-radius: 10px;
+		border: 1px solid rgba(255, 255, 255, 0.12);
+		background: rgba(255, 255, 255, 0.04);
+		color: var(--o-fildisi) !important;
+		font-size: 0.78rem;
+		font-weight: 600;
+		text-decoration: none !important;
+	}
+	html[data-tema="acik"] .orion-nav__mobil-teller a {
+		border-color: rgba(10, 10, 10, 0.12);
+		background: #FFFFFF;
+		color: #1A1A1A !important;
 	}
 }
 
+/* 2. iPHONE 13 / TELEFON KOMPAKT DÜZEN (<= 768px — Alt Alta Yığılmayı Bitirir) */
+@media (max-width: 768px) {
+	html, body {
+		overflow-x: clip;
+	}
 
+	/* En üst kayan kur & takvim şeridi parmakla kaydırılabilir ve kompakt */
+	.orion-serit {
+		height: 34px !important;
+	}
+	.orion-serit__etiket {
+		padding: 0 0.6rem !important;
+		font-size: 0 !important;
+		gap: 0 !important;
+	}
+	.orion-serit__akis {
+		overflow-x: auto !important;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+	}
+	.orion-serit__akis::-webkit-scrollbar {
+		display: none;
+	}
+	.orion-kur {
+		padding: 0 0.85rem !important;
+		font-size: 0.73rem !important;
+		gap: 0.4rem !important;
+	}
 
+	/* Tüm bölüm dikey boşluklarını %65 kısalt */
+	.orion-bolum {
+		padding-block: 1.75rem !important;
+		padding-inline: 0.92rem !important;
+	}
+	.orion-bolum--dar {
+		padding-block: 1.15rem !important;
+	}
+	.orion-bolum-ust {
+		margin-bottom: 1rem !important;
+		gap: 0.4rem !important;
+	}
+	.orion-ust-baslik {
+		font-size: 0.66rem !important;
+		margin-bottom: 0.35rem !important;
+	}
+	.orion-bolum h2,
+	.orion-bolum-ust h2 {
+		font-size: 1.42rem !important;
+		line-height: 1.2 !important;
+	}
+	.orion-bolum-ust__metin {
+		font-size: 0.81rem !important;
+		line-height: 1.45 !important;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
 
+	/* HERO: Tek iPhone 13 ekranına (başlık + yan yana butonlar + ekip fotoğrafı) tam sığar */
+	.orion-hero--minimal {
+		min-height: auto !important;
+		padding-block: 1.15rem 1.35rem !important;
+		padding-inline: 0.92rem !important;
+	}
+	.orion-hero--minimal .orion-hero__kolonlar {
+		gap: 1.15rem !important;
+	}
+	.orion-hero--minimal .orion-hero__baslik {
+		font-size: 1.78rem !important;
+		line-height: 1.14 !important;
+		margin-bottom: 0.65rem !important;
+	}
+	.orion-hero--minimal .orion-hero__metin {
+		font-size: 0.85rem !important;
+		line-height: 1.5 !important;
+		margin-bottom: 0.95rem !important;
+	}
+	.orion-hero--minimal .wp-block-buttons {
+		display: grid !important;
+		grid-template-columns: 1.2fr 0.9fr !important;
+		gap: 0.5rem !important;
+		width: 100%;
+	}
+	.orion-hero--minimal .wp-block-button {
+		width: 100%;
+	}
+	.orion-hero--minimal .wp-block-button__link {
+		width: 100%;
+		justify-content: center;
+		text-align: center;
+		padding: 0.68rem 0.75rem !important;
+		font-size: 0.77rem !important;
+		white-space: nowrap;
+	}
+	.orion-guven--minimal {
+		margin-top: 0.85rem !important;
+		font-size: 0.73rem !important;
+	}
+	.orion-guven--minimal li + li::before {
+		margin-inline: 0.48rem !important;
+	}
+	.orion-hero-minimal {
+		margin: 0.35rem auto 0 !important;
+	}
+	.orion-hero-minimal__orion {
+		font-size: clamp(2.4rem, 12vw, 3.3rem) !important;
+	}
+	.orion-hero-minimal__imza {
+		margin-top: 0.5rem !important;
+		font-size: 0.72rem !important;
+	}
 
+	/* RESMÎ KURUM ŞERİDİ: 3 satır yerine tek satır yatay kaydırmalı şerit */
+	.orion-kurum-serit {
+		padding-block: 0.65rem !important;
+	}
+	.orion-kurum-serit__ic {
+		flex-direction: column !important;
+		align-items: flex-start !important;
+		gap: 0.45rem !important;
+		padding-inline: 0.92rem !important;
+	}
+	.orion-kurum-serit__etiket {
+		font-size: 0.62rem !important;
+	}
+	.orion-kurum-serit__liste {
+		display: flex !important;
+		flex-wrap: nowrap !important;
+		overflow-x: auto !important;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+		gap: 0.55rem !important;
+		width: 100%;
+		padding-bottom: 2px;
+	}
+	.orion-kurum-serit__liste::-webkit-scrollbar {
+		display: none;
+	}
+	.orion-kurum-serit__liste li {
+		flex: 0 0 auto;
+		padding: 0.38rem 0.68rem !important;
+		border-radius: 9px;
+		border: 1px solid rgba(201, 165, 90, 0.18);
+		background: rgba(255, 255, 255, 0.025);
+	}
+	html[data-tema="acik"] .orion-kurum-serit__liste li {
+		background: #FFFFFF;
+		border-color: rgba(140, 106, 43, 0.2);
+	}
+	.orion-kurum-serit__liste li b {
+		font-size: 0.76rem !important;
+	}
+	.orion-kurum-serit__liste li small {
+		font-size: 0.64rem !important;
+	}
 
+	/* ÜST VERGİ & SGK TAKVİMİ: 4 kart alt alta yerine 2x2 kompakt ızgara */
+	.orion-takvim-modern-bolum {
+		margin-top: 0.75rem !important;
+		padding-inline: 0.92rem !important;
+	}
+	.orion-takvim-modern {
+		padding: 0.95rem !important;
+		border-radius: 16px !important;
+	}
+	.orion-takvim-modern__ust {
+		margin-bottom: 0.75rem !important;
+		padding-bottom: 0.6rem !important;
+		gap: 0.4rem !important;
+	}
+	.orion-takvim-modern__baslik h3 {
+		font-size: 1.05rem !important;
+	}
+	.orion-takvim-modern__link {
+		font-size: 0.74rem !important;
+		padding: 0.35rem 0.68rem !important;
+	}
+	.orion-takvim-modern__izgara {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 0.55rem !important;
+	}
+	.orion-takvim-kart {
+		padding: 0.75rem !important;
+		border-radius: 12px !important;
+	}
+	.orion-takvim-kart__ust {
+		margin-bottom: 0.5rem !important;
+		gap: 0.3rem !important;
+		flex-wrap: wrap;
+	}
+	.orion-takvim-kart__tarih {
+		padding: 0.25rem 0.48rem !important;
+	}
+	.orion-takvim-kart__tarih b {
+		font-size: 0.98rem !important;
+	}
+	.orion-takvim-kart__tarih span {
+		font-size: 0.6rem !important;
+	}
+	.orion-takvim-kart__rozet {
+		font-size: 0.61rem !important;
+		padding: 0.16rem 0.44rem !important;
+	}
+	.orion-takvim-kart__govde h4 {
+		font-size: 0.82rem !important;
+		line-height: 1.25 !important;
+		margin-bottom: 0.2rem !important;
+	}
+	.orion-takvim-kart__govde p {
+		font-size: 0.66rem !important;
+	}
+	.orion-takvim-hatirlat {
+		margin-top: 0.5rem !important;
+		padding: 0.3rem 0.52rem !important;
+		font-size: 0.65rem !important;
+		width: 100%;
+		justify-content: center;
+	}
 
+	/* HİZMETLERİMİZ: 10 kart alt alta yerine 2 sütunlu kompakt bento + Tümünü Gör butonu */
+	.orion-hizmetler {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 0.58rem !important;
+	}
+	.orion-hizmet {
+		padding: 0.88rem 0.82rem !important;
+		border-radius: 14px !important;
+		display: flex !important;
+		flex-direction: column;
+		justify-content: space-between;
+		min-height: 118px;
+	}
+	.orion-hizmet__no {
+		font-size: 0.66rem !important;
+		margin-bottom: 0.3rem !important;
+	}
+	.orion-hizmet svg {
+		width: 22px !important;
+		height: 22px !important;
+		margin-bottom: 0.45rem !important;
+	}
+	.orion-hizmet h3 {
+		font-size: 0.86rem !important;
+		line-height: 1.26 !important;
+		margin: 0 0 0.45rem !important;
+	}
+	.orion-hizmet p {
+		display: none !important;
+	}
+	.orion-hizmet__ok {
+		font-size: 0.71rem !important;
+		margin-top: auto !important;
+	}
+	#hizmetler:not(.is-tumu-acik) .orion-hizmet:nth-child(n+7) {
+		display: none !important;
+	}
+
+	/* Mobil Tümünü Gör Butonları (Hizmetler & SSS) */
+	.orion-mobil-tumu-kutu {
+		display: flex !important;
+		justify-content: center;
+		margin-top: 0.85rem;
+	}
+	.orion-mobil-tumu-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.58rem 1.15rem;
+		border-radius: 999px;
+		border: 1px solid rgba(201, 165, 90, 0.36);
+		background: rgba(201, 165, 90, 0.09);
+		color: var(--o-altin-acik) !important;
+		text-decoration: none !important;
+		font-size: 0.78rem;
+		font-weight: 600;
+		cursor: pointer;
+		touch-action: manipulation;
+	}
+	html[data-tema="acik"] .orion-mobil-tumu-btn {
+		border-color: rgba(140, 106, 43, 0.34);
+		background: rgba(140, 106, 43, 0.08);
+		color: #6B4F1D !important;
+	}
+	#hizmetler.is-tumu-acik #orion-hizmet-tumu-btn svg,
+	#anasayfa-sss.is-tumu-acik #orion-sss-tumu-btn svg {
+		transform: rotate(180deg);
+	}
+
+	/* HIZLI VERGİ SİMÜLATÖRÜ: Şahıs ve Limited kutuları yan yana (2 sütun) */
+	.orion-sim-kart {
+		padding: 1.05rem !important;
+		border-radius: 16px !important;
+	}
+	.orion-sim-ust {
+		gap: 0.75rem !important;
+		margin-bottom: 0.9rem !important;
+	}
+	.orion-sim-ust__baslik h2 {
+		font-size: 1.28rem !important;
+	}
+	.orion-sim-ust__baslik p {
+		font-size: 0.79rem !important;
+		margin-top: 0.25rem !important;
+	}
+	.orion-sim-ori {
+		padding: 0.6rem 0.75rem !important;
+		width: 100%;
+	}
+	.orion-sim-ori__avatar {
+		width: 46px !important;
+		height: 46px !important;
+	}
+	.orion-sim-govde {
+		gap: 0.85rem !important;
+	}
+	.orion-sim-kontrol {
+		padding: 0.85rem !important;
+	}
+	.orion-sim-tutar strong {
+		font-size: 1.22rem !important;
+	}
+	.orion-sim-sonuclar {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 0.55rem !important;
+	}
+	.orion-sim-kutu {
+		padding: 0.8rem !important;
+		border-radius: 12px !important;
+	}
+	.orion-sim-kutu > b {
+		font-size: 1.02rem !important;
+	}
+	.orion-sim-kutu--fark {
+		grid-column: 1 / -1 !important;
+	}
+	.orion-sim-aksiyonlar {
+		display: grid !important;
+		grid-template-columns: 1fr 1fr !important;
+		gap: 0.45rem !important;
+	}
+	.orion-sim-btn-ana,
+	.orion-sim-btn-yan {
+		justify-content: center;
+		text-align: center;
+		padding: 0.56rem 0.5rem !important;
+		font-size: 0.73rem !important;
+	}
+
+	/* SEKTÖR KAYAN ŞERİT */
+	.orion-kayan-bolum--minimal {
+		padding-block: 0.65rem !important;
+	}
+	.orion-kayan-bolum--minimal .orion-kayan span:not(.orion-serit__kopya) {
+		font-size: 0.92rem !important;
+		padding-inline: 0.75rem !important;
+	}
+
+	/* BİZ KİMİZ / HAKKIMIZDA: 3 değer kartı tek satırda yatay kaydırmalı + orantılı ekip kartları */
+	.orion-hakkimizda-ust__ozet {
+		font-size: 0.83rem !important;
+		line-height: 1.5 !important;
+	}
+	.orion-degerler-izgara--anasayfa {
+		display: grid !important;
+		grid-auto-flow: column !important;
+		grid-auto-columns: 76vw !important;
+		grid-template-columns: none !important;
+		overflow-x: auto !important;
+		scroll-snap-type: x mandatory;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+		gap: 0.6rem !important;
+		margin: 0 auto 1.15rem !important;
+		padding-bottom: 0.2rem;
+	}
+	.orion-degerler-izgara--anasayfa::-webkit-scrollbar {
+		display: none;
+	}
+	.orion-degerler-izgara--anasayfa .orion-deger-kart {
+		scroll-snap-align: start;
+		padding: 0.95rem 1rem !important;
+		border-radius: 13px !important;
+	}
+	.orion-degerler-izgara--anasayfa .orion-deger-kart h3 {
+		font-size: 0.94rem !important;
+		margin-bottom: 0.3rem !important;
+	}
+	.orion-degerler-izgara--anasayfa .orion-deger-kart p {
+		font-size: 0.78rem !important;
+		line-height: 1.42 !important;
+	}
+	.orion-slayt {
+		flex-basis: 214px !important;
+	}
+	.orion-slayt--genis {
+		flex-basis: 80vw !important;
+	}
+	.orion-slayt__medya {
+		height: 284px !important;
+	}
+	.orion-slayt__bilgi {
+		padding: 0.65rem 0.75rem !important;
+	}
+	.orion-slayt__bilgi b {
+		font-size: 0.9rem !important;
+	}
+
+	/* KURUMSAL İLKELERİMİZ: 6 kart alt alta yerine 2x3 kompakt bento ızgara */
+	.orion-neden {
+		gap: 1rem !important;
+	}
+	.orion-neden__sol p:not(.orion-ust-baslik) {
+		font-size: 0.83rem !important;
+		line-height: 1.48 !important;
+		margin-bottom: 0.6rem !important;
+	}
+	.orion-neden__sol .wp-block-buttons {
+		margin-top: 0.85rem !important;
+	}
+	.orion-ozellikler {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 0.55rem !important;
+	}
+	.orion-ozellik {
+		padding: 0.85rem 0.8rem !important;
+		border-radius: 13px !important;
+	}
+	.orion-ozellik__no {
+		font-size: 0.68rem !important;
+		margin-bottom: 0.25rem !important;
+	}
+	.orion-ozellik h3 {
+		font-size: 0.86rem !important;
+		line-height: 1.25 !important;
+		margin: 0 0 0.3rem !important;
+	}
+	.orion-ozellik p {
+		font-size: 0.75rem !important;
+		line-height: 1.4 !important;
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	/* MALİ GÜNDEM & YAN TAKVİM: 12 kart alt alta yerine tek satır yatay kaydırmalı karuseller */
+	.orion-haberler__filtre {
+		flex-wrap: nowrap !important;
+		overflow-x: auto !important;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+		margin-bottom: 0.85rem !important;
+		padding-bottom: 2px;
+	}
+	.orion-haberler__filtre::-webkit-scrollbar {
+		display: none;
+	}
+	.orion-haberler__filtre button {
+		flex: 0 0 auto;
+		padding: 0.36rem 0.78rem !important;
+		font-size: 0.76rem !important;
+	}
+	.orion-haberler--manset .orion-haberler__izgara {
+		display: grid !important;
+		grid-auto-flow: column !important;
+		grid-auto-columns: 76vw !important;
+		grid-template-columns: none !important;
+		overflow-x: auto !important;
+		scroll-snap-type: x mandatory;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+		gap: 0.65rem !important;
+		padding-bottom: 0.25rem;
+	}
+	.orion-haberler--manset .orion-haberler__izgara::-webkit-scrollbar {
+		display: none;
+	}
+	.orion-haberler--manset .orion-haber,
+	.orion-haberler--manset .orion-haber:first-child {
+		grid-column: auto !important;
+		scroll-snap-align: start;
+	}
+	.orion-haberler--manset .orion-haber:first-child a {
+		flex-direction: column !important;
+	}
+	.orion-haberler--manset .orion-haber figure,
+	.orion-haberler--manset .orion-haber:first-child figure {
+		aspect-ratio: 16 / 9 !important;
+		min-height: 0 !important;
+		max-height: 138px;
+	}
+	.orion-haberler--manset .orion-haber h3,
+	.orion-haberler--manset .orion-haber:first-child h3 {
+		font-size: 0.9rem !important;
+		line-height: 1.32 !important;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+	.orion-haberler--manset .orion-haber p {
+		display: none !important;
+	}
+	.orion-haber__govde {
+		padding: 0.78rem !important;
+	}
+
+	#gundem .orion-gundem {
+		gap: 1rem !important;
+	}
+	#gundem .orion-gundem__yan {
+		padding: 0.95rem !important;
+	}
+	#gundem .orion-yan-baslik {
+		font-size: 0.96rem !important;
+		margin-bottom: 0.6rem !important;
+	}
+	#gundem .orion-takvim__liste {
+		display: grid !important;
+		grid-auto-flow: column !important;
+		grid-auto-columns: 74vw !important;
+		overflow-x: auto !important;
+		scroll-snap-type: x mandatory;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+		gap: 0.6rem !important;
+	}
+	#gundem .orion-takvim__liste::-webkit-scrollbar {
+		display: none;
+	}
+	#gundem .orion-takvim__oge {
+		scroll-snap-align: start;
+		padding: 0.7rem !important;
+		margin: 0 !important;
+		border: 1px solid rgba(201, 165, 90, 0.18) !important;
+		border-radius: 12px !important;
+	}
+	#gundem .orion-takvim__detay p,
+	#gundem .orion-not {
+		display: none !important;
+	}
+
+	/* NASIL ÇALIŞIRIZ: 4 adım alt alta yerine 2x2 kompakt kart ızgarası */
+	.orion-surec {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 0.58rem !important;
+		margin-top: 1rem !important;
+	}
+	.orion-surec li {
+		text-align: left !important;
+		padding: 0.85rem !important;
+		border-radius: 13px;
+		border: 1px solid var(--o-cizgi-2);
+		background: var(--o-cam);
+	}
+	.orion-surec__no {
+		width: 36px !important;
+		height: 36px !important;
+		font-size: 0.88rem !important;
+		margin: 0 0 0.5rem !important;
+		box-shadow: none !important;
+	}
+	.orion-surec h3 {
+		font-size: 0.9rem !important;
+		margin-bottom: 0.25rem !important;
+	}
+	.orion-surec p {
+		font-size: 0.75rem !important;
+		line-height: 1.4 !important;
+	}
+
+	/* SEKTÖREL REFERANSLAR: 3 uzun kart alt alta yerine tek satır yatay kaydırmalı karusel */
+	.orion-referanslar {
+		display: grid !important;
+		grid-auto-flow: column !important;
+		grid-auto-columns: 80vw !important;
+		grid-template-columns: none !important;
+		overflow-x: auto !important;
+		scroll-snap-type: x mandatory;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+		gap: 0.65rem !important;
+		padding-bottom: 0.2rem;
+	}
+	.orion-referanslar::-webkit-scrollbar {
+		display: none;
+	}
+	.orion-ref-kart {
+		scroll-snap-align: start;
+		padding: 1.05rem !important;
+		border-radius: 14px !important;
+	}
+	.orion-ref-kart h3 {
+		font-size: 0.96rem !important;
+		margin-bottom: 0.4rem !important;
+	}
+	.orion-ref-kart p {
+		font-size: 0.79rem !important;
+		line-height: 1.45 !important;
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+	/* Ana sayfada gömülü simülatör zaten olduğu için mükerrer alt araç kutusunu mobilde gizle */
+	.orion-hesap-cagri {
+		display: none !important;
+	}
+
+	/* SIKÇA SORULAN SORULAR & MÜKERRER ALT CTA */
+	.orion-sss {
+		margin-top: 0.95rem !important;
+		gap: 0.48rem !important;
+	}
+	.orion-sss details summary {
+		padding: 0.78rem 0.9rem !important;
+		font-size: 0.86rem !important;
+		line-height: 1.35 !important;
+	}
+	.orion-sss details p {
+		padding: 0 0.9rem 0.8rem !important;
+		font-size: 0.8rem !important;
+	}
+	#anasayfa-sss:not(.is-tumu-acik) .orion-sss details:nth-child(n+5) {
+		display: none !important;
+	}
+	/* İletişim bölümünün hemen üstündeki mükerrer telefon CTA kutusunu ana sayfa mobilinde gizle */
+	#icerik > .orion-cta-bolum {
+		display: none !important;
+	}
+
+	/* İLETİŞİM, HARİTA & FORM: Tek satırlı bilgi listesi + iOS otomatik yakınlaştırmasız 16px input */
+	.orion-iletisim {
+		gap: 1.15rem !important;
+	}
+	.orion-bilgi {
+		padding: 0.85rem 0.95rem !important;
+		margin-top: 0.85rem !important;
+	}
+	.orion-bilgi dl > div {
+		grid-template-columns: 98px 1fr !important;
+		gap: 0.45rem !important;
+		padding-block: 0.42rem !important;
+		font-size: 0.79rem !important;
+	}
+	.orion-harita-kart {
+		margin-top: 0.85rem !important;
+	}
+	.orion-harita-kart__govde iframe {
+		height: 168px !important;
+	}
+	.orion-harita-kart__aksiyonlar {
+		grid-template-columns: 1fr 1fr !important;
+		gap: 0.45rem !important;
+		padding: 0.55rem 0.65rem !important;
+	}
+	.orion-harita-btn {
+		padding: 0.5rem 0.4rem !important;
+		font-size: 0.7rem !important;
+		gap: 0.3rem !important;
+	}
+	.orion-form-kart {
+		padding: 1.15rem 1rem !important;
+	}
+	.orion-form-kart h3 {
+		font-size: 1.12rem !important;
+		margin-bottom: 0.75rem !important;
+	}
+	.orion-form__satir {
+		grid-template-columns: 1fr 1fr !important;
+		gap: 0.55rem !important;
+	}
+	.orion-form input,
+	.orion-form select,
+	.orion-form textarea {
+		font-size: 16px !important;
+		padding: 0.62rem 0.72rem !important;
+	}
+	.orion-form textarea {
+		min-height: 76px !important;
+	}
+
+	/* FOOTER: Hizmetler ve Kurumsal sütunları yan yana (2 sütun), yarı yarıya kısa */
+	.orion-alt {
+		padding-block: 1.8rem 5rem !important;
+	}
+	.orion-alt__izgara {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 1.25rem 0.9rem !important;
+	}
+	.orion-alt__marka,
+	.orion-alt__iletisim {
+		grid-column: 1 / -1 !important;
+	}
+	.orion-alt ul li {
+		margin-bottom: 0.32rem !important;
+		font-size: 0.8rem !important;
+	}
+}
+
+/* Çok dar telefon ekranları (<= 365px, ör. iPhone SE / mini) için güvenli mikro ayar */
+@media (max-width: 365px) {
+	.orion-logo__alt-etiket {
+		display: none !important;
+	}
+	.orion-form__satir {
+		grid-template-columns: 1fr !important;
+	}
+}
