@@ -84,18 +84,90 @@
 	function $$( s, c ) { return Array.prototype.slice.call( ( c || d ).querySelectorAll( s ) ); }
 	function esc( s ) { return String( s == null ? '' : s ).replace( /[&<>"']/g, function ( c ) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ c ]; } ); }
 
-	var mBtn = $( '.orion-mobil-btn' ), mNav = $( '.orion-nav' );
+	var ust = $( '.orion-ust' ), bar = $( '.orion-ilerleme' ), tik = false;
+	var mBtn = $( '.orion-mobil-btn' ), mNav = $( '.orion-nav' ), tepeEl = $( '.orion-tepe' );
 	if ( mBtn && mNav ) {
-		mBtn.addEventListener( 'click', function () {
-			var acik = mNav.classList.toggle( 'is-acik' );
-			mBtn.setAttribute( 'aria-expanded', acik ? 'true' : 'false' );
+		var altAcBtn = $( '.orion-nav__alt-btn', mNav );
+		var altLi = $( '.orion-nav__oge-alt', mNav );
+
+		function tepeBoyGuncelle() {
+			var refEl = ust || tepeEl;
+			var altKenar = refEl ? Math.max( 52, Math.round( refEl.getBoundingClientRect().bottom ) ) : 58;
+			d.documentElement.style.setProperty( '--orion-tepe-alt', altKenar + 'px' );
+		}
+
+		function menuKapat() {
+			mNav.classList.remove( 'is-acik' );
+			mBtn.classList.remove( 'is-acik' );
+			mBtn.setAttribute( 'aria-expanded', 'false' );
+			d.body.classList.remove( 'orion-menu-acik' );
+			if ( altLi && altAcBtn ) {
+				altLi.classList.remove( 'is-alt-acik' );
+				altAcBtn.setAttribute( 'aria-expanded', 'false' );
+			}
+		}
+
+		function menuDurumAyarla( acik ) {
+			if ( acik ) {
+				tepeBoyGuncelle();
+				mNav.classList.add( 'is-acik' );
+				mBtn.classList.add( 'is-acik' );
+				mBtn.setAttribute( 'aria-expanded', 'true' );
+				d.body.classList.add( 'orion-menu-acik' );
+			} else {
+				menuKapat();
+			}
+		}
+
+		mBtn.addEventListener( 'click', function ( e ) {
+			e.preventDefault();
+			e.stopPropagation();
+			menuDurumAyarla( ! mNav.classList.contains( 'is-acik' ) );
 		} );
+
+		if ( altAcBtn && altLi ) {
+			altAcBtn.addEventListener( 'click', function ( e ) {
+				e.preventDefault();
+				e.stopPropagation();
+				var acik = altLi.classList.toggle( 'is-alt-acik' );
+				altAcBtn.setAttribute( 'aria-expanded', acik ? 'true' : 'false' );
+			} );
+		}
+
 		$$( 'a', mNav ).forEach( function ( a ) {
-			a.addEventListener( 'click', function () { mNav.classList.remove( 'is-acik' ); mBtn.setAttribute( 'aria-expanded', 'false' ); } );
+			a.addEventListener( 'click', function () { menuKapat(); } );
+		} );
+
+		d.addEventListener( 'keydown', function ( e ) {
+			if ( e.key === 'Escape' && mNav.classList.contains( 'is-acik' ) ) menuKapat();
+		} );
+
+		d.addEventListener( 'click', function ( e ) {
+			if ( ! mNav.classList.contains( 'is-acik' ) ) return;
+			if ( ! mNav.contains( e.target ) && ! mBtn.contains( e.target ) ) menuKapat();
+		} );
+
+		w.addEventListener( 'resize', function () {
+			if ( w.innerWidth > 900 && mNav.classList.contains( 'is-acik' ) ) {
+				menuKapat();
+			} else if ( mNav.classList.contains( 'is-acik' ) ) {
+				tepeBoyGuncelle();
+			}
 		} );
 	}
 
-	var ust = $( '.orion-ust' ), bar = $( '.orion-ilerleme' ), tik = false;
+	function mobilTumuBagla( btnId, kapsayiciId, kapaliTr, kapaliEn ) {
+		var btn = $( '#' + btnId ), kutu = $( '#' + kapsayiciId );
+		if ( ! btn || ! kutu ) return;
+		btn.addEventListener( 'click', function () {
+			var acik = kutu.classList.toggle( 'is-tumu-acik' );
+			btn.setAttribute( 'aria-expanded', acik ? 'true' : 'false' );
+			var sp = $( 'span', btn );
+			var isEn = d.documentElement.lang === 'en-US';
+			if ( sp ) sp.textContent = acik ? ( isEn ? 'Show Less' : 'Daha Az Göster' ) : ( isEn ? kapaliEn : kapaliTr );
+		} );
+	}
+	mobilTumuBagla( 'orion-hizmet-tumu-btn', 'hizmetler', 'Tüm Hizmetleri Gör (10)', 'View All Services (10)' );
 	function kaydir() {
 		var y = w.scrollY, h = d.documentElement.scrollHeight - w.innerHeight;
 		if ( ust ) ust.classList.toggle( 'is-kaydirildi', y > 20 );

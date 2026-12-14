@@ -5686,3 +5686,397 @@ body.orion-menu-acik {
 		grid-template-columns: 1fr !important;
 	}
 }
+
+/* =========================================================================
+   v18 · MOBİL ARAYÜZ FERAHLATMA (NEFES ALAN BOŞLUKLAR & SADE EDİTORYAL AKIŞ)
+   ========================================================================= */
+@media (max-width: 768px) {
+	/* 1. Üst kur şeridi kaydırdıkça doğal olarak yukarı gitsin, ekranda yalnızca ince başlık sabit kalsın */
+	.orion-tepe {
+		display: contents !important;
+	}
+	.orion-serit {
+		position: relative !important;
+	}
+	.orion-ust {
+		position: sticky !important;
+		top: 0 !important;
+		z-index: 1200 !important;
+		padding-block: 0.68rem !important;
+		padding-inline: 1.15rem !important;
+	}
+
+	/* 2. Sol altta ekranı kapatan 3 dev daire yerine zarif, yatay mini hap; sağ altta daha narin ORI */
+	.orion-hizli {
+		left: 0.95rem !important;
+		bottom: 0.85rem !important;
+		flex-direction: row !important;
+		align-items: center;
+		gap: 0.42rem !important;
+		padding: 0.28rem !important;
+		border-radius: 999px;
+		background: rgba(14, 14, 18, 0.82);
+		border: 1px solid rgba(201, 165, 90, 0.24);
+		box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.65);
+	}
+	html[data-tema="acik"] .orion-hizli {
+		background: rgba(255, 255, 255, 0.92);
+		border-color: rgba(140, 106, 43, 0.24);
+		box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.16);
+	}
+	.orion-hizli__btn {
+		width: 38px !important;
+		height: 38px !important;
+		box-shadow: none !important;
+	}
+	.orion-hizli__btn svg,
+	.orion-hizli__wa svg,
+	.orion-hizli__tel .orion-ikon {
+		width: 18px !important;
+		height: 18px !important;
+	}
+	/* Instagram zaten menü, iletişim ve footer'da mevcut; ekranda yüzen kalabalığı azalt */
+	.orion-hizli > .orion-hizli__ig {
+		display: none !important;
+	}
+
+	.orion-ai--hologram {
+		right: 0.8rem !important;
+		bottom: 0.65rem !important;
+	}
+	.orion-ai--hologram .orion-ori-holo {
+		width: 56px !important;
+		height: 80px !important;
+	}
+	.orion-ori-holo__karakter {
+		width: 49px !important;
+	}
+	.orion-ori-holo__kaide {
+		width: 40px !important;
+		height: 11px !important;
+	}
+	.orion-ori-holo__isik {
+		width: 52px !important;
+		height: 58px !important;
+	}
+	.orion-ai--hologram .orion-ai__panel {
+		bottom: 92px !important;
+	}
+
+	/* 3. Kenar boşluklarını ve dikey ritmi ferahlat (sıkışık 14px yerine nefes alan 20px kenar, 38px bölüm aralığı) */
+	.orion-bolum {
+		padding-block: 2.35rem !important;
+		padding-inline: 1.25rem !important;
+	}
+	.orion-bolum--dar {
+		padding-block: 1.5rem !important;
+	}
+	.orion-bolum-ust {
+		margin-bottom: 1.35rem !important;
+		gap: 0.55rem !important;
+	}
+	.orion-ust-baslik {
+		margin-bottom: 0.45rem !important;
+		letter-spacing: 0.14em !important;
+	}
+	.orion-bolum h2,
+	.orion-bolum-ust h2 {
+		font-size: 1.48rem !important;
+		line-height: 1.24 !important;
+	}
+	.orion-bolum-ust__metin {
+		font-size: 0.85rem !important;
+		line-height: 1.56 !important;
+	}
+
+	/* 4. HERO: Daha sakin, ferah tipografi ve görsel çevresinde nefes alanı */
+	.orion-hero--minimal {
+		padding-block: 1.55rem 1.85rem !important;
+		padding-inline: 1.25rem !important;
+	}
+	.orion-hero--minimal .orion-hero__kolonlar {
+		gap: 1.45rem !important;
+	}
+	.orion-hero--minimal .orion-hero__baslik {
+		font-size: 1.86rem !important;
+		line-height: 1.16 !important;
+		margin-bottom: 0.8rem !important;
+	}
+	.orion-hero--minimal .orion-hero__metin {
+		font-size: 0.89rem !important;
+		line-height: 1.58 !important;
+		margin-bottom: 1.15rem !important;
+	}
+	.orion-hero--minimal .wp-block-buttons {
+		gap: 0.65rem !important;
+	}
+	.orion-hero--minimal .wp-block-button__link {
+		padding: 0.74rem 0.9rem !important;
+	}
+	.orion-guven--minimal {
+		margin-top: 1.05rem !important;
+	}
+
+	/* 5. RESMÎ KURUM ŞERİDİ: Kutu kalabalığı yerine kutusuz, zarif tek satır tipografi */
+	.orion-kurum-serit {
+		padding-block: 0.85rem !important;
+	}
+	.orion-kurum-serit__ic {
+		padding-inline: 1.25rem !important;
+		gap: 0.4rem !important;
+	}
+	.orion-kurum-serit__liste {
+		gap: 1.15rem !important;
+	}
+	.orion-kurum-serit__liste li {
+		padding: 0.15rem 0 !important;
+		border: 0 !important;
+		background: transparent !important;
+		border-radius: 0 !important;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+	}
+	.orion-kurum-serit__liste li small {
+		display: none !important;
+	}
+	.orion-kurum-serit__liste li + li::before {
+		content: "·";
+		color: rgba(201, 165, 90, 0.55);
+		margin-right: 0.65rem;
+		font-weight: 700;
+	}
+
+	/* 6. ÜST VERGİ TAKVİMİ: Dış çerçeve kutusunu kaldır, kartları tek satır ferah yatay rayda sun */
+	.orion-takvim-modern-bolum {
+		margin-top: 1.1rem !important;
+		padding-inline: 1.25rem !important;
+	}
+	.orion-takvim-modern {
+		padding: 0 !important;
+		background: transparent !important;
+		border: 0 !important;
+		box-shadow: none !important;
+	}
+	.orion-takvim-modern__ust {
+		margin-bottom: 0.9rem !important;
+		padding-bottom: 0.65rem !important;
+	}
+	.orion-takvim-modern__izgara {
+		display: grid !important;
+		grid-auto-flow: column !important;
+		grid-auto-columns: 70vw !important;
+		grid-template-columns: none !important;
+		overflow-x: auto !important;
+		scroll-snap-type: x mandatory;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+		gap: 0.75rem !important;
+		padding-bottom: 0.25rem;
+	}
+	.orion-takvim-modern__izgara::-webkit-scrollbar {
+		display: none;
+	}
+	.orion-takvim-kart {
+		scroll-snap-align: start;
+		padding: 1rem 1.05rem !important;
+		border-radius: 15px !important;
+	}
+	.orion-takvim-kart__govde h4 {
+		font-size: 0.92rem !important;
+		margin-bottom: 0.25rem !important;
+	}
+	.orion-takvim-kart__govde p {
+		font-size: 0.73rem !important;
+	}
+	.orion-takvim-hatirlat {
+		margin-top: 0.7rem !important;
+		width: auto !important;
+		padding: 0.34rem 0.72rem !important;
+		font-size: 0.7rem !important;
+	}
+
+	/* 7. HİZMETLERİMİZ: Sıkışık 2 sütun kutular yerine kutusuz, ferah tek satır editoryal liste */
+	.orion-hizmetler {
+		grid-template-columns: 1fr !important;
+		gap: 0 !important;
+		border-top: 1px solid rgba(201, 165, 90, 0.18);
+	}
+	html[data-tema="acik"] .orion-hizmetler {
+		border-top-color: rgba(10, 10, 10, 0.1);
+	}
+	.orion-hizmet {
+		min-height: 0 !important;
+		flex-direction: row !important;
+		align-items: center !important;
+		justify-content: flex-start !important;
+		gap: 0.85rem !important;
+		padding: 0.98rem 0.25rem !important;
+		border-radius: 0 !important;
+		background: transparent !important;
+		border: 0 !important;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+		box-shadow: none !important;
+	}
+	html[data-tema="acik"] .orion-hizmet {
+		background: transparent !important;
+		border-bottom-color: rgba(10, 10, 10, 0.09) !important;
+	}
+	.orion-hizmet__no {
+		display: none !important;
+	}
+	.orion-hizmet svg,
+	.orion-hizmet .orion-ikon {
+		width: 34px !important;
+		height: 34px !important;
+		padding: 7px !important;
+		margin: 0 !important;
+		flex-shrink: 0;
+		border-radius: 10px !important;
+	}
+	.orion-hizmet h3 {
+		font-size: 0.95rem !important;
+		font-weight: 500 !important;
+		line-height: 1.32 !important;
+		margin: 0 !important;
+		flex: 1;
+	}
+	.orion-hizmet__ok {
+		font-size: 0 !important;
+		margin: 0 0 0 auto !important;
+		flex-shrink: 0;
+	}
+	.orion-hizmet__ok b {
+		font-size: 1rem !important;
+		color: var(--o-altin-acik);
+		font-weight: 500;
+	}
+	html[data-tema="acik"] .orion-hizmet__ok b {
+		color: #7A5B21;
+	}
+	.orion-mobil-tumu-kutu {
+		margin-top: 1.15rem !important;
+	}
+
+	/* 8. BİZ KİMİZ, KURUMSAL İLKELER & 4 ADIM SÜREÇ: Geniş iç boşluklu, tek satır kaydırmalı ferah kartlar */
+	.orion-degerler-izgara--anasayfa {
+		gap: 0.8rem !important;
+		margin-bottom: 1.5rem !important;
+	}
+	.orion-degerler-izgara--anasayfa .orion-deger-kart {
+		padding: 1.15rem 1.2rem !important;
+		border-radius: 16px !important;
+	}
+
+	.orion-ozellikler {
+		display: grid !important;
+		grid-auto-flow: column !important;
+		grid-auto-columns: 74vw !important;
+		grid-template-columns: none !important;
+		overflow-x: auto !important;
+		scroll-snap-type: x mandatory;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+		gap: 0.8rem !important;
+		padding-bottom: 0.25rem;
+	}
+	.orion-ozellikler::-webkit-scrollbar {
+		display: none;
+	}
+	.orion-ozellik {
+		scroll-snap-align: start;
+		padding: 1.2rem 1.25rem !important;
+		border-radius: 16px !important;
+	}
+	.orion-ozellik h3 {
+		font-size: 0.96rem !important;
+		margin-bottom: 0.4rem !important;
+	}
+	.orion-ozellik p {
+		font-size: 0.82rem !important;
+		line-height: 1.52 !important;
+	}
+
+	/* Ana sayfada üstte Vergi Takvimi zaten olduğu için Mali Gündem altındaki ikinci takvimi mobilde gizle */
+	#gundem .orion-gundem__yan {
+		display: none !important;
+	}
+	.orion-haberler--manset .orion-haberler__izgara {
+		grid-auto-columns: 78vw !important;
+		gap: 0.85rem !important;
+	}
+	.orion-haber__govde {
+		padding: 0.95rem 1rem !important;
+	}
+
+	.orion-surec {
+		display: grid !important;
+		grid-auto-flow: column !important;
+		grid-auto-columns: 72vw !important;
+		grid-template-columns: none !important;
+		overflow-x: auto !important;
+		scroll-snap-type: x mandatory;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+		gap: 0.8rem !important;
+		margin-top: 1.25rem !important;
+		padding-bottom: 0.25rem;
+	}
+	.orion-surec::-webkit-scrollbar {
+		display: none;
+	}
+	.orion-surec li {
+		scroll-snap-align: start;
+		padding: 1.15rem 1.2rem !important;
+		border-radius: 16px !important;
+	}
+	.orion-surec h3 {
+		font-size: 0.96rem !important;
+		margin-bottom: 0.35rem !important;
+	}
+	.orion-surec p {
+		font-size: 0.81rem !important;
+		line-height: 1.5 !important;
+	}
+
+	.orion-referanslar {
+		gap: 0.85rem !important;
+	}
+	.orion-ref-kart {
+		padding: 1.25rem !important;
+		border-radius: 16px !important;
+	}
+
+	/* 9. İLETİŞİM FORMU & KARTLAR: Dar yarım sütunlar yerine ferah tam genişlik alanlar */
+	.orion-iletisim {
+		gap: 1.5rem !important;
+	}
+	.orion-bilgi {
+		padding: 1rem 1.1rem !important;
+		border-radius: 15px !important;
+	}
+	.orion-bilgi dl > div {
+		padding-block: 0.52rem !important;
+		font-size: 0.82rem !important;
+	}
+	.orion-form-kart {
+		padding: 1.4rem 1.25rem !important;
+		border-radius: 16px !important;
+	}
+	.orion-form__satir {
+		grid-template-columns: 1fr !important;
+		gap: 0.75rem !important;
+	}
+	.orion-form input,
+	.orion-form select,
+	.orion-form textarea {
+		padding: 0.74rem 0.88rem !important;
+		border-radius: 11px !important;
+	}
+
+	.orion-alt {
+		padding-block: 2.2rem 5.4rem !important;
+		padding-inline: 1.25rem !important;
+	}
+}
+
