@@ -22,8 +22,8 @@ const FIRMA = {
   sehir: 'Orion Denetim',
   bolge: 'Türkiye Geneli',
   saatler: 'Pzt-Cum 08:30 - 18:00',
-  instagram: '@orionmalimusavirlik',
-  instagramUrl: 'https://www.instagram.com/orionmalimusavirlik/',
+  instagram: '@oriondenetim.smmm',
+  instagramUrl: 'https://www.instagram.com/oriondenetim.smmm/',
   kurulus: 2006,
 };
 const YIL = new Date().getFullYear();
@@ -189,12 +189,10 @@ const EKIP_SLAYTLAR = [
   { src: '/assets/img/ekip/10.jpg', w: 683, h: 956, sinif: 'orion-slayt--yonetim', ust: 'Kurucu & Yönetim Kadrosu', baslik: 'Yasemin UZUN', unvan: 'Mali Müşavir', alt: 'Yasemin UZUN — Mali Müşavir | Orion Denetim Mali Müşavirlik' },
   { src: '/assets/img/ekip/08.jpg', w: 697, h: 976, sinif: 'orion-slayt--yonetim', ust: 'Yönetim Kadrosu', baslik: 'Serdar ÇELEBİ', unvan: 'Mali Müşavir', alt: 'Serdar ÇELEBİ — Mali Müşavir | Orion Denetim Mali Müşavirlik' },
   { src: '/assets/img/ekip/06.jpg', w: 610, h: 854, sinif: '', ust: 'Uzman Mali Kadromuz', baslik: 'Ayla UZUN ÇELİK', unvan: 'Mali Müşavir', alt: 'Ayla UZUN ÇELİK — Mali Müşavir | Orion Denetim Mali Müşavirlik' },
-  { src: '/assets/img/ekip/04.jpg', w: 640, h: 896, sinif: '', ust: 'Uzman Mali Kadromuz', baslik: 'Ümran ÇELEBİ', unvan: '', alt: 'Ümran ÇELEBİ — Orion Denetim Mali Müşavirlik' },
   { src: '/assets/img/ekip/07.jpg', w: 683, h: 956, sinif: '', ust: 'Uzman Mali Kadromuz', baslik: 'Özgür YILMAZ', unvan: 'Stajyer Mali Müşavir', alt: 'Özgür YILMAZ — Stajyer Mali Müşavir | Orion Denetim Mali Müşavirlik' },
-  { src: '/assets/img/ekip/03.jpg', w: 610, h: 854, sinif: '', ust: 'Uzman Mali Kadromuz', baslik: 'Aslı YILMAZ', unvan: '', alt: 'Aslı YILMAZ — Orion Denetim Mali Müşavirlik' },
-  { src: '/assets/img/ekip/05.jpg', w: 600, h: 840, sinif: '', ust: 'Uzman Mali Kadromuz', baslik: 'Şuheda KARA', unvan: '', alt: 'Şuheda KARA — Orion Denetim Mali Müşavirlik' },
-  { src: '/assets/img/ekip/13.jpg', w: 948, h: 659, sinif: 'orion-slayt--genis', ust: 'Ataşehir Merkez Ofis', baslik: 'Stratejik Mali Danışmanlık & Yönetim', unvan: '', alt: 'Orion Denetim Mali Müşavirlik — Ataşehir Merkez Ofis Yönetim Masası' },
-  { src: '/assets/img/ekip/12.jpg', w: 948, h: 659, sinif: 'orion-slayt--genis', ust: 'Ataşehir Merkez Ofis', baslik: 'Dijital Muhasebe & Mevzuat Uyumu', unvan: '', alt: 'Orion Denetim Mali Müşavirlik — Dijital Muhasebe ve Mevzuat Takibi' },
+  { src: '/assets/img/ekip/04.jpg', w: 640, h: 896, sinif: '', ust: 'Uzman Mali Kadromuz', baslik: 'Ümran ÇELEBİ', unvan: 'Muhasebe Meslek Elemanı', alt: 'Ümran ÇELEBİ — Muhasebe Meslek Elemanı | Orion Denetim Mali Müşavirlik' },
+  { src: '/assets/img/ekip/03.jpg', w: 610, h: 854, sinif: '', ust: 'Uzman Mali Kadromuz', baslik: 'Aslı YILMAZ', unvan: 'Muhasebe Meslek Elemanı', alt: 'Aslı YILMAZ — Muhasebe Meslek Elemanı | Orion Denetim Mali Müşavirlik' },
+  { src: '/assets/img/ekip/05.jpg', w: 600, h: 840, sinif: '', ust: 'Uzman Mali Kadromuz', baslik: 'Şuheda KARA', unvan: 'Muhasebe Meslek Elemanı', alt: 'Şuheda KARA — Muhasebe Meslek Elemanı | Orion Denetim Mali Müşavirlik' },
 ];
 
 const ekipSlaytHtml = EKIP_SLAYTLAR.map((k, idx) => {
@@ -618,7 +616,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<meta name="theme-color" content="#0B1128">
+<meta name="theme-color" content="#111318">
 <link rel="canonical" href="${PROD}${url}">
 <meta name="keywords" content="mali müşavir, orion denetim, muhasebe bürosu, şirket kuruluşu, vergi danışmanlığı, teknopark istisnası, serbest bölge muhasebesi, e-fatura geçişi, limited şirket kuruluşu, anonim şirket kuruluşu, şahıs şirketi, beyanname takvimi, türkiye geneli mali müşavir">
 <meta name="author" content="Orion Denetim Mali Müşavirlik">
@@ -659,7 +657,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap">
-<link rel="stylesheet" href="/assets/css/main.css?v=3.4.0">
+<link rel="stylesheet" href="/assets/css/main.css?v=3.5.0">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
 <body>
@@ -743,7 +741,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
     <div class="orion-alt__marka">
       <p class="orion-alt__ad"><img src="/assets/img/mm-logo.png" width="28" height="28" alt="" class="orion-alt__amblem" aria-hidden="true" loading="lazy" decoding="async"><span>${esc(FIRMA.ad)}</span></p>
       <p>${esc(FIRMA.slogan)} Türkiye genelinde kurumsal muhasebe, vergi ve şirket danışmanlığı.</p>
-      <a class="orion-alt__sosyal" href="${FIRMA.instagramUrl}" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @orionmalimusavirlik">${icon('instagram')}<span>${esc(FIRMA.instagram)}</span></a>
+      <a class="orion-alt__sosyal" href="${FIRMA.instagramUrl}" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @oriondenetim.smmm">${icon('instagram')}<span>${esc(FIRMA.instagram)}</span></a>
     </div>
     <nav aria-label="Hizmetler"><p class="orion-alt__baslik">Hizmetler</p><ul>${SERVICES.slice(0, 6).map((s) => `<li><a href="/hizmetler/${s.slug}/">${esc(s.ad)}</a></li>`).join('')}</ul></nav>
     <nav aria-label="Kurumsal"><p class="orion-alt__baslik">Kurumsal</p><ul><li><a href="/hakkimizda/">Hakkımızda</a></li><li><a href="/hesaplama-araclari/">Vergi Hesaplayıcı</a></li><li><a href="/mali-gundem/">Mali Gündem</a></li><li><a href="/sikca-sorulan-sorular/">SSS</a></li><li><a href="/kvkk-aydinlatma-metni/">KVKK</a></li><li><a href="/iletisim/">İletişim</a></li></ul></nav>
@@ -793,7 +791,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
     </section>
   </div>
   <a class="orion-hizli__btn orion-hizli__tel" href="${FIRMA.cepTelHref}" aria-label="Hemen arayın" title="Telefonla Arayın">${icon('telefon')}</a>
-  <a class="orion-hizli__btn orion-hizli__ig" href="${FIRMA.instagramUrl}" target="_blank" rel="noopener noreferrer" aria-label="Instagram sayfamız" title="Instagram: @orionmalimusavirlik">${icon('instagram')}</a>
+  <a class="orion-hizli__btn orion-hizli__ig" href="${FIRMA.instagramUrl}" target="_blank" rel="noopener noreferrer" aria-label="Instagram sayfamız" title="Instagram: @oriondenetim.smmm">${icon('instagram')}</a>
 </div>
 <div class="orion-ai orion-ai--hologram" data-acik="false">
   <button class="orion-ai__ac orion-ori-holo" type="button" aria-expanded="false" aria-controls="orion-ai-panel" aria-label="ORI Dijital Mali Asistan" title="ORI · Dijital Mali Asistan">
@@ -814,7 +812,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 </div>
 <div class="orion-ilerleme" aria-hidden="true"></div>
 <script>window.ORION=${JSON.stringify({ rest: '/api/', canli: 1, tel: FIRMA.telefon, firma: FIRMA.ad, arama: aramaIndeks })};</script>
-<script defer src="/assets/js/main.js?v=3.4.0"></script>
+<script defer src="/assets/js/main.js?v=3.5.0"></script>
 </body>
 </html>`;
 }

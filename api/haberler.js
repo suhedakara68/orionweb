@@ -9,10 +9,14 @@ export const SOURCES = [
     url: 'https://news.google.com/rss/search?q=vergi+OR+SGK+OR+%22mali+m%C3%BC%C5%9Favir%22+OR+e-fatura+OR+beyanname+when:7d&hl=tr&gl=TR&ceid=TR:tr',
     name: 'Mali Gündem',
   },
+  {
+    url: 'https://news.google.com/rss/search?q=ekonomi+OR+enflasyon+OR+%22gelir+vergisi%22+OR+%22kurumlar+vergisi%22+OR+%22asgari+%C3%BCcret%22+when:2d&hl=tr&gl=TR&ceid=TR:tr',
+    name: 'Mali Gündem',
+  },
 ];
 
 const BLACKLIST = [
-  'denetim', 'futbol', 'süper lig', 'şampiyonlar ligi', 'galatasaray', 'fenerbahçe',
+  'futbol', 'süper lig', 'şampiyonlar ligi', 'galatasaray', 'fenerbahçe',
   'beşiktaş', 'trabzonspor', 'maç sonucu', 'magazin', 'astroloji', 'burç yorum',
   'cinayet', 'hava durumu', 'meteoroloji', 'fragman', 'survivor', 'ünlü oyuncu',
 ];
@@ -240,7 +244,16 @@ export async function fetchFilteredNews(limit = 30) {
     deduped.push(item);
     if (deduped.length >= limit) break;
   }
-  return deduped.length ? deduped : FALLBACK_NEWS.slice(0, limit);
+  if (deduped.length < Math.min(limit, 12)) {
+    for (const fb of FALLBACK_NEWS) {
+      const key = fb.baslik.toLocaleLowerCase('tr-TR');
+      if (seen.has(key)) continue;
+      seen.add(key);
+      deduped.push(fb);
+      if (deduped.length >= limit) break;
+    }
+  }
+  return deduped;
 }
 
 export async function GET(request) {
