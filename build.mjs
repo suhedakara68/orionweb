@@ -374,7 +374,7 @@ const rakamlarSection = renderBantTakvim();
 
 function renderHeroTakvim() {
   const aktifler = takvim10.filter((d) => !d.doldu && d.kalan >= 0);
-  const liste = (aktifler.length >= 3 ? aktifler : takvim10).slice(0, 3);
+  const liste = (aktifler.length >= 4 ? aktifler : takvim10).slice(0, 8);
   const satirlar = liste.map((d) => {
     const isUrgent = d.kalan <= 5;
     const durumEtiket = d.kalan === 0 ? 'Bugün' : `${d.kalan} gün`;
@@ -404,7 +404,12 @@ function renderHeroTakvim() {
         <span class="orion-hero-takvim__etiket"><i class="orion-nabiz"></i> RESMÎ VERGİ &amp; SGK TAKVİMİ</span>
         <a href="/mali-gundem/#vergi-takvimi" class="orion-hero-takvim__link">Tüm Takvim →</a>
       </header>
-      <div class="orion-hero-takvim__liste" id="orion-hero-takvim-liste">${satirlar}</div>
+      <div class="orion-hero-takvim__pencere">
+        <div class="orion-hero-takvim__akis" id="orion-hero-takvim-liste">
+          <div class="orion-hero-takvim__grup">${satirlar}</div>
+          <div class="orion-hero-takvim__grup" aria-hidden="true">${satirlar}</div>
+        </div>
+      </div>
     </aside>
   </div>`;
 }
@@ -527,17 +532,6 @@ const homeMain = `
 <div class="orion-kayan-bolum orion-kayan-bolum--minimal">
   <div class="orion-kayan" aria-label="Hizmet verdiğimiz sektörler"><div class="orion-kayan__ic">${sektorSatir}<span class="orion-serit__kopya" aria-hidden="true">${sektorSatir}</span></div></div>
 </div>
-<div id="gundem" class="orion-bolum orion-bolum--panel">
-  <div class="alignwide orion-bolum-ust">
-    <div><p class="orion-ust-baslik orion-reveal">Mali Gündem &amp; Mevzuat</p><h2 class="orion-reveal">Vergi, SGK ve ekonomide <em class="orion-altin-metin">bugün neler oluyor?</em></h2></div>
-    <p class="orion-bolum-ust__metin orion-reveal">Vergi, SGK, muhasebe ve piyasalardaki son gelişmeler otomatik süzülerek güncellenir. Yaklaşan yasal son günleri ise sizin için hesaplıyoruz.</p>
-  </div>
-  <div class="wp-block-columns alignwide orion-gundem">
-    <div class="wp-block-column" style="flex-basis:66%">${renderNews(7, 'manset')}</div>
-    <div class="wp-block-column orion-gundem__yan" style="flex-basis:34%"><h3 class="orion-yan-baslik">◷ Vergi Takvimi</h3>${renderCalendar(5)}</div>
-  </div>
-</div>
-${sssSection}
 ${iletisimSection}`;
 
 const breadcrumbs = (items) =>
@@ -625,7 +619,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<meta name="theme-color" content="#0A101C">
+<meta name="theme-color" content="#0000FF">
 <link rel="canonical" href="${PROD}${url}">
 <meta name="keywords" content="mali müşavir, orion denetim, muhasebe bürosu, şirket kuruluşu, vergi danışmanlığı, teknopark istisnası, serbest bölge muhasebesi, e-fatura geçişi, limited şirket kuruluşu, anonim şirket kuruluşu, şahıs şirketi, beyanname takvimi, türkiye geneli mali müşavir">
 <meta name="author" content="Orion Denetim Mali Müşavirlik">
@@ -666,7 +660,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap">
-<link rel="stylesheet" href="/assets/css/main.css?v=3.9.0">
+<link rel="stylesheet" href="/assets/css/main.css?v=4.0.0">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
 <body>
@@ -832,7 +826,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 </div>
 <div class="orion-ilerleme" aria-hidden="true"></div>
 <script>window.ORION=${JSON.stringify({ rest: '/api/', canli: 1, tel: FIRMA.telefon, firma: FIRMA.ad, arama: aramaIndeks })};</script>
-<script defer src="/assets/js/main.js?v=3.9.0"></script>
+<script defer src="/assets/js/main.js?v=4.0.0"></script>
 </body>
 </html>`;
 }
