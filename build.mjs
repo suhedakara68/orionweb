@@ -475,7 +475,7 @@ const homeMain = `
       <p class="orion-hero__metin orion-reveal has-orta-font-size">Muhasebe, şirket kuruluşu, vergi danışmanlığı, bordro-SGK ve e-dönüşüm süreçlerinizi tek çatı altında, tamamen dijital ve zamanında yönetiyoruz. Siz işinizi büyütün; rakamlarınız <strong>Orion</strong> güvencesinde.</p>
       <div class="wp-block-buttons orion-reveal">
         <div class="wp-block-button"><a class="wp-block-button__link" href="#iletisim">Ücretsiz Ön Görüşme →</a></div>
-        <div class="wp-block-button is-style-orion-cerceve"><a class="wp-block-button__link" href="#hizmetler">Hizmetlerimiz</a></div>
+        <div class="wp-block-button is-style-orion-cerceve"><a class="wp-block-button__link" href="/hizmetler/">Hizmetlerimiz</a></div>
       </div>
       <ul class="orion-guven orion-guven--minimal orion-reveal">
         <li>Mevzuata tam uyum</li>
@@ -488,25 +488,9 @@ const homeMain = `
     </div>
   </div>
 </div>
-<section id="hizmetler" class="orion-bolum orion-bolum--hizmet-sade">
-  <div class="alignwide orion-sade-panel orion-reveal">
-    <div class="orion-sade-panel__metin">
-      <p class="orion-ust-baslik">Hizmetlerimiz</p>
-      <h2>İşletmenizin tüm mali süreçleri,<br><em class="orion-altin-metin">tek bir güvenilir adreste.</em></h2>
-      <p>Kuruluştan büyümeye, her aşamada yanınızdayız. Türkiye geneli ve yurt dışındaki işletmelere dijital ve kurumsal standartlarda kesintisiz hizmet veriyoruz.</p>
-    </div>
-    <div class="orion-sade-panel__aksiyon">
-      <a class="orion-detay-kapsul" href="/hizmetler/">
-        <span>Detaylı İncele</span>
-        <i aria-hidden="true">→</i>
-      </a>
-    </div>
-  </div>
-</section>
 <div class="orion-kayan-bolum orion-kayan-bolum--minimal">
   <div class="orion-kayan" aria-label="Hizmet verdiğimiz sektörler"><div class="orion-kayan__ic">${sektorSatir}<span class="orion-serit__kopya" aria-hidden="true">${sektorSatir}</span></div></div>
 </div>
-${nedenSection}
 <div id="gundem" class="orion-bolum orion-bolum--panel">
   <div class="alignwide orion-bolum-ust">
     <div><p class="orion-ust-baslik orion-reveal">Mali Gündem &amp; Mevzuat</p><h2 class="orion-reveal">Vergi, SGK ve ekonomide <em class="orion-altin-metin">bugün neler oluyor?</em></h2></div>
@@ -646,7 +630,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap">
-<link rel="stylesheet" href="/assets/css/main.css?v=3.7.0">
+<link rel="stylesheet" href="/assets/css/main.css?v=3.8.0">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
 <body>
@@ -674,7 +658,17 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
             </div>
             <div class="orion-nav__alt"><div class="orion-nav__alt-ic">${submenuLinks}</div></div>
           </li>
-          <li><a href="/hakkimizda/" data-tr="Hakkımızda" data-en="About Us">Hakkımızda</a></li>
+          <li class="orion-nav__oge-alt">
+            <div class="orion-nav__satir">
+              <a href="/hakkimizda/" data-tr="Hakkımızda" data-en="About Us">Hakkımızda <span class="orion-nav__ok-masaustu" aria-hidden="true">▾</span></a>
+              <button type="button" class="orion-nav__alt-btn" aria-expanded="false" aria-label="Hakkımızda alt menüsü"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+            </div>
+            <div class="orion-nav__alt"><div class="orion-nav__alt-ic">
+              <a href="/hakkimizda/">Biz Kimiz &amp; Ekibimiz</a>
+              <a href="/hakkimizda/#kurumsal-ilkeler">Kurumsal İlkelerimiz</a>
+              <a href="/referanslar/">Sektörel Referanslar &amp; Vakalar</a>
+            </div></div>
+          </li>
           <li><a href="/referanslar/" data-tr="Referanslar" data-en="References">Referanslar</a></li>
           <li><a href="/mali-gundem/" data-tr="Mali Gündem" data-en="Tax News">Mali Gündem</a></li>
           <li><a href="/sikca-sorulan-sorular/" data-tr="SSS" data-en="FAQ">SSS</a></li>
@@ -802,7 +796,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 </div>
 <div class="orion-ilerleme" aria-hidden="true"></div>
 <script>window.ORION=${JSON.stringify({ rest: '/api/', canli: 1, tel: FIRMA.telefon, firma: FIRMA.ad, arama: aramaIndeks })};</script>
-<script defer src="/assets/js/main.js?v=3.7.0"></script>
+<script defer src="/assets/js/main.js?v=3.8.0"></script>
 </body>
 </html>`;
 }

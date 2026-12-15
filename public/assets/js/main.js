@@ -12,8 +12,7 @@
 	var ust = $( '.orion-ust' ), bar = $( '.orion-ilerleme' ), tik = false;
 	var mBtn = $( '.orion-mobil-btn' ), mNav = $( '.orion-nav' ), tepeEl = $( '.orion-tepe' );
 	if ( mBtn && mNav ) {
-		var altAcBtn = $( '.orion-nav__alt-btn', mNav );
-		var altLi = $( '.orion-nav__oge-alt', mNav );
+		var altLiler = $$( '.orion-nav__oge-alt', mNav );
 
 		function tepeBoyGuncelle() {
 			var refEl = ust || tepeEl;
@@ -26,10 +25,11 @@
 			mBtn.classList.remove( 'is-acik' );
 			mBtn.setAttribute( 'aria-expanded', 'false' );
 			d.body.classList.remove( 'orion-menu-acik' );
-			if ( altLi && altAcBtn ) {
-				altLi.classList.remove( 'is-alt-acik' );
-				altAcBtn.setAttribute( 'aria-expanded', 'false' );
-			}
+			altLiler.forEach( function ( li ) {
+				li.classList.remove( 'is-alt-acik' );
+				var b = $( '.orion-nav__alt-btn', li );
+				if ( b ) b.setAttribute( 'aria-expanded', 'false' );
+			} );
 		}
 
 		function menuDurumAyarla( acik ) {
@@ -50,14 +50,16 @@
 			menuDurumAyarla( ! mNav.classList.contains( 'is-acik' ) );
 		} );
 
-		if ( altAcBtn && altLi ) {
-			altAcBtn.addEventListener( 'click', function ( e ) {
+		altLiler.forEach( function ( li ) {
+			var b = $( '.orion-nav__alt-btn', li );
+			if ( ! b ) return;
+			b.addEventListener( 'click', function ( e ) {
 				e.preventDefault();
 				e.stopPropagation();
-				var acik = altLi.classList.toggle( 'is-alt-acik' );
-				altAcBtn.setAttribute( 'aria-expanded', acik ? 'true' : 'false' );
+				var acik = li.classList.toggle( 'is-alt-acik' );
+				b.setAttribute( 'aria-expanded', acik ? 'true' : 'false' );
 			} );
-		}
+		} );
 
 		$$( 'a', mNav ).forEach( function ( a ) {
 			a.addEventListener( 'click', function () { menuKapat(); } );
