@@ -6742,4 +6742,158 @@ html[data-tema="acik"] .orion-arama-oge__kat {
 	}
 }
 
+/* =========================================================================
+   v19 · iPHONE 13 (<= 768px) ÜST BAR ÇAKIŞMA GİDERİMİ & FERAH MOBİL RİTİM
+   ========================================================================= */
+@media (max-width: 768px) {
+	/* 1. Üst bar: Marka metni ile arama/dil/tema butonları arasında net nefes payı */
+	.orion-ust,
+	.orion-ust.is-kaydirildi {
+		padding-block: 0.52rem !important;
+		padding-inline: 0.75rem !important;
+	}
+	.orion-ust__ic {
+		gap: 0.35rem !important;
+	}
+	.orion-logo {
+		flex: 1 1 auto !important;
+		min-width: 0 !important;
+		gap: 0.42rem !important;
+	}
+	.orion-logo__link--amblem {
+		width: 30px !important;
+		height: 30px !important;
+	}
+	.orion-logo__metinler {
+		min-width: 0 !important;
+		overflow: hidden !important;
+	}
+	.orion-logo__ad {
+		font-size: 0.88rem !important;
+		white-space: nowrap !important;
+		overflow: hidden !important;
+		text-overflow: ellipsis !important;
+	}
+	.orion-logo__alt-etiket {
+		font-size: 0.51rem !important;
+		letter-spacing: 0.08em !important;
+		white-space: nowrap !important;
+	}
+	.orion-ust__aksiyonlar {
+		gap: 0.28rem !important;
+		flex-shrink: 0 !important;
+	}
+	.orion-arama-tetik,
+	.orion-tema-btn {
+		width: 31px !important;
+		height: 31px !important;
+	}
+	.orion-dil-secici {
+		padding: 2px !important;
+		gap: 1px !important;
+	}
+	.orion-dil-btn {
+		padding: 0.22rem 0.42rem !important;
+		font-size: 0.68rem !important;
+	}
+	.orion-mobil-btn {
+		width: 34px !important;
+		height: 34px !important;
+		flex-shrink: 0 !important;
+	}
+
+	/* 2. Hero & Vergi Takvimi: Ferah boşluklar ve kesintisiz başlıklar */
+	.orion-hero--minimal {
+		padding-block: 1.75rem 2.25rem !important;
+		padding-inline: 1.2rem !important;
+	}
+	.orion-hero--minimal .orion-hero__kolonlar {
+		gap: 1.85rem !important;
+	}
+	.orion-guven--minimal {
+		display: flex !important;
+		flex-wrap: wrap !important;
+		gap: 0.35rem 0.75rem !important;
+		margin-top: 1.15rem !important;
+	}
+	.orion-guven--minimal li + li::before {
+		margin-inline: 0 0.55rem !important;
+	}
+	.orion-hero-takvim__bilgi h3 {
+		white-space: normal !important;
+		overflow: visible !important;
+		text-overflow: clip !important;
+		font-size: 0.82rem !important;
+		line-height: 1.25 !important;
+	}
+
+	/* 3. Bölümler arası dikey ferahlık + kesilmeyen alt başlık */
+	.orion-bolum {
+		padding-block: 2.75rem !important;
+		padding-inline: 1.2rem !important;
+	}
+	.orion-bolum-ust {
+		margin-bottom: 1.5rem !important;
+		gap: 0.65rem !important;
+	}
+	.orion-bolum-ust__metin {
+		display: block !important;
+		-webkit-line-clamp: unset !important;
+		overflow: visible !important;
+	}
+
+	/* 4. Mali Gündem kategori sekmeleri: Kesilmeden tümü görünür */
+	.orion-haberler__filtre {
+		flex-wrap: wrap !important;
+		overflow-x: visible !important;
+		gap: 0.42rem !important;
+		margin-bottom: 1.15rem !important;
+	}
+	.orion-haberler__filtre button {
+		padding: 0.36rem 0.72rem !important;
+		font-size: 0.74rem !important;
+	}
+
+	/* 5. SSS satırlarında soru ile + ikonu arası boşluk */
+	.wp-block-details summary {
+		gap: 0.85rem !important;
+		padding-block: 1rem !important;
+	}
+
+	/* 6. Yüzen butonları küçült & footer alt boşluğunu aç */
+	.orion-hizli {
+		left: 0.75rem !important;
+		bottom: 0.65rem !important;
+		padding: 0.22rem !important;
+		gap: 0.32rem !important;
+	}
+	.orion-hizli__btn {
+		width: 34px !important;
+		height: 34px !important;
+	}
+	.orion-ai--hologram {
+		right: 0.65rem !important;
+		bottom: 0.5rem !important;
+	}
+	.orion-ai--hologram .orion-ori-holo {
+		width: 48px !important;
+		height: 68px !important;
+	}
+	.orion-ori-holo__karakter {
+		width: 42px !important;
+	}
+	.orion-ori-holo__kaide {
+		width: 34px !important;
+		height: 9px !important;
+	}
+	.orion-ori-holo__isik {
+		width: 44px !important;
+		height: 50px !important;
+	}
+	.orion-alt {
+		padding-block: 2.4rem 6.2rem !important;
+	}
+}
+
+
 
