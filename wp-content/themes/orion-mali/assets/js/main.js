@@ -84,18 +84,90 @@
 	function $$( s, c ) { return Array.prototype.slice.call( ( c || d ).querySelectorAll( s ) ); }
 	function esc( s ) { return String( s == null ? '' : s ).replace( /[&<>"']/g, function ( c ) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ c ]; } ); }
 
-	var mBtn = $( '.orion-mobil-btn' ), mNav = $( '.orion-nav' );
+	var ust = $( '.orion-ust' ), bar = $( '.orion-ilerleme' ), tik = false;
+	var mBtn = $( '.orion-mobil-btn' ), mNav = $( '.orion-nav' ), tepeEl = $( '.orion-tepe' );
 	if ( mBtn && mNav ) {
-		mBtn.addEventListener( 'click', function () {
-			var acik = mNav.classList.toggle( 'is-acik' );
-			mBtn.setAttribute( 'aria-expanded', acik ? 'true' : 'false' );
+		var altAcBtn = $( '.orion-nav__alt-btn', mNav );
+		var altLi = $( '.orion-nav__oge-alt', mNav );
+
+		function tepeBoyGuncelle() {
+			var refEl = ust || tepeEl;
+			var altKenar = refEl ? Math.max( 52, Math.round( refEl.getBoundingClientRect().bottom ) ) : 58;
+			d.documentElement.style.setProperty( '--orion-tepe-alt', altKenar + 'px' );
+		}
+
+		function menuKapat() {
+			mNav.classList.remove( 'is-acik' );
+			mBtn.classList.remove( 'is-acik' );
+			mBtn.setAttribute( 'aria-expanded', 'false' );
+			d.body.classList.remove( 'orion-menu-acik' );
+			if ( altLi && altAcBtn ) {
+				altLi.classList.remove( 'is-alt-acik' );
+				altAcBtn.setAttribute( 'aria-expanded', 'false' );
+			}
+		}
+
+		function menuDurumAyarla( acik ) {
+			if ( acik ) {
+				tepeBoyGuncelle();
+				mNav.classList.add( 'is-acik' );
+				mBtn.classList.add( 'is-acik' );
+				mBtn.setAttribute( 'aria-expanded', 'true' );
+				d.body.classList.add( 'orion-menu-acik' );
+			} else {
+				menuKapat();
+			}
+		}
+
+		mBtn.addEventListener( 'click', function ( e ) {
+			e.preventDefault();
+			e.stopPropagation();
+			menuDurumAyarla( ! mNav.classList.contains( 'is-acik' ) );
 		} );
+
+		if ( altAcBtn && altLi ) {
+			altAcBtn.addEventListener( 'click', function ( e ) {
+				e.preventDefault();
+				e.stopPropagation();
+				var acik = altLi.classList.toggle( 'is-alt-acik' );
+				altAcBtn.setAttribute( 'aria-expanded', acik ? 'true' : 'false' );
+			} );
+		}
+
 		$$( 'a', mNav ).forEach( function ( a ) {
-			a.addEventListener( 'click', function () { mNav.classList.remove( 'is-acik' ); mBtn.setAttribute( 'aria-expanded', 'false' ); } );
+			a.addEventListener( 'click', function () { menuKapat(); } );
+		} );
+
+		d.addEventListener( 'keydown', function ( e ) {
+			if ( e.key === 'Escape' && mNav.classList.contains( 'is-acik' ) ) menuKapat();
+		} );
+
+		d.addEventListener( 'click', function ( e ) {
+			if ( ! mNav.classList.contains( 'is-acik' ) ) return;
+			if ( ! mNav.contains( e.target ) && ! mBtn.contains( e.target ) ) menuKapat();
+		} );
+
+		w.addEventListener( 'resize', function () {
+			if ( w.innerWidth > 900 && mNav.classList.contains( 'is-acik' ) ) {
+				menuKapat();
+			} else if ( mNav.classList.contains( 'is-acik' ) ) {
+				tepeBoyGuncelle();
+			}
 		} );
 	}
 
-	var ust = $( '.orion-ust' ), bar = $( '.orion-ilerleme' ), tik = false;
+	function mobilTumuBagla( btnId, kapsayiciId, kapaliTr, kapaliEn ) {
+		var btn = $( '#' + btnId ), kutu = $( '#' + kapsayiciId );
+		if ( ! btn || ! kutu ) return;
+		btn.addEventListener( 'click', function () {
+			var acik = kutu.classList.toggle( 'is-tumu-acik' );
+			btn.setAttribute( 'aria-expanded', acik ? 'true' : 'false' );
+			var sp = $( 'span', btn );
+			var isEn = d.documentElement.lang === 'en-US';
+			if ( sp ) sp.textContent = acik ? ( isEn ? 'Show Less' : 'Daha Az Göster' ) : ( isEn ? kapaliEn : kapaliTr );
+		} );
+	}
+	mobilTumuBagla( 'orion-hizmet-tumu-btn', 'hizmetler', 'Tüm Hizmetleri Gör (10)', 'View All Services (10)' );
 	function kaydir() {
 		var y = w.scrollY, h = d.documentElement.scrollHeight - w.innerHeight;
 		if ( ust ) ust.classList.toggle( 'is-kaydirildi', y > 20 );
@@ -468,14 +540,30 @@
 			return liste.slice( 0, limit );
 		}
 
+		var heroTakvimListeler = $$( '#orion-hero-takvim-liste' );
 		var ustIzgaralar = $$( '.orion-takvim-modern__izgara' );
 		var yanTakvimler = $$( '.orion-takvim' );
-		if ( ! ustIzgaralar.length && ! yanTakvimler.length ) return;
+		if ( ! heroTakvimListeler.length && ! ustIzgaralar.length && ! yanTakvimler.length ) return;
 
 		var yaklasan = hesaplaYaklasanlar( 12 );
 		if ( ! yaklasan.length ) return;
 
 		var hatirlatIkon = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="14" x2="12" y2="18"/><line x1="10" y1="16" x2="14" y2="16"/></svg>';
+
+		heroTakvimListeler.forEach( function ( kutu ) {
+			kutu.innerHTML = yaklasan.slice( 0, 4 ).map( function ( o ) {
+				var acil = o.kalan <= 5 ? ' is-acil' : '';
+				var etiket = o.kalan === 0 ? 'Bugün Son Gün' : ( o.kalan + ' gün kaldı' );
+				return '<article class="orion-hero-takvim__satir' + acil + '">' +
+					'<time class="orion-hero-takvim__gun" datetime="' + esc( o.iso ) + '"><b>' + esc( o.gun ) + '</b><span>' + esc( o.ayKisa ) + '</span></time>' +
+					'<div class="orion-hero-takvim__bilgi"><h3>' + esc( o.ad ) + '</h3><p>' + esc( o.tarih ) + ' · Resmî Son Gün</p></div>' +
+					'<div class="orion-hero-takvim__sag">' +
+						'<span class="orion-hero-takvim__kalan">' + esc( etiket ) + '</span>' +
+						'<button type="button" class="orion-takvim-hatirlat orion-takvim-hatirlat--ikon" data-ics-iso="' + esc( o.iso ) + '" data-ics-ad="' + esc( o.ad ) + '" data-ics-aciklama="' + esc( o.aciklama ) + '" aria-label="' + esc( o.ad ) + ' için takvim hatırlatıcısı indir" title="Takvime Hatırlatıcı Ekle (.ics)">' + hatirlatIkon + '</button>' +
+					'</div>' +
+				'</article>';
+			} ).join( '' );
+		} );
 
 		ustIzgaralar.forEach( function ( izgara ) {
 			izgara.innerHTML = yaklasan.slice( 0, 4 ).map( function ( o, idx ) {
@@ -617,6 +705,19 @@
 		"SSS": "FAQ",
 		"İletişim": "Contact",
 		"Teklif Alın": "Get Proposal",
+		"Hizmet veya takvim ara…": "Search services or calendar…",
+		"Detaylı İncele": "Explore Details",
+		"Detaylı Bilgi": "Learn More",
+		"Mali Müşavir": "Certified Public Accountant",
+		"Stajyer Mali Müşavir": "CPA Trainee",
+		"Yaklaşan Beyan ve Ödeme Günleri": "Upcoming Tax & SSI Deadlines",
+		"Tüm Takvimi İncele": "View Full Calendar",
+		"Tüm Takvimi İncele →": "View Full Calendar →",
+		"GİB & SGK resmî takvimine göre otomatik güncellenir": "Automatically updated per official Revenue & SSI calendar",
+		"Türkiye Geneli": "Across Turkey",
+		"Pzt-Cum 08:30 - 18:00": "Mon-Fri 08:30 - 18:00",
+		"K. Bakkalköy, Ataşehir · Ofis Konumu": "K. Bakkalköy, Ataşehir · Office Location",
+		"K. Bakkalköy Mah., Tevfik Fikret Cad., Orhan Apt. No: 40/9, Ataşehir, İstanbul": "K. Bakkalköy Mah., Tevfik Fikret Cad., Orhan Apt. No: 40/9, Ataşehir, Istanbul",
 		"Pratik Vergi Hesaplayıcıları →": "Tax Calculators →",
 		"Ücretsiz Ön Görüşme / Teklif": "Free Consultation / Proposal",
 		"Tüm Hizmetleri Gör (10)": "View All Services (10)",
@@ -1738,29 +1839,31 @@
 			var lbAktif = 0;
 
 			lbTetikler.forEach( function ( el ) {
-				var idx = parseInt( el.dataset.lbIdx || '0', 10 );
 				var im = $( 'img', el );
 				if ( ! im ) return;
+				var siraIdx = lbListe.length;
 				var ustMetin = $( 'small, .orion-ekip-sahne__etiket', el );
 				var altBaslik = $( 'b, strong', el );
-				lbListe[ idx ] = {
+				var unvanEl = $( '.orion-slayt__unvan', el );
+				lbListe.push( {
 					src: im.getAttribute( 'src' ),
 					alt: im.getAttribute( 'alt' ) || '',
 					w: parseInt( im.getAttribute( 'width' ) || '1024', 10 ),
 					ustEl: ustMetin,
-					basEl: altBaslik
-				};
+					basEl: altBaslik,
+					unvanEl: unvanEl
+				} );
 				el.addEventListener( 'click', function ( e ) {
 					if ( surukleHareket ) {
 						e.preventDefault();
 						return;
 					}
-					lbAc( idx );
+					lbAc( siraIdx );
 				} );
 				el.addEventListener( 'keydown', function ( e ) {
 					if ( e.key === 'Enter' || e.key === ' ' ) {
 						e.preventDefault();
-						lbAc( idx );
+						lbAc( siraIdx );
 					}
 				} );
 			} );
@@ -1774,7 +1877,11 @@
 				lbImg.src = oge.src;
 				lbImg.alt = oge.alt;
 				if ( lbUst ) lbUst.textContent = oge.ustEl ? oge.ustEl.textContent.replace( /^(\d{2})(?=\S)/, '$1 · ' ) : '';
-				if ( lbBaslik ) lbBaslik.textContent = oge.basEl ? oge.basEl.textContent : '';
+				if ( lbBaslik ) {
+					var adTxt = oge.basEl ? oge.basEl.textContent : '';
+					var unvTxt = oge.unvanEl ? oge.unvanEl.textContent : '';
+					lbBaslik.textContent = unvTxt ? ( adTxt + ' · ' + unvTxt ) : adTxt;
+				}
 				if ( lbSayac ) lbSayac.textContent = pad2( lbAktif + 1 ) + ' / ' + pad2( lbListe.length );
 			}
 
@@ -1803,5 +1910,85 @@
 			} );
 		}
 	}
+
+	// =========================================================================
+	// v19 · Şık Site İçi Anlık Arama Çubuğu & Hızlı Gezinme Paneli
+	// =========================================================================
+	( function () {
+		var acBtn = $( '#orion-arama-ac' );
+		var modal = $( '#orion-arama-modal' );
+		var inp = $( '#orion-arama-input' );
+		var sonuclarEl = $( '#orion-arama-sonuclar' );
+		if ( ! acBtn || ! modal || ! inp || ! sonuclarEl ) return;
+
+		var indeks = Array.isArray( C.arama ) ? C.arama.slice() : [];
+		// Sayfada canlı haberler varsa arama dizinine ekle
+		$$( '.orion-haber a' ).forEach( function ( a ) {
+			var h = $( 'h3', a );
+			if ( h && h.textContent ) {
+				indeks.push( { k: 'Mali Gündem', b: h.textContent.trim(), a: 'Güncel ekonomi ve mevzuat haberi', u: a.getAttribute( 'href' ) || '/mali-gundem/', dis: true } );
+			}
+		} );
+
+		function trKucuk( s ) {
+			return String( s || '' ).toLocaleLowerCase( 'tr-TR' );
+		}
+
+		function listele( sorgu ) {
+			var q = trKucuk( sorgu ).trim();
+			var eslesen = ! q ? indeks.slice( 0, 8 ) : indeks.filter( function ( o ) {
+				return trKucuk( o.b ).indexOf( q ) !== -1 || trKucuk( o.a ).indexOf( q ) !== -1 || trKucuk( o.k ).indexOf( q ) !== -1;
+			} ).slice( 0, 10 );
+
+			if ( ! eslesen.length ) {
+				var isEn = d.documentElement.lang === 'en-US';
+				sonuclarEl.innerHTML = '<p class="orion-arama-bos">' + ( isEn ? 'No matching results found.' : 'Aramanızla eşleşen sonuç bulunamadı.' ) + '</p>';
+				return;
+			}
+
+			sonuclarEl.innerHTML = eslesen.map( function ( o ) {
+				var hedef = o.dis ? ' target="_blank" rel="noopener noreferrer"' : '';
+				return '<a class="orion-arama-oge" href="' + esc( o.u ) + '"' + hedef + '>' +
+					'<div class="orion-arama-oge__sol">' +
+						'<span class="orion-arama-oge__kat">' + esc( o.k ) + '</span>' +
+						'<b>' + esc( o.b ) + '</b>' +
+						( o.a ? '<small>' + esc( o.a ) + '</small>' : '' ) +
+					'</div>' +
+					'<i aria-hidden="true">→</i>' +
+				'</a>';
+			} ).join( '' );
+		}
+
+		function aramaAc() {
+			modal.hidden = false;
+			acBtn.setAttribute( 'aria-expanded', 'true' );
+			d.body.classList.add( 'orion-menu-acik' );
+			listele( inp.value );
+			setTimeout( function () { inp.focus(); }, 40 );
+		}
+
+		function aramaKapat() {
+			modal.hidden = true;
+			acBtn.setAttribute( 'aria-expanded', 'false' );
+			d.body.classList.remove( 'orion-menu-acik' );
+		}
+
+		acBtn.addEventListener( 'click', aramaAc );
+		$$( '[data-arama-kapat]', modal ).forEach( function ( el ) {
+			el.addEventListener( 'click', aramaKapat );
+		} );
+		inp.addEventListener( 'input', function () { listele( inp.value ); } );
+		sonuclarEl.addEventListener( 'click', function ( e ) {
+			if ( e.target.closest( 'a' ) ) aramaKapat();
+		} );
+		d.addEventListener( 'keydown', function ( e ) {
+			if ( ( e.metaKey || e.ctrlKey ) && e.key.toLowerCase() === 'k' ) {
+				e.preventDefault();
+				if ( modal.hidden ) aramaAc(); else aramaKapat();
+			} else if ( e.key === 'Escape' && ! modal.hidden ) {
+				aramaKapat();
+			}
+		} );
+	} )();
 
 } )();
