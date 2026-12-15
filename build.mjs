@@ -155,15 +155,51 @@ function renderServices(adet = 10, haric = '') {
   return out + '</div>';
 }
 
+const HABER_KAPAK_HAVUZU = {
+  Vergi: [
+    'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80',
+    'https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=900&q=80',
+    'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=80',
+  ],
+  SGK: [
+    'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=900&q=80',
+    'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80',
+    'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80',
+  ],
+  Muhasebe: [
+    'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80',
+    'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80',
+    'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80',
+  ],
+  Ekonomi: [
+    'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80',
+    'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=80',
+    'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=900&q=80',
+  ],
+  Piyasa: [
+    'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80',
+    'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=900&q=80',
+    'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=80',
+  ],
+};
+
+function pickHaberGorsel(n, i) {
+  if (n.gorsel) return n.gorsel;
+  const havuz = HABER_KAPAK_HAVUZU[n.etiket] || HABER_KAPAK_HAVUZU.Ekonomi;
+  let h = i;
+  const s = n.baslik || '';
+  for (let k = 0; k < s.length; k += 1) h = (h * 31 + s.charCodeAt(k)) >>> 0;
+  return havuz[h % havuz.length];
+}
+
 function renderNews(adet = 7, duzen = 'manset') {
   const tabs = ['Tümü', 'Vergi', 'SGK', 'Muhasebe', 'Ekonomi', 'Piyasa']
     .map((f, i) => `<button type="button" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}" data-filtre="${i === 0 ? '*' : f}">${f}</button>`)
     .join('');
   const cards = initialNews
     .map((n, i) => {
-      const img = n.gorsel
-        ? `<img src="${esc(n.gorsel)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
-        : `<span class="orion-haber__yer" aria-hidden="true">${esc((n.kaynak || '•').charAt(0))}</span>`;
+      const gorselUrl = pickHaberGorsel(n, i);
+      const img = `<img src="${esc(gorselUrl)}" alt="${esc(n.baslik)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
       return `<article class="orion-haber orion-reveal${i >= adet ? ' is-gizli' : ''}" style="--i:${i}" data-etiket="${esc(n.etiket)}"><a href="${esc(n.link)}" target="_blank" rel="noopener nofollow"><figure>${img}<span class="orion-haber__etiket">${esc(n.etiket)}</span></figure><div class="orion-haber__govde"><h3>${esc(n.baslik)}</h3><p>${esc(n.ozet)}</p><footer><span>${esc(n.kaynak)}</span><time>${esc(n.once)}</time></footer></div></a></article>`;
     })
     .join('');
@@ -796,7 +832,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 </div>
 <div class="orion-ilerleme" aria-hidden="true"></div>
 <script>window.ORION=${JSON.stringify({ rest: '/api/', canli: 1, tel: FIRMA.telefon, firma: FIRMA.ad, arama: aramaIndeks })};</script>
-<script defer src="/assets/js/main.js?v=3.8.0"></script>
+<script defer src="/assets/js/main.js?v=3.9.0"></script>
 </body>
 </html>`;
 }
