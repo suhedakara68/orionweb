@@ -551,17 +551,17 @@
 		var hatirlatIkon = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="14" x2="12" y2="18"/><line x1="10" y1="16" x2="14" y2="16"/></svg>';
 
 		heroTakvimListeler.forEach( function ( kutu ) {
-			kutu.innerHTML = yaklasan.slice( 0, 4 ).map( function ( o ) {
+			kutu.innerHTML = yaklasan.slice( 0, 3 ).map( function ( o ) {
 				var acil = o.kalan <= 5 ? ' is-acil' : '';
-				var etiket = o.kalan === 0 ? 'Bugün Son Gün' : ( o.kalan + ' gün kaldı' );
-				return '<article class="orion-hero-takvim__satir' + acil + '">' +
+				var etiket = o.kalan === 0 ? 'Bugün' : ( o.kalan + ' gün' );
+				return '<a href="/mali-gundem/#vergi-takvimi" class="orion-hero-takvim__satir' + acil + '" title="' + esc( o.ad ) + ' detaylarını incele">' +
 					'<time class="orion-hero-takvim__gun" datetime="' + esc( o.iso ) + '"><b>' + esc( o.gun ) + '</b><span>' + esc( o.ayKisa ) + '</span></time>' +
-					'<div class="orion-hero-takvim__bilgi"><h3>' + esc( o.ad ) + '</h3><p>' + esc( o.tarih ) + ' · Resmî Son Gün</p></div>' +
+					'<div class="orion-hero-takvim__bilgi"><h3>' + esc( o.ad ) + '</h3><p>' + esc( o.tarih ) + '</p></div>' +
 					'<div class="orion-hero-takvim__sag">' +
 						'<span class="orion-hero-takvim__kalan">' + esc( etiket ) + '</span>' +
-						'<button type="button" class="orion-takvim-hatirlat orion-takvim-hatirlat--ikon" data-ics-iso="' + esc( o.iso ) + '" data-ics-ad="' + esc( o.ad ) + '" data-ics-aciklama="' + esc( o.aciklama ) + '" aria-label="' + esc( o.ad ) + ' için takvim hatırlatıcısı indir" title="Takvime Hatırlatıcı Ekle (.ics)">' + hatirlatIkon + '</button>' +
+						'<span class="orion-hero-takvim__ok" aria-hidden="true">→</span>' +
 					'</div>' +
-				'</article>';
+				'</a>';
 			} ).join( '' );
 		} );
 
@@ -701,6 +701,7 @@
 		"Ana Sayfa": "Home",
 		"Hizmetler": "Services",
 		"Hakkımızda": "About Us",
+		"Referanslar": "References",
 		"Mali Gündem": "Tax News",
 		"SSS": "FAQ",
 		"İletişim": "Contact",
@@ -712,6 +713,7 @@
 		"Stajyer Mali Müşavir": "CPA Trainee",
 		"Muhasebe Meslek Elemanı": "Accounting Specialist",
 		"Yaklaşan Beyan ve Ödeme Günleri": "Upcoming Tax & SSI Deadlines",
+		"Tüm Takvim →": "Full Calendar →",
 		"Tüm Takvimi İncele": "View Full Calendar",
 		"Tüm Takvimi İncele →": "View Full Calendar →",
 		"GİB & SGK resmî takvimine göre otomatik güncellenir": "Automatically updated per official Revenue & SSI calendar",
