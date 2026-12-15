@@ -603,6 +603,60 @@
 			kutu.innerHTML = '<div class="orion-hero-takvim__grup">' + satirlarHtml + '</div><div class="orion-hero-takvim__grup" aria-hidden="true">' + satirlarHtml + '</div>';
 		} );
 
+		$$( '.orion-hero-takvim__pencere' ).forEach( function ( pencere ) {
+			if ( pencere.dataset.akisHazir ) return;
+			pencere.dataset.akisHazir = '1';
+			var duraklat = false;
+			var dokunuyor = false;
+			var birikim = 0;
+			var sonZaman = 0;
+			function yariYukseklik() {
+				var akis = $( '.orion-hero-takvim__akis', pencere );
+				return akis ? akis.scrollHeight / 2 : pencere.scrollHeight / 2;
+			}
+			pencere.addEventListener( 'mouseenter', function () { duraklat = true; } );
+			pencere.addEventListener( 'mouseleave', function () { duraklat = false; } );
+			pencere.addEventListener( 'focusin', function () { duraklat = true; } );
+			pencere.addEventListener( 'focusout', function () { duraklat = false; } );
+			pencere.addEventListener( 'touchstart', function () { dokunuyor = true; }, { passive: true } );
+			pencere.addEventListener( 'touchend', function () { setTimeout( function () { dokunuyor = false; }, 1200 ); }, { passive: true } );
+			pencere.addEventListener( 'wheel', function ( e ) {
+				var yari = yariYukseklik();
+				if ( ! yari ) return;
+				e.preventDefault();
+				var yeni = pencere.scrollTop + e.deltaY;
+				if ( yeni < 0 ) yeni += yari;
+				if ( yeni >= yari ) yeni -= yari;
+				pencere.scrollTop = yeni;
+			}, { passive: false } );
+			pencere.addEventListener( 'scroll', function () {
+				var yari = yariYukseklik();
+				if ( ! yari ) return;
+				if ( pencere.scrollTop >= yari ) pencere.scrollTop -= yari;
+			}, { passive: true } );
+			if ( ! azHareket ) {
+				function adim( ts ) {
+					if ( ! sonZaman ) sonZaman = ts;
+					var dt = Math.min( 64, ts - sonZaman );
+					sonZaman = ts;
+					if ( ! duraklat && ! dokunuyor ) {
+						var yari = yariYukseklik();
+						if ( yari > 0 ) {
+							birikim += ( dt * 24 ) / 1000;
+							if ( birikim >= 1 ) {
+								var px = Math.floor( birikim );
+								birikim -= px;
+								var sonraki = pencere.scrollTop + px;
+								pencere.scrollTop = sonraki >= yari ? sonraki - yari : sonraki;
+							}
+						}
+					}
+					w.requestAnimationFrame( adim );
+				}
+				w.requestAnimationFrame( adim );
+			}
+		} );
+
 		ustIzgaralar.forEach( function ( izgara ) {
 			izgara.innerHTML = yaklasan.slice( 0, 4 ).map( function ( o, idx ) {
 				var acil = o.kalan <= 5 ? ' orion-takvim-kart--acil' : '';
