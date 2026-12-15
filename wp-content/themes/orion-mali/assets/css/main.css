@@ -6085,67 +6085,73 @@ body.orion-menu-acik {
          SADELEŞTİRİLMİŞ ANASAYFA PANELLERİ, UNVANLAR & ŞIK ARAMA ÇUBUĞU
    ========================================================================= */
 
-/* 1. Kurumsal Mavi (rgb(0, 0, 255)) Arka Plan & Yüksek Kontrastlı Şık Cam Kart Mimarisi */
+/* 1. Kurumsal Koyu Lacivert (#0B1736) Arka Plan & Şampanya Altın Mimarisi */
 html:not([data-tema="acik"]) {
-	--o-gece: rgb(0, 0, 255);
-	--o-lacivert: rgba(5, 10, 56, 0.92);
-	--o-panel: rgba(6, 12, 66, 0.88);
-	--o-cam: rgba(6, 12, 66, 0.84);
-	--o-cizgi: rgba(232, 201, 122, 0.34);
-	--o-cizgi-2: rgba(255, 255, 255, 0.18);
-	--o-altin: #E2BF70;
-	--o-altin-acik: #F4DCA0;
-	--o-fildisi: #FFFFFF;
-	--o-gri: #D6E0F5;
-	--o-golge: 0 28px 70px -22px rgba(0, 0, 40, 0.65);
+	--o-gece: #0B1736;
+	--o-lacivert: #0F2047;
+	--o-panel: #132756;
+	--o-cam: rgba(15, 32, 71, 0.88);
+	--o-cizgi: rgba(212, 179, 115, 0.28);
+	--o-cizgi-2: rgba(190, 210, 248, 0.14);
+	--o-altin: #CFAF6B;
+	--o-altin-acik: #E5CC93;
+	--o-fildisi: #F4F7FC;
+	--o-gri: #B0C0DC;
+	--o-golge: 0 28px 70px -22px rgba(4, 10, 26, 0.78);
 }
 html:not([data-tema="acik"]) body {
-	background: rgb(0, 0, 255) !important;
+	background:
+		radial-gradient(1100px 560px at 84% -6%, rgba(32, 66, 138, 0.34), transparent 64%),
+		radial-gradient(900px 520px at 8% 36%, rgba(24, 52, 112, 0.28), transparent 62%),
+		#0B1736 !important;
 }
 html:not([data-tema="acik"]) .orion-serit {
-	background: rgba(3, 6, 42, 0.94) !important;
-	border-bottom-color: rgba(232, 201, 122, 0.28) !important;
+	background: #071026 !important;
+	border-bottom-color: rgba(212, 179, 115, 0.22) !important;
 }
 html:not([data-tema="acik"]) .orion-serit__etiket {
-	background: rgba(3, 6, 42, 0.98) !important;
-	box-shadow: 12px 0 20px -8px rgba(3, 6, 42, 0.95) !important;
+	background: #071026 !important;
+	box-shadow: 12px 0 20px -8px rgba(7, 16, 38, 0.96) !important;
 }
 html:not([data-tema="acik"]) .orion-ust {
-	background: rgba(4, 8, 52, 0.84) !important;
-	border-bottom-color: rgba(255, 255, 255, 0.18) !important;
+	background: rgba(11, 23, 54, 0.9) !important;
+	border-bottom-color: rgba(190, 210, 248, 0.12) !important;
 }
 html:not([data-tema="acik"]) .orion-ust.is-kaydirildi {
-	background: rgba(3, 6, 44, 0.94) !important;
+	background: rgba(8, 17, 41, 0.96) !important;
 }
 html:not([data-tema="acik"]) .orion-hero--minimal {
-	background: rgb(0, 0, 255) !important;
+	background:
+		radial-gradient(760px 480px at 74% 45%, rgba(32, 66, 138, 0.32), transparent 72%),
+		radial-gradient(540px 380px at 18% 20%, rgba(212, 179, 115, 0.05), transparent 70%),
+		linear-gradient(180deg, #0B1736 0%, #0E1D42 100%) !important;
 }
 html:not([data-tema="acik"]) .orion-bolum--panel {
-	background: rgba(4, 8, 48, 0.45) !important;
+	background: linear-gradient(180deg, rgba(14, 29, 66, 0.65), rgba(17, 35, 79, 0.92) 15%, rgba(17, 35, 79, 0.92) 85%, rgba(14, 29, 66, 0.65)) !important;
 }
 html:not([data-tema="acik"]) .orion-kayan-bolum,
 html:not([data-tema="acik"]) .orion-kayan-bolum--minimal {
-	background: rgba(4, 8, 48, 0.72) !important;
-	border-color: rgba(255, 255, 255, 0.2) !important;
+	background: #091430 !important;
+	border-color: rgba(212, 179, 115, 0.2) !important;
 }
 html:not([data-tema="acik"]) .orion-slayt {
-	background: rgba(5, 10, 56, 0.86) !important;
-	border-color: rgba(255, 255, 255, 0.18) !important;
+	background: #10224C !important;
+	border-color: rgba(190, 210, 248, 0.14) !important;
 }
 html:not([data-tema="acik"]) .orion-slayt--yonetim {
-	border-color: rgba(232, 201, 122, 0.5) !important;
+	border-color: rgba(212, 179, 115, 0.42) !important;
 }
 html:not([data-tema="acik"]) .orion-slayt__bilgi {
-	background: rgba(4, 8, 48, 0.92) !important;
-	border-top-color: rgba(255, 255, 255, 0.14) !important;
+	background: #0E1D42 !important;
+	border-top-color: rgba(190, 210, 248, 0.12) !important;
 }
 html:not([data-tema="acik"]) .orion-gundem__yan,
 html:not([data-tema="acik"]) .orion-form-kart,
 html:not([data-tema="acik"]) .orion-cta--minimal {
-	background: rgba(5, 10, 58, 0.84) !important;
+	background: linear-gradient(165deg, rgba(19, 39, 86, 0.92), rgba(13, 27, 62, 0.96)) !important;
 	backdrop-filter: blur(18px);
 	-webkit-backdrop-filter: blur(18px);
-	border-color: rgba(255, 255, 255, 0.22) !important;
+	border-color: rgba(212, 179, 115, 0.28) !important;
 }
 html:not([data-tema="acik"]) .orion-bilgi,
 html:not([data-tema="acik"]) .orion-haber,
@@ -6155,24 +6161,24 @@ html:not([data-tema="acik"]) .orion-ozellik,
 html:not([data-tema="acik"]) .orion-deger-kart,
 html:not([data-tema="acik"]) .orion-hizmet,
 html:not([data-tema="acik"]) .orion-harita-kart {
-	background: rgba(5, 10, 58, 0.82) !important;
+	background: rgba(17, 35, 79, 0.86) !important;
 	backdrop-filter: blur(16px);
 	-webkit-backdrop-filter: blur(16px);
-	border-color: rgba(255, 255, 255, 0.2) !important;
+	border-color: rgba(190, 210, 248, 0.15) !important;
 }
 html:not([data-tema="acik"]) .orion-alt {
-	background: rgba(3, 6, 42, 0.92) !important;
-	border-top-color: rgba(255, 255, 255, 0.2) !important;
+	background: linear-gradient(180deg, #091430 0%, #060D21 100%) !important;
+	border-top-color: rgba(212, 179, 115, 0.22) !important;
 }
 html:not([data-tema="acik"]) .orion-nav__alt-ic {
-	background: rgba(4, 8, 52, 0.98) !important;
-	border-color: rgba(232, 201, 122, 0.34) !important;
+	background: rgba(14, 29, 66, 0.98) !important;
+	border-color: rgba(212, 179, 115, 0.28) !important;
 }
 @media (max-width: 900px) {
 	html:not([data-tema="acik"]) .orion-ust,
 	html:not([data-tema="acik"]) .orion-ust.is-kaydirildi,
 	html:not([data-tema="acik"]) .orion-nav {
-		background: rgba(4, 8, 52, 0.96) !important;
+		background: #0B1736 !important;
 	}
 }
 
