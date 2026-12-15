@@ -518,11 +518,6 @@ const homeMain = `
         <div class="wp-block-button"><a class="wp-block-button__link" href="#iletisim">Ücretsiz Ön Görüşme →</a></div>
         <div class="wp-block-button is-style-orion-cerceve"><a class="wp-block-button__link" href="/hizmetler/">Hizmetlerimiz</a></div>
       </div>
-      <ul class="orion-guven orion-guven--minimal orion-reveal">
-        <li>Mevzuata tam uyum</li>
-        <li>Dijital süreç</li>
-        <li>Aynı gün dönüş</li>
-      </ul>
     </div>
     <div class="wp-block-column orion-hero__sag" style="flex-basis:56%">
       ${renderHeroTakvim()}
@@ -657,7 +652,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap">
-<link rel="stylesheet" href="/assets/css/main.css?v=4.1.0">
+<link rel="stylesheet" href="/assets/css/main.css?v=4.2.0">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
 <body>
@@ -823,7 +818,7 @@ function wrapHtml({ url, title, desc, main, extraSchema = [] }) {
 </div>
 <div class="orion-ilerleme" aria-hidden="true"></div>
 <script>window.ORION=${JSON.stringify({ rest: '/api/', canli: 1, tel: FIRMA.telefon, firma: FIRMA.ad, arama: aramaIndeks })};</script>
-<script defer src="/assets/js/main.js?v=4.0.0"></script>
+<script defer src="/assets/js/main.js?v=4.2.0"></script>
 </body>
 </html>`;
 }
