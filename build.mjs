@@ -1084,7 +1084,7 @@ writeOut('404.html', wrapHtml({
   url: '/404',
   title: `Sayfa Bulunamadı | ${FIRMA.ad}`,
   desc: FIRMA.slogan,
-  main: `<div class="orion-sayfa"><div class="orion-dar has-text-align-center"><p class="orion-404__kod">404</p><h1>Aradığınız sayfa yörüngeden çıkmış.</h1><p>Ama hizmetlerimiz hâlâ burada. Aşağıdan devam edebilir veya sağ alttaki Orion AI'a sorabilirsiniz.</p></div>${renderServices(6)}</div>`,
+  main: `<div class="orion-sayfa"><div class="orion-dar has-text-align-center"><p class="orion-404__kod">404</p><h1>Aradığınız sayfa yörüngeden çıkmış.</h1><p>Ama hizmetlerimiz hâlâ burada. Ana sayfaya dönebilir veya aşağıdaki hizmetlerimizden devam edebilirsiniz.</p><div class="wp-block-buttons" style="justify-content:center;margin-top:1.5rem;"><div class="wp-block-button"><a class="wp-block-button__link" href="/">Ana Sayfaya Dön →</a></div></div></div>${renderServices(6)}</div>`,
 }));
 
 const llms = `# ${FIRMA.ad}\n\n> ${FIRMA.konum} merkezli mali müşavirlik bürosu. ${FIRMA.slogan}\n\nOfis Telefonu: ${FIRMA.ofisTel}
